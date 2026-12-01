@@ -1,4 +1,5 @@
 import React from 'react';
+import { useData } from '../../context/DataContext';
 
 function IndiaFlag({ className = "w-6 h-4 sm:w-7 sm:h-4.5" }) {
   return (
@@ -35,6 +36,10 @@ function IndiaFlag({ className = "w-6 h-4 sm:w-7 sm:h-4.5" }) {
 }
 
 export default function NSGWarriorShowcase() {
+  const { getPageSection } = useData();
+  const sec = getPageSection('home', 'nsg_showcase');
+  if (sec && sec.is_visible === false) return null;
+
   return (
     <section 
       id="nsg-warrior" 
@@ -51,8 +56,8 @@ export default function NSGWarriorShowcase() {
         {/* ROW 1: Headline placed directly above image */}
         <div className="mb-4 lg:mb-5 max-w-2xl">
           <h2 className="font-display text-base sm:text-lg md:text-xl lg:text-[23px] font-bold tracking-tight text-white leading-[1.25]">
-            The Inner Strength of a Warrior <IndiaFlag className="w-5 h-3.5" /> <br className="hidden sm:inline" />
-            <span className="text-hq-yellow">HQx Global &times; National Security Guard</span>
+            {sec?.title || 'The Inner Strength of a Warrior'} <IndiaFlag className="w-5 h-3.5" /> <br className="hidden sm:inline" />
+            <span className="text-hq-yellow">{sec?.subtitle || 'HQx Global × National Security Guard'}</span>
           </h2>
         </div>
 
@@ -63,7 +68,7 @@ export default function NSGWarriorShowcase() {
           <div className="lg:col-span-6">
             <div className="relative overflow-hidden border border-white/10 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.8)] group">
               <img 
-                src="/images/nsg-warrior-stage.jpg" 
+                src={sec?.image_url || '/images/nsg-warrior-stage.jpg'} 
                 alt="Manny Anchan leading Mental Wellness - The Inner Strength of a Warrior for NSG Black Cat Commandos" 
                 className="w-full h-auto object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                 loading="lazy"

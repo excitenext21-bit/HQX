@@ -1,15 +1,16 @@
 import React, { useState } from 'react';
-import { Plus, Trash2, Save, Eye, EyeOff, Image as ImageIcon, CheckCircle2 } from 'lucide-react';
+import { Plus, Trash2, Save, Eye, EyeOff, Image as ImageIcon, CheckCircle2, Database } from 'lucide-react';
 import { useData, INITIAL_PAGE_HEROES } from '../../context/DataContext';
 import { MediaPickerModal } from './MediaLibraryPanel';
 
 export default function PageContentsPanel() {
-  const { pageContents, savePageContent, deletePageContent } = useData();
+  const { pageContents, savePageContent, deletePageContent, syncAllSectionsToApi, apiConnected } = useData();
   const pageOptions = Object.keys(INITIAL_PAGE_HEROES);
   const [filterSlug, setFilterSlug] = useState('all');
   const [editing, setEditing] = useState(null);
   const [showMediaPicker, setShowMediaPicker] = useState(false);
   const [savedMsg, setSavedMsg] = useState('');
+  const [syncing, setSyncing] = useState(false);
 
   const filtered = filterSlug === 'all'
     ? pageContents
@@ -43,21 +44,45 @@ export default function PageContentsPanel() {
     }
   };
 
+  const handleSyncAll = async () => {
+    setSyncing(true);
+    try {
+      await syncAllSectionsToApi();
+      setSavedMsg('All 15 pages synced to MySQL!');
+      setTimeout(() => setSavedMsg(''), 4000);
+    } catch (err) {
+      alert(err.message || 'Failed to sync to MySQL');
+    } finally {
+      setSyncing(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">Page Contents Manager</h2>
+          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">Page Contents &amp; Images Manager</h2>
           <p className="text-xs text-white/50 mt-1">
-            Manage section headlines, copy, images, CTAs, and visibility across all website pages.
+            Edit individual page sections, images, headlines, copy, CTAs, and visibility matching the live frontend.
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           {savedMsg && (
             <span className="text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-full flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> {savedMsg}
             </span>
+          )}
+          {apiConnected && (
+            <button
+              type="button"
+              onClick={handleSyncAll}
+              disabled={syncing}
+              className="bg-[#18191D] border border-white/15 text-white text-xs font-medium px-3.5 py-2 rounded-lg hover:bg-white/[0.08] transition-colors flex items-center gap-1.5"
+            >
+              <Database className="w-3.5 h-3.5 text-emerald-400" />
+              <span>{syncing ? 'Syncing...' : 'Sync All to MySQL'}</span>
+            </button>
           )}
           <button
             type="button"
@@ -96,8 +121,21 @@ export default function PageContentsPanel() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {filtered.map((sec) => (
-          <div key={`${sec.page_slug}-${sec.section_key}`} className="bg-[#18191D] border border-white/[0.08] rounded-xl p-5 flex flex-col justify-between gap-4">
-            <div className="space-y-2">
+          <div key={`${sec.page_slug}-${sec.section_key}`} className="bg-[#18191D] border border-white/[0.08] rounded-xl overflow-hidden flex flex-col justify-between">
+            {sec.image_url && (
+              <div className="h-40 bg-[#0B0C0E] border-b border-white/[0.07] overflow-hidden relative">
+                <img
+                  src={sec.image_url}
+                  alt={sec.title || sec.section_label}
+                  className="w-full h-full object-cover object-center"
+                />
+                <span className="absolute bottom-2 left-2 text-[10px] font-mono bg-black/75 text-white/80 px-2 py-0.5 rounded">
+                  {sec.image_url}
+                </span>
+              </div>
+            )}
+
+            <div className="p-5 space-y-2 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[10px] font-mono bg-white/[0.06] text-white/75 px-2.5 py-0.5 rounded">
                   /{sec.page_slug} • {sec.section_key}
@@ -116,17 +154,22 @@ export default function PageContentsPanel() {
                 </button>
               </div>
               <h3 className="text-sm font-semibold text-white">{sec.title || sec.section_label}</h3>
-              {sec.subtitle && <div className="text-xs text-white/55">{sec.subtitle}</div>}
+              {sec.subtitle && <div className="text-xs text-amber-300/90">{sec.subtitle}</div>}
               <p className="text-xs text-white/65 line-clamp-3">{sec.body_text}</p>
+              {sec.cta_label && (
+                <div className="text-[10px] font-mono text-white/45 pt-1">
+                  CTA: <span className="text-white/80">{sec.cta_label}</span> → {sec.cta_link || '#'}
+                </div>
+              )}
             </div>
 
-            <div className="flex items-center justify-between pt-3 border-t border-white/[0.07]">
+            <div className="px-5 py-3 border-t border-white/[0.07] flex items-center justify-between bg-[#141518]">
               <button
                 type="button"
                 onClick={() => setEditing(sec)}
-                className="text-xs font-medium text-white/80 hover:text-white"
+                className="text-xs font-medium text-white/85 hover:text-white"
               >
-                Edit Section →
+                Edit Content &amp; Image →
               </button>
               <button
                 type="button"
@@ -145,7 +188,7 @@ export default function PageContentsPanel() {
       </div>
 
       {editing && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setEditing(null)}>
+        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setEditing(null)}>
           <div className="bg-[#18191D] border border-white/15 text-white max-w-2xl w-full rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <h3 className="text-lg font-semibold mb-4">
               {editing.id ? 'Edit Page Section' : 'Create Page Section'}
@@ -223,6 +266,9 @@ export default function PageContentsPanel() {
                     <ImageIcon className="w-3.5 h-3.5" /> Pick
                   </button>
                 </div>
+                {editing.image_url && (
+                  <img src={editing.image_url} alt="Preview" className="mt-2 h-24 rounded-lg object-cover border border-white/10" />
+                )}
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

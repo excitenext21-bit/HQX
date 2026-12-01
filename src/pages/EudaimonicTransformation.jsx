@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useData } from '../context/DataContext';
 import {
   Crown,
   GitMerge,
@@ -192,6 +193,9 @@ export default function EudaimonicTransformation() {
     }
   };
 
+  const { getPageHero } = useData();
+  const eudaimonicHero = getPageHero('eudaimonic-transformation');
+
   const ActivePillarIcon = activePillar && pillars[activePillar] ? pillars[activePillar].icon : null;
   const currentDomain = matrixDomains[activeDomain];
   const DomainIcon = currentDomain.icon;
@@ -226,7 +230,7 @@ export default function EudaimonicTransformation() {
           >
             {/* Layer 1: Base Sunrise Sky & Horizon */}
             <img
-              src="/images/eudaimonic-hero-sunrise.jpg"
+              src={eudaimonicHero?.media_url || '/images/eudaimonic-hero-sunrise.jpg'}
               alt=""
               className="w-full h-full object-cover object-center contrast-[1.06] saturate-[1.05]"
             />

@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Sparkles, Mic2, ShieldCheck, Coins, Zap, Users, Target, MessageSquare, Heart, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import ConferenceStage3D from '../components/keynotes/ConferenceStage3D';
+import { useData } from '../context/DataContext';
 
 export default function Keynotes() {
+  const { getPageSection } = useData();
+  const fridaySec = getPageSection('keynotes', 'friday_talks');
   const [selectedEventIdx, setSelectedEventIdx] = useState(0);
   const [activeEventFilter, setActiveEventFilter] = useState('All');
   const topics = [
@@ -264,12 +267,12 @@ export default function Keynotes() {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 mb-6 sm:mb-8 pb-4 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#0A0A0A] leading-[1.08]">
-                Friday Talks <br />
-                <span className="text-[#666666] font-light">Catalyzing Workplace Vitality</span>
+                {fridaySec?.title || 'Friday Talks'} <br />
+                <span className="text-[#666666] font-light">{fridaySec?.subtitle || 'Catalyzing Workplace Vitality'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Friday talks are an essential tool for promoting employee engagement, open communication, and holistic well-being in the workplace.
+              {fridaySec?.body_text || 'Friday talks are an essential tool for promoting employee engagement, open communication, and holistic well-being in the workplace.'}
             </p>
           </div>
 
@@ -279,7 +282,7 @@ export default function Keynotes() {
             <div className="lg:col-span-5">
               <div className="group/stage rounded-[28px] overflow-hidden shadow-2xl border border-hq-black/10 bg-hq-black aspect-[4/3.6] lg:max-h-[440px] w-full relative">
                 <img
-                  src="/images/hero_showcase/manny_ikigai_grand_stage.jpg"
+                  src={fridaySec?.image_url || '/images/hero_showcase/manny_ikigai_grand_stage.jpg'}
                   alt="Manny Anchan Keynote on Stage"
                   loading="lazy"
                   decoding="async"

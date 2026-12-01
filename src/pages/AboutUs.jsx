@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useData } from '../context/DataContext';
 import { 
   Award, 
   Users, 
@@ -334,6 +335,10 @@ export default function AboutUs() {
     ? corporateEngagements 
     : corporateEngagements.filter(item => item.category === activeTab);
 
+  const { getPageHero, getPageSection } = useData();
+  const aboutHero = getPageHero('about-us');
+  const aboutShowcase = getPageSection('about-us', 'showcase_media');
+
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
       {/* ARCHITECTURAL EDITORIAL HERO SECTION - BLACK SCREEN-FITTING LUXURY */}
@@ -365,28 +370,28 @@ export default function AboutUs() {
                   style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
                   className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
-                  Architecting Purpose, <br />
+                  {aboutHero?.title || 'Architecting Purpose,'} <br />
                   <span 
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                     className="text-hq-yellow font-bold"
                   >
-                    Vitality & Performance
+                    {aboutHero?.highlight || 'Vitality & Performance'}
                   </span>
                 </h1>
 
                 <p className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8">
-                  We specialize in architecting purpose, vitality and enterprise performance. Synthesizing empirical neuroscience, ancient Japanese eudaimonia, and boardroom stewardship across 9 nations and 16 Indian states.
+                  {aboutHero?.subtitle || 'We specialize in architecting purpose, vitality and enterprise performance. Synthesizing empirical neuroscience, ancient Japanese eudaimonia, and boardroom stewardship across 9 nations and 16 Indian states.'}
                 </p>
 
                 <div className="pt-2">
                   <Link 
-                    to="/why-hqx"
+                    to={aboutHero?.cta_primary_link || '/why-hqx'}
                     className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                   >
                     {/* Top border line */}
                     <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                    <span className="relative z-10 font-semibold tracking-widest">WHY CHOOSE HQX</span>
+                    <span className="relative z-10 font-semibold tracking-widest">{aboutHero?.cta_primary_label || 'WHY CHOOSE HQX'}</span>
 
                     <svg 
                       className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0" 
@@ -427,7 +432,7 @@ export default function AboutUs() {
                 <div className="flex flex-col items-center gap-3 transform translate-y-2 lg:translate-y-3.5 shrink-0">
                   <div className="w-20 sm:w-24 md:w-28 lg:w-34 xl:w-36 h-[255px] sm:h-[330px] md:h-[380px] lg:h-[430px] rounded-full overflow-hidden shadow-2xl border-2 border-white/20 hover:border-hq-yellow/80 relative group transition-all duration-500 bg-[#141414]">
                     <img 
-                      src="/images/hero_showcase/manny_stage_standing.png" 
+                      src={aboutShowcase?.image_url || '/images/hero_showcase/manny_stage_standing.png'} 
                       alt="Manny Anchan - Executive Keynote Stage" 
                       onError={(e) => { e.target.src = '/manny-hero.jpg'; }}
                       className="w-full h-full object-cover object-top filter contrast-110 brightness-100 group-hover:scale-110 transition-all duration-700" 

@@ -14,8 +14,12 @@ import {
   Zap
 } from 'lucide-react';
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
+import { useData } from '../context/DataContext';
 
 export default function LeadershipDeepDive() {
+  const { getPageHero, getPageSection } = useData();
+  const lddHero = getPageHero('leadership-deep-dive');
+  const icebergSec = getPageSection('leadership-deep-dive', 'iceberg_immersion');
   const [activeClient, setActiveClient] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
 
@@ -348,28 +352,28 @@ export default function LeadershipDeepDive() {
                   style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
                   className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
-                  Leadership <br />
+                  {lddHero?.title || 'Leadership'} <br />
                   <span
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                     className="text-hq-yellow font-bold"
                   >
-                    Deep Dive
+                    {lddHero?.highlight || 'Deep Dive'}
                   </span>
                 </h1>
 
                 <p className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8">
-                  Unlock your potential, navigate complexity, bounce back, prioritize, align with purpose, learn and adapt, embrace fulfilment, build high-performing teams, and pursue passions.
+                  {lddHero?.subtitle || 'Unlock your potential, navigate complexity, bounce back, prioritize, align with purpose, learn and adapt, embrace fulfilment, build high-performing teams, and pursue passions.'}
                 </p>
 
                 <div className="pt-2">
                   <Link
-                    to="/contact"
+                    to={lddHero?.cta_primary_link || '/contact'}
                     className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                   >
                     {/* Top border line */}
                     <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                    <span className="relative z-10 font-semibold tracking-widest">RESERVE IMMERSION</span>
+                    <span className="relative z-10 font-semibold tracking-widest">{lddHero?.cta_primary_label || 'RESERVE IMMERSION'}</span>
 
                     <svg
                       className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0"
@@ -419,7 +423,7 @@ export default function LeadershipDeepDive() {
 
                   {/* Layer 1: Crisp Mountain Peak Above Water (0% - 36%) */}
                   <img
-                    src="/images/leadership-iceberg.jpg"
+                    src={icebergSec?.image_url || '/images/leadership-iceberg.jpg'}
                     alt="Leadership Deep Dive — Beneath the Surface"
                     style={{
                       WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 32%, transparent 37%)',
@@ -430,7 +434,7 @@ export default function LeadershipDeepDive() {
 
                   {/* Layer 2: Submerged Mountain Depth with Live Water-Ripple Refraction (32% - 100%) */}
                   <motion.img
-                    src="/images/leadership-iceberg.jpg"
+                    src={icebergSec?.image_url || '/images/leadership-iceberg.jpg'}
                     alt=""
                     aria-hidden="true"
                     animate={{

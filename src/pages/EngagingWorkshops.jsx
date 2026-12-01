@@ -2,8 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Clock, Users, ArrowRight, Heart, Lightbulb, Target, Zap, BookOpen } from 'lucide-react';
+import { useData } from '../context/DataContext';
 
 export default function EngagingWorkshops() {
+  const { getPageSection } = useData();
+  const roundtableSec = getPageSection('engaging-workshops', 'roundtable_immersion');
   const [isLightOn, setIsLightOn] = useState(true);
   const [hoveredWorkshop, setHoveredWorkshop] = useState(0);
 
@@ -606,17 +609,17 @@ export default function EngagingWorkshops() {
 
               <div className="relative flex-1 rounded-xl overflow-hidden bg-black min-h-[260px]">
                 <img
-                  src="/images/hero_showcase/manny_roundtable_engagement.jpg"
+                  src={roundtableSec?.image_url || '/images/hero_showcase/manny_roundtable_engagement.jpg'}
                   alt="Manny Anchan leading an interactive HQX corporate workshop"
                   className="w-full h-full object-cover object-center"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3.5 left-4 right-4 text-left">
                   <div className="font-display text-sm font-semibold text-white">
-                    Authentic Dialogue &amp; Gratitude Journals
+                    {roundtableSec?.title || 'Authentic Dialogue & Gratitude Journals'}
                   </div>
                   <div className="font-body text-xs text-white/65">
-                    From &ldquo;Happiness Decoded&rdquo; &bull; Ch. 1&ndash;10
+                    {roundtableSec?.subtitle || 'From “Happiness Decoded” • Ch. 1–10'}
                   </div>
                 </div>
               </div>

@@ -4,7 +4,8 @@ import { BookOpen, Star, ExternalLink, Quote, Check, ArrowRight, Award } from 'l
 import { useData } from '../context/DataContext';
 
 export default function Books() {
-  const { books } = useData();
+  const { books, getPageSection } = useData();
+  const spotlight = getPageSection('books', 'author_spotlight');
   const [selectedBook, setSelectedBook] = useState(books.find(b => b.year === '2020') || books[0]);
 
   return (
@@ -273,7 +274,7 @@ export default function Books() {
             <div className="lg:col-span-5 flex justify-center">
               <div className="relative w-full max-w-[400px] aspect-[3/4] rounded-2xl sm:rounded-3xl overflow-hidden shadow-2xl border border-white/15 group">
                 <img
-                  src="/images/hero_showcase/manny_happiness_decoded_book.jpg"
+                  src={spotlight?.image_url || '/images/hero_showcase/manny_happiness_decoded_book.jpg'}
                   alt="Manny Anchan holding Happiness Decoded"
                   className="w-full h-full object-cover filter contrast-105 group-hover:scale-105 transition-transform duration-700"
                 />
@@ -288,11 +289,11 @@ export default function Books() {
             {/* Editorial Content */}
             <div className="lg:col-span-7 space-y-5">
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white leading-tight">
-                Gifting Eudaimonic Clarity <br />
-                <span className="text-hq-yellow font-light">to Global Leaders & Cohorts</span>
+                {spotlight?.title || 'Gifting Eudaimonic Clarity'} <br />
+                <span className="text-hq-yellow font-light">{spotlight?.subtitle || 'to Global Leaders & Cohorts'}</span>
               </h2>
               <p className="font-body text-sm sm:text-base text-white/75 font-light leading-relaxed">
-                Manny Anchan’s publications are not merely reading material; they serve as tactical executive companions distributed across Fortune 500 boardrooms, banking conglomerates, and elite leadership offsites worldwide. Each edition translates decades of frontline institutional experience into actionable daily mastery.
+                {spotlight?.body_text || 'Manny Anchan’s publications are not merely reading material; they serve as tactical executive companions distributed across Fortune 500 boardrooms, banking conglomerates, and elite leadership offsites worldwide. Each edition translates decades of frontline institutional experience into actionable daily mastery.'}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                 <div className="p-4 rounded-xl bg-white/5 border border-white/10">

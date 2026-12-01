@@ -1158,6 +1158,34 @@ export const INITIAL_PAGE_HEROES = {
     cta_secondary_link: '',
     media_url: '',
     media_type: 'image'
+  },
+  'eudaimonic-transformation': {
+    page_slug: 'eudaimonic-transformation',
+    page_label: 'Eudaimonic Transformation',
+    eyebrow: 'PHILOSOPHY & SCIENCE',
+    title: 'Eudaimonic',
+    highlight: 'Transformation',
+    subtitle: 'Moving organizations beyond fleeting perks into deep, purpose-driven human flourishing.',
+    cta_primary_label: 'Explore Framework',
+    cta_primary_link: '#framework',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '/images/eudaimonic-hero-sunrise.jpg',
+    media_type: 'image'
+  },
+  'well-being-ethos': {
+    page_slug: 'well-being-ethos',
+    page_label: 'Well-Being Ethos',
+    eyebrow: 'THE 5-PILLAR MODEL',
+    title: 'Those Who Feel Better',
+    highlight: 'Work Better',
+    subtitle: 'A holistic framework uniting physical vitality, emotional poise, financial clarity, and spiritual purpose.',
+    cta_primary_label: 'Explore Pillars',
+    cta_primary_link: '#ethos-pillars',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '/images/wellbeing-halo-man.jpg',
+    media_type: 'image'
   }
 };
 
@@ -1183,7 +1211,7 @@ export const INITIAL_PAGE_CONTENTS = [
     section_label: 'NSG Warrior Showcase',
     title: 'The Inner Strength of a Warrior',
     subtitle: 'HQx Global × National Security Guard',
-    body_text: 'Four-hour mental wellness workshop for the Elite Black Cat commandos of the NSG at Manesar head base alongside Maj Anil Kumar, Shaurya Chakra (Retd.).',
+    body_text: 'It was an honour to lead a four-hour mental wellness (in person) workshop for the Elite Black Cat commandos of the NSG at Manesar head base alongside Maj Anil Kumar, Shaurya Chakra (Retd.).',
     image_url: '/images/nsg-warrior-stage.jpg',
     cta_label: '',
     cta_link: '',
@@ -1192,12 +1220,208 @@ export const INITIAL_PAGE_CONTENTS = [
   },
   {
     id: 3,
+    page_slug: 'home',
+    section_key: 'reasons_header',
+    section_label: '4 Reasons Productive Section',
+    title: '4 reason why Manny will make your Employee Productive',
+    subtitle: 'Hands-on. Immersive. Experiential. Disciplined.',
+    body_text: 'Employee well-being is a strategic, hands-on, immersive, and disciplined investment that enhances intrinsic motivation, increases productivity, and elevates retention.',
+    image_url: '',
+    cta_label: 'Explore The 5-Pillar Ethos Model',
+    cta_link: '#worklife-section',
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 4,
+    page_slug: 'about-us',
+    section_key: 'showcase_media',
+    section_label: 'About Us Stage & Video Showcase',
+    title: 'Architecting Purpose, Vitality & Performance',
+    subtitle: 'Empirical Neuroscience & Boardroom Stewardship',
+    body_text: 'We specialize in architecting purpose, vitality and enterprise performance across 9 nations and 16 Indian states.',
+    image_url: '/images/hero_showcase/manny_stage_standing.png',
+    cta_label: 'WHY CHOOSE HQX',
+    cta_link: '/why-hqx',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 5,
+    page_slug: 'founder',
+    section_key: 'founder_bio',
+    section_label: 'About the Founder Section',
+    title: 'Manny Anchan',
+    subtitle: 'About the Founder',
+    body_text: 'Manny Anchan is a dynamic motivational speaker known for his engaging storytelling and powerful insights. His talks focus on personal growth, resilience, and the importance of a positive mindset.',
+    image_url: '/images/hero_showcase/manny_founder_yellow_glasses.jpg',
+    cta_label: 'Book Manny Anchan',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 6,
+    page_slug: 'why-hqx',
+    section_key: 'impacted_industries',
+    section_label: 'Industries & Institutions Impacted',
+    title: 'Industries & Academic Institutions Impacted',
+    subtitle: 'Cross-Sector Transformation',
+    body_text: 'From global investment banks and elite defense commands to healthcare networks and premier business schools.',
+    image_url: '/images/hero_showcase/manny_absa_bank.jpg',
+    cta_label: 'Initiate Engagement',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 7,
+    page_slug: 'eudaimonic-transformation',
+    section_key: 'sunrise_philosophy',
+    section_label: 'Eudaimonic Philosophy Section',
+    title: 'Beyond Hedonic Perks to Eudaimonic Purpose',
+    subtitle: 'Ancient Wisdom × Modern Neuroscience',
+    body_text: 'Sustainable high performance emerges when individuals align daily work with inner meaning, resilience, and authentic connection.',
+    image_url: '/images/eudaimonic-hero-sunrise.jpg',
+    cta_label: 'Explore Well-Being Ethos',
+    cta_link: '/well-being-ethos',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 8,
+    page_slug: 'well-being-ethos',
+    section_key: 'halo_ethos',
+    section_label: '5-Pillar Well-Being Ethos',
+    title: 'Those Who Feel Better Work Better',
+    subtitle: 'The 5-Pillar HQX Model',
+    body_text: 'Physical vitality, emotional regulation, cognitive clarity, financial confidence, and purposeful contribution.',
+    image_url: '/images/wellbeing-halo-man.jpg',
+    cta_label: 'Initiate Intervention',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 9,
+    page_slug: 'leadership-deep-dive',
+    section_key: 'iceberg_immersion',
+    section_label: 'Leadership Iceberg Immersion',
+    title: 'Beneath the Surface of Executive Leadership',
+    subtitle: 'C-Suite Offsites & Alignment',
+    body_text: 'Unlock potential, navigate complexity, bounce back, prioritize, align with purpose, and build high-performing teams.',
+    image_url: '/images/leadership-iceberg.jpg',
+    cta_label: 'RESERVE IMMERSION',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 10,
+    page_slug: 'engaging-workshops',
+    section_key: 'roundtable_immersion',
+    section_label: 'Live Roundtable Immersion',
+    title: 'Authentic Dialogue & Gratitude Journals',
+    subtitle: 'HQ Functional Model • Live Immersion',
+    body_text: 'Misogi-inspired renewal rituals, restful recovery, and movement habits that sustain vitality across demanding sprints.',
+    image_url: '/images/hero_showcase/manny_roundtable_engagement.jpg',
+    cta_label: 'Book Workshop',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 11,
+    page_slug: 'keynotes',
+    section_key: 'friday_talks',
+    section_label: 'Friday Talks Spotlight',
+    title: 'Friday Talks',
+    subtitle: 'Catalyzing Workplace Vitality',
+    body_text: 'Friday talks are an essential tool for promoting employee engagement, open communication, and holistic well-being in the workplace.',
+    image_url: '/images/hero_showcase/manny_ikigai_grand_stage.jpg',
+    cta_label: 'Book A Keynote',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 12,
+    page_slug: 'micro-courses',
+    section_key: 'mini_masteries',
+    section_label: '100-Day Mini Masteries Banner',
+    title: '100-Day Micro Courses',
+    subtitle: '10 Minutes Daily Habit Design',
+    body_text: 'Digital 100-day courses that can be done at your own pace and from anywhere. Systematically re-engineer habits, emotional poise, and financial well-being.',
+    image_url: '/images/courses/mini-masteries-bg.jpg',
+    cta_label: 'BROWSE MINI MASTERIES',
+    cta_link: '#courses-catalog',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 13,
+    page_slug: 'happyu-app',
+    section_key: 'app_overview',
+    section_label: 'HappyU Digital Companion',
+    title: 'Pocket Well-Being Companion for Enterprises',
+    subtitle: 'Daily Check-Ins & Pulse Analytics',
+    body_text: 'Equip every employee with guided mindfulness, gratitude streaks, habit trackers, and measurable organizational happiness telemetry.',
+    image_url: '/images/hero_showcase/manny_stage_standing.png',
+    cta_label: 'Request Enterprise Demo',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 14,
+    page_slug: 'team',
+    section_key: 'faculty_intro',
+    section_label: 'Global Faculty Directory Intro',
+    title: 'Our Team & Advisory Faculty',
+    subtitle: 'Multidisciplinary Mentors',
+    body_text: 'Executive coaches, clinical psychologists, mindfulness teachers, and financial educators united by purpose.',
+    image_url: '/images/hero_showcase/manny_cap_square.jpg',
+    cta_label: 'Request Advisory Session',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 15,
+    page_slug: 'podcast',
+    section_key: 'podcast_spotlight',
+    section_label: 'Podcast & Press Spotlight',
+    title: 'The Happiness Samurai Podcast',
+    subtitle: 'Conversations on Purpose & Leadership',
+    body_text: 'Watch and listen to candid dialogues with global leaders, Olympians, clinicians, and change-makers.',
+    image_url: '/images/hero_showcase/manny_tedx_katra_stage.jpg',
+    cta_label: 'Listen on Spotify',
+    cta_link: 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 16,
+    page_slug: 'books',
+    section_key: 'author_spotlight',
+    section_label: 'Author Spotlight & Collector Edition',
+    title: 'Gifting Eudaimonic Clarity',
+    subtitle: 'to Global Leaders & Cohorts',
+    body_text: 'Manny Anchan’s publications serve as tactical executive companions distributed across Fortune 500 boardrooms, banking conglomerates, and elite leadership offsites worldwide.',
+    image_url: '/images/hero_showcase/manny_happiness_decoded_book.jpg',
+    cta_label: 'Inquire for Bulk Orders',
+    cta_link: '/contact',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 17,
     page_slug: 'contact',
     section_key: 'booking_intro',
     section_label: 'Contact Page Intro',
-    title: 'Initiate an Enterprise Conversation',
+    title: "Let's Transform Your Corporate Culture",
     subtitle: 'Direct Executive Desk',
-    body_text: 'Reach out for leadership immersions, keynotes, workshops, or HappyU enterprise licensing.',
+    body_text: 'Whether you are orchestrating an annual C-Suite retreat or a high-velocity workshop for 500 managers, our advisory team curates a tailored diagnostic and rollout plan.',
     image_url: '',
     cta_label: 'Transmit Corporate Booking Request',
     cta_link: '',
@@ -1318,7 +1542,17 @@ export function DataProvider({ children }) {
           setPageHeroes((prev) => ({ ...prev, ...data.heroes }));
         }
         if (Array.isArray(data.contents) && data.contents.length > 0) {
-          setPageContents(data.contents);
+          setPageContents(() => {
+            const merged = [...INITIAL_PAGE_CONTENTS];
+            data.contents.forEach((dbSec) => {
+              const idx = merged.findIndex(
+                (m) => m.page_slug === dbSec.page_slug && m.section_key === dbSec.section_key
+              );
+              if (idx >= 0) merged[idx] = { ...merged[idx], ...dbSec };
+              else merged.push(dbSec);
+            });
+            return merged;
+          });
         }
         if (Array.isArray(data.icons) && data.icons.length > 0) {
           setPageIcons(data.icons);
@@ -1483,6 +1717,26 @@ export function DataProvider({ children }) {
 
   const getPageSection = (slug, sectionKey) =>
     pageContents.find((c) => c.page_slug === slug && c.section_key === sectionKey) || null;
+
+  const syncAllSectionsToApi = async () => {
+    if (!apiConnected || !authToken) {
+      throw new Error('Sign in with Hostinger MySQL connected first.');
+    }
+    for (const hero of Object.values(pageHeroes)) {
+      await cmsApi.saveHero(hero);
+    }
+    for (const sec of pageContents) {
+      await cmsApi.saveContent(sec);
+    }
+    for (const ico of pageIcons) {
+      await cmsApi.saveIcon(ico);
+    }
+    await cmsApi.syncCollection('faculty', faculty);
+    await cmsApi.syncCollection('courses', courses);
+    await cmsApi.syncCollection('books', books);
+    await cmsApi.syncCollection('podcasts', podcasts);
+    await cmsApi.syncCollection('engagements', engagements);
+  };
 
   const savePageIcon = async (icon) => {
     setPageIcons((prev) => {
@@ -1740,6 +1994,7 @@ export function DataProvider({ children }) {
       savePageContent,
       deletePageContent,
       getPageSection,
+      syncAllSectionsToApi,
       savePageIcon,
       deletePageIcon,
       getPageIcon,

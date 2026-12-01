@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
+import { useData } from '../context/DataContext';
 import { 
   Brain, 
   Heart, 
@@ -116,6 +117,9 @@ export default function WellBeingEthos() {
     nutrition: '/profile_assets/page_8_img_1_602.jpeg',
   };
 
+  const { getPageSection } = useData();
+  const haloSec = getPageSection('well-being-ethos', 'halo_ethos');
+
   const currentPillar = pillars.find(p => p.id === selectedPillar) || pillars[0];
   const PillarIcon = currentPillar.icon;
 
@@ -129,7 +133,7 @@ export default function WellBeingEthos() {
           
           {/* Base Man Image (Anchored naturally to the right, fully visible, pure black void) */}
           <img 
-            src="/images/wellbeing-halo-man.jpg" 
+            src={haloSec?.image_url || '/images/wellbeing-halo-man.jpg'} 
             alt="Well-Being Ethos - Those Who Feel Better Work Better" 
             className="absolute right-0 top-0 h-full w-auto max-w-none object-contain object-right filter contrast-110 brightness-100"
           />

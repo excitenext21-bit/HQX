@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
+import { useData } from '../context/DataContext';
 import { 
   Compass, 
   Sparkles, 
@@ -24,6 +25,9 @@ import {
 } from 'lucide-react';
 
 export default function MicroCourses() {
+  const { getPageHero, getPageSection } = useData();
+  const mcHero = getPageHero('micro-courses');
+  const miniSec = getPageSection('micro-courses', 'mini_masteries');
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [enrolledSuccess, setEnrolledSuccess] = useState(false);
   const [enrollForm, setEnrollForm] = useState({ name: '', email: '' });
@@ -167,25 +171,25 @@ export default function MicroCourses() {
                 <h1
                   className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
-                  100-Day <br />
+                  {mcHero?.title || '100-Day'} <br />
                   <span
                     className="text-hq-yellow font-bold"
                   >
-                    Micro Courses
+                    {mcHero?.highlight || 'Micro Courses'}
                   </span>
                 </h1>
 
                 <p className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8">
-                  Digital 100-day courses that can be done at your own pace and from anywhere. 10 minutes of daily micro-learning that systematically re-engineers habits, emotional poise, purpose alignment, and financial well-being.
+                  {mcHero?.subtitle || 'Digital 100-day courses that can be done at your own pace and from anywhere. 10 minutes of daily micro-learning that systematically re-engineers habits, emotional poise, purpose alignment, and financial well-being.'}
                 </p>
 
                 <div className="pt-1 flex flex-wrap items-center gap-6">
                   <a
-                    href="#courses-catalog"
+                    href={mcHero?.cta_primary_link || '#courses-catalog'}
                     className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                   >
                     <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
-                    <span className="relative z-10 font-semibold tracking-widest">BROWSE MINI MASTERIES</span>
+                    <span className="relative z-10 font-semibold tracking-widest">{mcHero?.cta_primary_label || 'BROWSE MINI MASTERIES'}</span>
                     <svg
                       className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0"
                       viewBox="0 0 20 10"

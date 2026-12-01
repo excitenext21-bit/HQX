@@ -16,6 +16,7 @@ import {
   Compass
 } from 'lucide-react';
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
+import { useData } from '../context/DataContext';
 
 // Luxury cubic-bezier easing for Awwwards-caliber motion
 const luxuryEase = [0.16, 1, 0.3, 1];
@@ -42,6 +43,9 @@ const fadeUpVariants = {
 };
 
 export default function Founder() {
+  const { getPageHero, getPageSection } = useData();
+  const founderHero = getPageHero('founder');
+  const founderBio = getPageSection('founder', 'founder_bio');
   return (
     <div className="min-h-screen bg-hq-white text-hq-black overflow-x-hidden selection:bg-hq-yellow selection:text-black">
       
@@ -74,7 +78,7 @@ export default function Founder() {
             className="lg:col-span-6 relative h-[45vh] sm:h-[48vh] lg:h-full max-h-[74vh] overflow-hidden bg-black flex items-center justify-center order-1 lg:order-1"
           >
             <img 
-              src="/images/hero_showcase/founder_hero_keynote_speaking.jpg"
+              src={founderHero?.media_url || '/images/hero_showcase/founder_hero_keynote_speaking.jpg'}
               alt="Manny Anchan - Keynote Speaker & Founder"
               onError={(e) => { e.target.src = '/manny-hero.jpg'; }}
               className="w-full h-full object-cover object-top filter contrast-[1.04] brightness-95"
@@ -181,7 +185,7 @@ export default function Founder() {
             >
               <div className="relative w-full max-w-[480px] sm:max-w-[520px] lg:max-w-none h-[480px] sm:h-[580px] lg:h-[640px] xl:h-[700px] rounded-[32px] sm:rounded-[44px] overflow-hidden shadow-2xl bg-[#1C1D21] border border-black/10 group">
                 <img 
-                  src="/images/hero_showcase/manny_founder_yellow_glasses.jpg" 
+                  src={founderBio?.image_url || '/images/hero_showcase/manny_founder_yellow_glasses.jpg'} 
                   alt="Manny Anchan - Founder, Happiness Samurai" 
                   className="w-full h-full object-cover object-top filter contrast-[1.03] group-hover:scale-102 transition-transform duration-700 ease-out" 
                 />
@@ -201,19 +205,18 @@ export default function Founder() {
             >
               {/* Reference Kicker: "About the Founder" */}
               <div className="text-sm font-serif italic text-hq-yellow/90 tracking-wide mb-3">
-                About the Founder
+                {founderBio?.subtitle || 'About the Founder'}
               </div>
 
               {/* Exact Heading Style Matching Dedicated Chapters */}
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] leading-[1.08] mb-6">
-                Manny <br />
-                <span className="text-[#666666] font-light">Anchan</span>
+                {founderBio?.title || 'Manny Anchan'}
               </h2>
 
               {/* Motivational Speaker Bio (Font Weight: 400) */}
               <div className="space-y-4 mb-8">
                 <p className="font-body text-sm sm:text-base text-[#1A1A1A] font-normal leading-relaxed">
-                  Manny Anchan is a dynamic motivational speaker known for his engaging storytelling and powerful insights. With a passion for inspiring others, he shares his journey of overcoming challenges and achieving success.
+                  {founderBio?.body_text || 'Manny Anchan is a dynamic motivational speaker known for his engaging storytelling and powerful insights. With a passion for inspiring others, he shares his journey of overcoming challenges and achieving success.'}
                 </p>
                 <p className="font-body text-sm sm:text-base text-[#1A1A1A] font-normal leading-relaxed">
                   Manny's talks focus on personal growth, resilience, and the importance of a positive mindset. His relatable approach and practical advice resonate with audiences, making him a sought-after speaker at conferences and workshops.
