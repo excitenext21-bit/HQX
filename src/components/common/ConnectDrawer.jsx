@@ -12,6 +12,7 @@ import {
   Radio,
   MessageSquare
 } from 'lucide-react';
+import { useData } from '../../context/DataContext';
 
 const XIcon = ({ className }) => (
   <svg viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -19,41 +20,21 @@ const XIcon = ({ className }) => (
   </svg>
 );
 
-const SOCIAL_LINKS = [
-  {
-    name: 'X (Twitter)',
-    handle: '@MannyAnchan',
-    href: 'https://x.com/MannyAnchan',
-    icon: XIcon
-  },
-  {
-    name: 'LinkedIn',
-    handle: 'HQX Global',
-    href: 'https://www.linkedin.com/in/manojsanchan/',
-    icon: Linkedin
-  },
-  {
-    name: 'YouTube',
-    handle: 'Keynotes & Podcast',
-    href: 'https://www.youtube.com/@happpinesssamurai1036',
-    icon: Youtube
-  },
-  {
-    name: 'Instagram',
-    handle: '@happinesssamurai',
-    href: 'https://www.instagram.com/happinesssamurai/',
-    icon: Instagram
-  },
-  {
-    name: 'Spotify',
-    handle: 'HQX Podcast',
-    href: 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g',
-    icon: Radio
-  }
-];
-
 export default function ConnectDrawer() {
+  const { siteSettings } = useData();
   const [isOpen, setIsOpen] = useState(false);
+
+  const SOCIAL_LINKS = [
+    { name: 'X (Twitter)', handle: '@MannyAnchan', href: siteSettings?.social_x || 'https://x.com/MannyAnchan', icon: XIcon },
+    { name: 'LinkedIn', handle: 'HQX Global', href: siteSettings?.social_linkedin || 'https://www.linkedin.com/in/manojsanchan/', icon: Linkedin },
+    { name: 'YouTube', handle: 'Keynotes & Podcast', href: siteSettings?.social_youtube || 'https://www.youtube.com/@happpinesssamurai1036', icon: Youtube },
+    { name: 'Instagram', handle: '@happinesssamurai', href: siteSettings?.social_instagram || 'https://www.instagram.com/happinesssamurai/', icon: Instagram },
+    { name: 'Spotify', handle: 'HQX Podcast', href: siteSettings?.social_spotify || 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g', icon: Radio }
+  ];
+
+  const phone = siteSettings?.contact_phone || '+91 97001 00800';
+  const email = siteSettings?.contact_email || 'connect@hqxglobal.com';
+  const whatsapp = (siteSettings?.whatsapp_number || '+919700100800').replace(/[^0-9]/g, '');
 
   useEffect(() => {
     const handleKeyDown = (e) => {
@@ -128,20 +109,20 @@ export default function ConnectDrawer() {
           {/* Contact Details (Icon + Value Only) */}
           <div className="space-y-2.5 mb-6">
             <a
-              href="tel:+919700100800"
+              href={`tel:${phone.replace(/\s+/g, '')}`}
               className="group flex items-center gap-3.5 p-3 rounded-2xl bg-white/80 hover:bg-white border border-black/10 hover:border-black/30 transition-all shadow-xs"
             >
               <div className="w-9 h-9 rounded-xl bg-[#0A0A0A] text-hq-yellow flex items-center justify-center shrink-0 shadow-xs">
                 <Phone className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1 font-display text-sm font-bold text-[#0A0A0A] group-hover:text-black transition-colors">
-                +91 97001 00800
+                {phone}
               </div>
               <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
             </a>
 
             <a
-              href="https://wa.me/919800000000"
+              href={`https://wa.me/${whatsapp}`}
               target="_blank"
               rel="noreferrer"
               className="group flex items-center gap-3.5 p-3 rounded-2xl bg-white/80 hover:bg-white border border-black/10 hover:border-[#25D366]/50 transition-all shadow-xs"
@@ -156,21 +137,21 @@ export default function ConnectDrawer() {
                   WhatsApp
                 </div>
                 <div className="font-display text-sm font-bold text-[#0A0A0A] group-hover:text-[#128C7E] transition-colors">
-                  +91 98000 00000
+                  {siteSettings?.whatsapp_number || '+91 97001 00800'}
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-[#128C7E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
             </a>
 
             <a
-              href="mailto:connect@happinesssamurai.com"
+              href={`mailto:${email}`}
               className="group flex items-center gap-3 p-3 rounded-2xl bg-white/80 hover:bg-white border border-black/10 hover:border-black/30 transition-all shadow-xs"
             >
               <div className="w-9 h-9 rounded-xl bg-[#0A0A0A] text-hq-yellow flex items-center justify-center shrink-0 shadow-xs">
                 <Mail className="w-4 h-4" />
               </div>
-              <div className="min-w-0 flex-1 font-body text-[15px] sm:text-xs font-semibold text-[#0A0A0A] group-hover:text-black transition-colors whitespace-nowrap">
-                connect@happinesssamurai.com
+              <div className="min-w-0 flex-1 font-body text-[15px] sm:text-xs font-semibold text-[#0A0A0A] group-hover:text-black transition-colors whitespace-nowrap truncate">
+                {email}
               </div>
               <ArrowUpRight className="w-4 h-4 text-black/40 group-hover:text-black group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
             </a>

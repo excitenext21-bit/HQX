@@ -49,45 +49,59 @@ function ScrollToTop() {
   return null;
 }
 
+function AppShell() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith('/admin');
+
+  return (
+    <>
+      <RouteSEO />
+      <ScrollToTop />
+      {!isAdminRoute && <FluexaPageTransition />}
+      {!isAdminRoute && <GlobalSectionReveal />}
+      <div className={`flex flex-col min-h-screen transition-colors duration-200 ${
+        isAdminRoute ? 'bg-[#111214] text-white' : 'bg-hq-white dark:bg-[#07080B] text-hq-black dark:text-white'
+      }`}>
+        {!isAdminRoute && <Navbar />}
+        <main className="flex-1">
+          <Suspense fallback={<div className="min-h-screen bg-[#07080B]" />}>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about-us" element={<AboutUs />} />
+              <Route path="/about" element={<AboutUs />} />
+              <Route path="/founder" element={<Founder />} />
+              <Route path="/why-hqx" element={<WhyHQX />} />
+              <Route path="/eudaimonic-transformation" element={<EudaimonicTransformation />} />
+              <Route path="/well-being-ethos" element={<WellBeingEthos />} />
+              <Route path="/leadership-deep-dive" element={<LeadershipDeepDive />} />
+              <Route path="/engaging-workshops" element={<EngagingWorkshops />} />
+              <Route path="/keynotes" element={<Keynotes />} />
+              <Route path="/micro-courses" element={<MicroCourses />} />
+              <Route path="/happyu-app" element={<HappyUApp />} />
+              <Route path="/team" element={<Team />} />
+              <Route path="/podcast" element={<Podcast />} />
+              <Route path="/books" element={<Books />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/admin" element={<AdminCMS />} />
+              <Route path="/admin/*" element={<AdminCMS />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </Suspense>
+        </main>
+        {!isAdminRoute && <Footer />}
+        {!isAdminRoute && <BackToTop />}
+        {!isAdminRoute && <ConnectDrawer />}
+      </div>
+    </>
+  );
+}
+
 export default function App() {
   return (
     <ThemeProvider>
       <DataProvider>
         <Router>
-          <RouteSEO />
-          <ScrollToTop />
-          <FluexaPageTransition />
-          <GlobalSectionReveal />
-          <div className="flex flex-col min-h-screen bg-hq-white dark:bg-[#07080B] text-hq-black dark:text-white transition-colors duration-200">
-            <Navbar />
-            <main className="flex-1">
-              <Suspense fallback={<div className="min-h-screen bg-[#07080B]" />}>
-                <Routes>
-                  <Route path="/" element={<Home />} />
-                  <Route path="/about-us" element={<AboutUs />} />
-                  <Route path="/about" element={<AboutUs />} />
-                  <Route path="/founder" element={<Founder />} />
-                  <Route path="/why-hqx" element={<WhyHQX />} />
-                  <Route path="/eudaimonic-transformation" element={<EudaimonicTransformation />} />
-                  <Route path="/well-being-ethos" element={<WellBeingEthos />} />
-                  <Route path="/leadership-deep-dive" element={<LeadershipDeepDive />} />
-                  <Route path="/engaging-workshops" element={<EngagingWorkshops />} />
-                  <Route path="/keynotes" element={<Keynotes />} />
-                  <Route path="/micro-courses" element={<MicroCourses />} />
-                  <Route path="/happyu-app" element={<HappyUApp />} />
-                  <Route path="/team" element={<Team />} />
-                  <Route path="/podcast" element={<Podcast />} />
-                  <Route path="/books" element={<Books />} />
-                  <Route path="/contact" element={<Contact />} />
-                  <Route path="/admin" element={<AdminCMS />} />
-                  <Route path="*" element={<Home />} />
-                </Routes>
-              </Suspense>
-            </main>
-            <Footer />
-            <BackToTop />
-            <ConnectDrawer />
-          </div>
+          <AppShell />
         </Router>
       </DataProvider>
     </ThemeProvider>

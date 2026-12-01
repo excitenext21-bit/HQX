@@ -3,9 +3,13 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ParticleConnectionCanvas from '../components/common/ParticleConnectionCanvas';
+import DynamicIcon from '../components/common/DynamicIcon';
 
 export default function Contact() {
-  const { addInquiry } = useData();
+  const { addInquiry, siteSettings, getPageHero } = useData();
+  const hero = getPageHero('contact');
+  const phone = siteSettings?.contact_phone || '+91 97001 00800';
+  const email = siteSettings?.contact_email || 'connect@happinesssamurai.com';
   const [submitted, setSubmitted] = useState(false);
   const [form, setForm] = useState({
     name: '',
@@ -66,28 +70,28 @@ export default function Contact() {
                   style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
                   className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
-                  Book <br />
+                  {hero?.title || 'Book'} <br />
                   <span
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                     className="text-hq-yellow font-bold"
                   >
-                    Manny Anchan
+                    {hero?.highlight || 'Manny Anchan'}
                   </span>
                 </h1>
 
                 <p className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8">
-                  Reserve leadership immersions, executive offsites, disruptive townhalls, or digital enterprise licenses.
+                  {hero?.subtitle || 'Reserve leadership immersions, executive offsites, disruptive townhalls, or digital enterprise licenses.'}
                 </p>
 
                 <div className="pt-2 flex flex-wrap items-center gap-6">
                   <a
-                    href="#contact-form"
+                    href={hero?.cta_primary_link || '#contact-form'}
                     className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                   >
                     {/* Top border line */}
                     <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                    <span className="relative z-10 font-semibold tracking-widest">INITIATE INQUIRY</span>
+                    <span className="relative z-10 font-semibold tracking-widest">{hero?.cta_primary_label || 'INITIATE INQUIRY'}</span>
 
                     <svg
                       className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0"
@@ -114,14 +118,14 @@ export default function Contact() {
         {/* DOCKED PRIORITY DESK STRIP (MATCHING ABOUT US HERO SECTION) */}
         <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <a href="tel:+919700100800" className="flex items-center gap-2 hover:text-hq-yellow transition-colors">
+            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="flex items-center gap-2 hover:text-hq-yellow transition-colors">
               <span className="text-hq-yellow font-bold">PRIORITY DESK</span>
-              <span className="text-white/80">+91 97001 00800</span>
+              <span className="text-white/80">{phone}</span>
             </a>
             <span className="text-white/20 hidden md:inline">•</span>
-            <a href="mailto:connect@happinesssamurai.com" className="flex items-center gap-2 hover:text-hq-yellow transition-colors">
+            <a href={`mailto:${email}`} className="flex items-center gap-2 hover:text-hq-yellow transition-colors">
               <span className="text-hq-yellow font-bold">EMAIL</span>
-              <span className="text-white/80">connect@happinesssamurai.com</span>
+              <span className="text-white/80">{email}</span>
             </a>
             <span className="text-white/20 hidden md:inline">•</span>
             <div className="flex items-center gap-2">
@@ -154,11 +158,11 @@ export default function Contact() {
             <div className="divide-y divide-hq-black/10">
               <div className="py-5 first:pt-2 flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
-                  <Phone className="w-5 h-5" />
+                  <DynamicIcon pageSlug="contact" itemKey="phone" fallback={Phone} className="w-5 h-5" />
                 </div>
                 <div>
-                  <a href="tel:+919700100800" className="font-display text-lg font-bold hover:text-hq-yellow transition-colors">
-                    +91 97001 00800
+                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="font-display text-lg font-bold hover:text-hq-yellow transition-colors">
+                    {phone}
                   </a>
                   <div className="text-xs text-hq-black/60 font-light mt-0.5">Manny Anchan Executive Office</div>
                 </div>
@@ -166,11 +170,11 @@ export default function Contact() {
 
               <div className="py-5 flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
-                  <Mail className="w-5 h-5" />
+                  <DynamicIcon pageSlug="contact" itemKey="email" fallback={Mail} className="w-5 h-5" />
                 </div>
                 <div>
-                  <a href="mailto:connect@happinesssamurai.com" className="font-display text-base font-bold hover:text-hq-yellow transition-colors">
-                    connect@happinesssamurai.com
+                  <a href={`mailto:${email}`} className="font-display text-base font-bold hover:text-hq-yellow transition-colors">
+                    {email}
                   </a>
                   <div className="text-xs text-hq-black/60 font-light mt-0.5">Response within 24 business hours</div>
                 </div>
@@ -178,14 +182,14 @@ export default function Contact() {
 
               <div className="py-5 last:pb-2 flex items-start gap-4">
                 <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
-                  <MapPin className="w-5 h-5" />
+                  <DynamicIcon pageSlug="contact" itemKey="location" fallback={MapPin} className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="font-body text-xs text-hq-black font-semibold">
                     HAPPINESS QUOTIENT GLOBAL PRIVATE LIMITED
                   </div>
                   <div className="font-body text-xs text-hq-black/70 font-light mt-0.5">
-                    203/B, Koteshwar Palace, Jeeva Mahale Marg, Andheri East, Mumbai, Maharashtra
+                    {siteSettings?.office_address || '203/B, Koteshwar Palace, Jeeva Mahale Marg, Andheri East, Mumbai, Maharashtra'}
                   </div>
                   <div className="text-[10px] font-mono text-hq-black/50 mt-1">
                     GSTIN: 27AAFCH1083G1ZP

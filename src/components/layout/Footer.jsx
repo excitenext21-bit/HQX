@@ -7,7 +7,7 @@ import CorporatePartnersMarquee from '../common/CorporatePartnersMarquee';
 import ShapeTomorrowAnimation from '../common/ShapeTomorrowAnimation';
 
 export default function Footer() {
-  const { addInquiry } = useData();
+  const { addInquiry, siteSettings } = useData();
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
@@ -19,7 +19,7 @@ export default function Footer() {
       name: 'Quick Subscriber',
       company: 'Corporate Prospect',
       email: email,
-      phone: '+91 97001 00800 (Direct Line)',
+      phone: siteSettings?.contact_phone || '+91 97001 00800 (Direct Line)',
       program: 'General Transformation Inquiry',
       headcount: 'Enterprise',
       preferredDate: 'Immediate',
@@ -59,12 +59,11 @@ export default function Footer() {
           {/* Left: Bold Statement + Attribution */}
           <div className="lg:col-span-5">
             <h3 className="font-display text-2xl sm:text-3xl font-extrabold uppercase tracking-tight leading-[1.08] text-hq-black mb-3">
-              Feel Better. Work Better. <br />
-              Live Better.
+              {siteSettings?.footer_quote || 'Feel Better. Work Better. Live Better.'}
             </h3>
             <p className="inline-flex items-center gap-2.5 font-body text-xs sm:text-sm text-hq-black/80 font-medium">
               <span className="inline-block w-4 h-[2px] bg-hq-black/80" aria-hidden="true" />
-              <span>Manny Anchan</span>
+              <span>{siteSettings?.footer_author || 'Manny Anchan'}</span>
             </p>
           </div>
 
@@ -145,7 +144,7 @@ export default function Footer() {
           {/* Right: Social Icons + Top */}
           <div className="flex items-center gap-x-5 sm:gap-x-6 gap-y-2 md:justify-self-end">
             <a
-              href="https://x.com/MannyAnchan"
+              href={siteSettings?.social_x || 'https://x.com/MannyAnchan'}
               target="_blank"
               rel="noreferrer"
               className="text-hq-black hover:opacity-60 transition-opacity"
@@ -156,7 +155,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.linkedin.com/in/manojsanchan/"
+              href={siteSettings?.social_linkedin || 'https://www.linkedin.com/in/manojsanchan/'}
               target="_blank"
               rel="noreferrer"
               className="text-hq-black hover:opacity-60 transition-opacity"
@@ -167,7 +166,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.youtube.com/@happpinesssamurai1036"
+              href={siteSettings?.social_youtube || 'https://www.youtube.com/@happpinesssamurai1036'}
               target="_blank"
               rel="noreferrer"
               className="text-hq-black hover:opacity-60 transition-opacity"
@@ -178,7 +177,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://www.instagram.com/happinesssamurai/"
+              href={siteSettings?.social_instagram || 'https://www.instagram.com/happinesssamurai/'}
               target="_blank"
               rel="noreferrer"
               className="text-hq-black hover:opacity-60 transition-opacity"
@@ -189,7 +188,7 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g"
+              href={siteSettings?.social_spotify || 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g'}
               target="_blank"
               rel="noreferrer"
               className="text-hq-black hover:opacity-60 transition-opacity"

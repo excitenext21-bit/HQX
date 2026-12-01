@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { cmsApi, getStoredToken, setStoredToken } from '../utils/cmsApi';
 
 const DataContext = createContext();
 
@@ -960,6 +961,260 @@ const INITIAL_INQUIRIES = [
   }
 ];
 
+export const INITIAL_SITE_SETTINGS = {
+  contact_phone: '+91 97001 00800',
+  contact_email: 'connect@hqxglobal.com',
+  office_address: 'Mumbai, India • Global Advisory',
+  whatsapp_number: '+919700100800',
+  website_url: 'https://hqxglobal.com',
+  social_x: 'https://x.com/MannyAnchan',
+  social_linkedin: 'https://www.linkedin.com/in/manojsanchan/',
+  social_youtube: 'https://www.youtube.com/@happpinesssamurai1036',
+  social_instagram: 'https://www.instagram.com/happinesssamurai/',
+  social_spotify: 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g',
+  footer_quote: 'Feel Better. Work Better. Live Better.',
+  footer_author: 'Manny Anchan'
+};
+
+export const INITIAL_PAGE_HEROES = {
+  home: {
+    page_slug: 'home',
+    page_label: 'Home Page',
+    eyebrow: 'THE HAPPINESS SAMURAI',
+    title: 'MANNY ANCHAN',
+    highlight: 'Feel Better. Work Better. Live Better.',
+    subtitle: 'Enterprise well-being and peak performance interventions designed to eradicate executive burnout, instill psychological safety, and drive measurable organizational happiness.',
+    cta_primary_label: 'Explore Interventions',
+    cta_primary_link: '#key-themes-section',
+    cta_secondary_label: 'Know more',
+    cta_secondary_link: '#team-section',
+    media_url: '/manny-cutout.webp',
+    media_type: 'image'
+  },
+  'about-us': {
+    page_slug: 'about-us',
+    page_label: 'About Us',
+    eyebrow: 'ABOUT HQX GLOBAL',
+    title: 'Humanizing High-Performance',
+    highlight: 'Enterprises Worldwide',
+    subtitle: 'Combining 25+ years of global corporate leadership with neuroscience, positive psychology, and ancient wisdom.',
+    cta_primary_label: 'Explore Our Ethos',
+    cta_primary_link: '/well-being-ethos',
+    cta_secondary_label: 'Meet The Founder',
+    cta_secondary_link: '/founder',
+    media_url: '',
+    media_type: 'image'
+  },
+  founder: {
+    page_slug: 'founder',
+    page_label: 'Founder (Manny Anchan)',
+    eyebrow: 'FOUNDER & CHIEF SAMURAI',
+    title: 'Manny Anchan',
+    highlight: 'The Happiness Samurai',
+    subtitle: 'Harvard & Columbia Business School alum with 25 years in global management across GE Capital, HDFC Bank, ABN AMRO, Barclays, AUB, and FAB.',
+    cta_primary_label: 'Book Manny Anchan',
+    cta_primary_link: '/contact',
+    cta_secondary_label: 'Watch Keynotes',
+    cta_secondary_link: '/keynotes',
+    media_url: '/manny-hero.jpg',
+    media_type: 'image'
+  },
+  'why-hqx': {
+    page_slug: 'why-hqx',
+    page_label: 'Why HQX',
+    eyebrow: 'WHY HQX GLOBAL',
+    title: 'This Is How The Good Companies',
+    highlight: 'Find The Good Company',
+    subtitle: 'Measurable cultural transformation across 16 Indian states and 9 countries.',
+    cta_primary_label: 'Initiate Engagement',
+    cta_primary_link: '/contact',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '/videos/why_hqx_walking_portal.mp4',
+    media_type: 'video'
+  },
+  contact: {
+    page_slug: 'contact',
+    page_label: 'Contact Page',
+    eyebrow: 'CONTACT HQX',
+    title: 'Book',
+    highlight: 'Manny Anchan',
+    subtitle: 'Reserve leadership immersions, executive offsites, disruptive townhalls, or digital enterprise licenses.',
+    cta_primary_label: 'INITIATE INQUIRY',
+    cta_primary_link: '#contact-form',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'canvas'
+  },
+  keynotes: {
+    page_slug: 'keynotes',
+    page_label: 'Keynotes & Talks',
+    eyebrow: 'KEYNOTES & FRIDAY TALKS',
+    title: 'High-Impact Keynotes',
+    highlight: 'That Shift Culture',
+    subtitle: 'Disruptive townhalls, TEDx addresses, and global leadership summits.',
+    cta_primary_label: 'Book A Keynote',
+    cta_primary_link: '/contact',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  'leadership-deep-dive': {
+    page_slug: 'leadership-deep-dive',
+    page_label: 'Leadership Deep Dive',
+    eyebrow: 'EXECUTIVE IMMERSIONS',
+    title: 'Leadership Deep Dive',
+    highlight: 'C-Suite Alignment',
+    subtitle: 'Intensive leadership offsites designed for senior decision-makers.',
+    cta_primary_label: 'Request Offsite',
+    cta_primary_link: '/contact',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  'engaging-workshops': {
+    page_slug: 'engaging-workshops',
+    page_label: 'Engaging Workshops',
+    eyebrow: 'INTERACTIVE LABS',
+    title: 'Engaging Workshops',
+    highlight: 'Hands-On Transformation',
+    subtitle: 'Experiential team workshops built on Ikigai, emotional intelligence, and resilience.',
+    cta_primary_label: 'Book Workshop',
+    cta_primary_link: '/contact',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  'micro-courses': {
+    page_slug: 'micro-courses',
+    page_label: '100-Day Micro Courses',
+    eyebrow: 'DIGITAL LEARNING',
+    title: '100-Day Micro Courses',
+    highlight: 'Sustained Habit Design',
+    subtitle: 'Bite-sized daily interventions for enterprise-wide behavioral transformation.',
+    cta_primary_label: 'Explore Courses',
+    cta_primary_link: '#courses-catalog',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  'happyu-app': {
+    page_slug: 'happyu-app',
+    page_label: 'HappyU App',
+    eyebrow: 'DIGITAL PLATFORM',
+    title: 'HappyU App',
+    highlight: 'Pocket Well-Being Companion',
+    subtitle: 'Daily check-ins, mindfulness, habit streaks, and leadership pulse analytics.',
+    cta_primary_label: 'Request Enterprise Demo',
+    cta_primary_link: '/contact',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  team: {
+    page_slug: 'team',
+    page_label: 'Our Team',
+    eyebrow: 'GLOBAL FACULTY',
+    title: 'Our Team &',
+    highlight: 'Advisory Faculty',
+    subtitle: 'World-class executive coaches, psychologists, clinicians, and leadership mentors.',
+    cta_primary_label: 'Meet Faculty',
+    cta_primary_link: '#team-grid',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  podcast: {
+    page_slug: 'podcast',
+    page_label: 'HQX Podcast',
+    eyebrow: 'AUDIO & VIDEO',
+    title: 'The Happiness Samurai',
+    highlight: 'Podcast & Press',
+    subtitle: 'Conversations on purpose, resilience, and conscious leadership.',
+    cta_primary_label: 'Listen Now',
+    cta_primary_link: '#episodes',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  },
+  books: {
+    page_slug: 'books',
+    page_label: 'Books',
+    eyebrow: 'PUBLISHED WORKS',
+    title: 'Books &',
+    highlight: 'Literature Library',
+    subtitle: 'Practical guides on happiness habits, purpose, and workplace transformation.',
+    cta_primary_label: 'Browse Books',
+    cta_primary_link: '#books-grid',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '',
+    media_type: 'image'
+  }
+};
+
+export const INITIAL_PAGE_CONTENTS = [
+  {
+    id: 1,
+    page_slug: 'home',
+    section_key: 'credentials_card',
+    section_label: 'Hero Right Credentials',
+    title: '25+ Years Corporate Stewardship',
+    subtitle: 'Global Leadership Credentials',
+    body_text: 'Harvard & Columbia alum. Former executive at GE Capital, HDFC, Barclays & ABN AMRO. Trusted across 16 states & 9 countries.',
+    image_url: '',
+    cta_label: 'Know more',
+    cta_link: '#team-section',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 2,
+    page_slug: 'home',
+    section_key: 'nsg_showcase',
+    section_label: 'NSG Warrior Showcase',
+    title: 'The Inner Strength of a Warrior',
+    subtitle: 'HQx Global × National Security Guard',
+    body_text: 'Four-hour mental wellness workshop for the Elite Black Cat commandos of the NSG at Manesar head base alongside Maj Anil Kumar, Shaurya Chakra (Retd.).',
+    image_url: '/images/nsg-warrior-stage.jpg',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 3,
+    page_slug: 'contact',
+    section_key: 'booking_intro',
+    section_label: 'Contact Page Intro',
+    title: 'Initiate an Enterprise Conversation',
+    subtitle: 'Direct Executive Desk',
+    body_text: 'Reach out for leadership immersions, keynotes, workshops, or HappyU enterprise licensing.',
+    image_url: '',
+    cta_label: 'Transmit Corporate Booking Request',
+    cta_link: '',
+    sort_order: 1,
+    is_visible: true
+  }
+];
+
+export const INITIAL_PAGE_ICONS = [
+  { id: 1, page_slug: 'contact', item_key: 'phone', label: 'Direct Phone Icon', icon_type: 'lucide', icon_value: 'Phone', color: '#FFCC00' },
+  { id: 2, page_slug: 'contact', item_key: 'email', label: 'Email Icon', icon_type: 'lucide', icon_value: 'Mail', color: '#FFCC00' },
+  { id: 3, page_slug: 'contact', item_key: 'location', label: 'Location Pin Icon', icon_type: 'lucide', icon_value: 'MapPin', color: '#FFCC00' },
+  { id: 4, page_slug: 'home', item_key: 'ikigai', label: 'Ikigai Pillar Icon', icon_type: 'lucide', icon_value: 'Compass', color: '#FFCC00' },
+  { id: 5, page_slug: 'home', item_key: 'leadership', label: 'Leadership Icon', icon_type: 'lucide', icon_value: 'ShieldCheck', color: '#FFCC00' },
+  { id: 6, page_slug: 'micro-courses', item_key: 'course_default', label: 'Micro Course Card Icon', icon_type: 'lucide', icon_value: 'Sparkles', color: '#FFCC00' }
+];
+
 export function DataProvider({ children }) {
   const [faculty, setFaculty] = useState(() => {
     try {
@@ -1025,6 +1280,85 @@ export function DataProvider({ children }) {
     };
   });
 
+  const [siteSettings, setSiteSettings] = useState(() => {
+    const saved = localStorage.getItem('hqx_site_settings_v1');
+    return saved ? { ...INITIAL_SITE_SETTINGS, ...JSON.parse(saved) } : INITIAL_SITE_SETTINGS;
+  });
+
+  const [pageHeroes, setPageHeroes] = useState(() => {
+    const saved = localStorage.getItem('hqx_page_heroes_v1');
+    return saved ? { ...INITIAL_PAGE_HEROES, ...JSON.parse(saved) } : INITIAL_PAGE_HEROES;
+  });
+
+  const [pageContents, setPageContents] = useState(() => {
+    const saved = localStorage.getItem('hqx_page_contents_v1');
+    return saved ? JSON.parse(saved) : INITIAL_PAGE_CONTENTS;
+  });
+
+  const [pageIcons, setPageIcons] = useState(() => {
+    const saved = localStorage.getItem('hqx_page_icons_v1');
+    return saved ? JSON.parse(saved) : INITIAL_PAGE_ICONS;
+  });
+
+  const [mediaLibrary, setMediaLibrary] = useState([]);
+  const [adminUser, setAdminUser] = useState(null);
+  const [authToken, setAuthToken] = useState(() => getStoredToken());
+  const [apiConnected, setApiConnected] = useState(false);
+
+  // Bootstrap live CMS data from Hostinger PHP + MySQL API on mount
+  useEffect(() => {
+    let mounted = true;
+    (async () => {
+      try {
+        const data = await cmsApi.bootstrap();
+        if (!mounted || !data?.configured) return;
+        setApiConnected(true);
+        if (data.settings) setSiteSettings((prev) => ({ ...prev, ...data.settings }));
+        if (data.heroes && Object.keys(data.heroes).length > 0) {
+          setPageHeroes((prev) => ({ ...prev, ...data.heroes }));
+        }
+        if (Array.isArray(data.contents) && data.contents.length > 0) {
+          setPageContents(data.contents);
+        }
+        if (Array.isArray(data.icons) && data.icons.length > 0) {
+          setPageIcons(data.icons);
+        }
+        if (data.collections) {
+          if (data.collections.faculty?.length) setFaculty(data.collections.faculty);
+          if (data.collections.courses?.length) setCourses(data.collections.courses);
+          if (data.collections.books?.length) setBooks(data.collections.books);
+          if (data.collections.podcasts?.length) setPodcasts(data.collections.podcasts);
+          if (data.collections.engagements?.length) setEngagements(data.collections.engagements);
+        }
+      } catch {
+        // Silently fall back to local defaults when DB is not yet configured
+        if (mounted) setApiConnected(false);
+      }
+    })();
+    return () => { mounted = false; };
+  }, []);
+
+  // Verify existing admin session token if present
+  useEffect(() => {
+    if (!authToken) {
+      setAdminUser(null);
+      return;
+    }
+    let mounted = true;
+    cmsApi.me()
+      .then((res) => {
+        if (mounted && res?.user) setAdminUser(res.user);
+      })
+      .catch(() => {
+        if (mounted) {
+          setStoredToken('');
+          setAuthToken('');
+          setAdminUser(null);
+        }
+      });
+    return () => { mounted = false; };
+  }, [authToken]);
+
   // Sync to localStorage
   useEffect(() => {
     localStorage.setItem('hqx_faculty_v6', JSON.stringify(faculty));
@@ -1054,6 +1388,160 @@ export function DataProvider({ children }) {
     localStorage.setItem('hqx_richtext_v2', JSON.stringify(cmsRichText));
   }, [cmsRichText]);
 
+  useEffect(() => {
+    localStorage.setItem('hqx_site_settings_v1', JSON.stringify(siteSettings));
+  }, [siteSettings]);
+
+  useEffect(() => {
+    localStorage.setItem('hqx_page_heroes_v1', JSON.stringify(pageHeroes));
+  }, [pageHeroes]);
+
+  useEffect(() => {
+    localStorage.setItem('hqx_page_contents_v1', JSON.stringify(pageContents));
+  }, [pageContents]);
+
+  useEffect(() => {
+    localStorage.setItem('hqx_page_icons_v1', JSON.stringify(pageIcons));
+  }, [pageIcons]);
+
+  const syncCollectionToApi = async (key, nextItems) => {
+    if (!apiConnected || !authToken) return;
+    try {
+      await cmsApi.syncCollection(key, nextItems);
+    } catch {
+      // Keep local state updated even if offline
+    }
+  };
+
+  // Auth Operations
+  const loginAdmin = async (email, password) => {
+    const res = await cmsApi.login(email, password);
+    setStoredToken(res.token);
+    setAuthToken(res.token);
+    setAdminUser(res.user);
+    setApiConnected(true);
+    return res.user;
+  };
+
+  const logoutAdmin = async () => {
+    try {
+      if (authToken) await cmsApi.logout();
+    } catch {
+      // ignore
+    }
+    setStoredToken('');
+    setAuthToken('');
+    setAdminUser(null);
+  };
+
+  // Settings, Heroes, Contents, Icons, Media Operations
+  const saveSiteSettings = async (updates) => {
+    const next = { ...siteSettings, ...updates };
+    setSiteSettings(next);
+    if (apiConnected && authToken) {
+      await cmsApi.saveSettings(next);
+    }
+  };
+
+  const savePageHero = async (hero) => {
+    setPageHeroes((prev) => ({
+      ...prev,
+      [hero.page_slug]: { ...(prev[hero.page_slug] || {}), ...hero }
+    }));
+    if (apiConnected && authToken) {
+      await cmsApi.saveHero(hero);
+    }
+  };
+
+  const getPageHero = (slug) => pageHeroes[slug] || INITIAL_PAGE_HEROES[slug] || null;
+
+  const savePageContent = async (section) => {
+    setPageContents((prev) => {
+      const idx = prev.findIndex(
+        (c) => c.page_slug === section.page_slug && c.section_key === section.section_key
+      );
+      if (idx >= 0) {
+        const copy = [...prev];
+        copy[idx] = { ...copy[idx], ...section };
+        return copy;
+      }
+      return [...prev, { ...section, id: section.id || `sec-${Date.now()}` }];
+    });
+    if (apiConnected && authToken) {
+      await cmsApi.saveContent(section);
+    }
+  };
+
+  const deletePageContent = async (id, pageSlug, sectionKey) => {
+    setPageContents((prev) =>
+      prev.filter((c) => !(c.id === id || (c.page_slug === pageSlug && c.section_key === sectionKey)))
+    );
+    if (apiConnected && authToken && typeof id === 'number') {
+      await cmsApi.deleteContent(id);
+    }
+  };
+
+  const getPageSection = (slug, sectionKey) =>
+    pageContents.find((c) => c.page_slug === slug && c.section_key === sectionKey) || null;
+
+  const savePageIcon = async (icon) => {
+    setPageIcons((prev) => {
+      const idx = prev.findIndex((i) => i.page_slug === icon.page_slug && i.item_key === icon.item_key);
+      if (idx >= 0) {
+        const copy = [...prev];
+        copy[idx] = { ...copy[idx], ...icon };
+        return copy;
+      }
+      return [...prev, { ...icon, id: icon.id || `ico-${Date.now()}` }];
+    });
+    if (apiConnected && authToken) {
+      await cmsApi.saveIcon(icon);
+    }
+  };
+
+  const deletePageIcon = async (id, pageSlug, itemKey) => {
+    setPageIcons((prev) =>
+      prev.filter((i) => !(i.id === id || (i.page_slug === pageSlug && i.item_key === itemKey)))
+    );
+    if (apiConnected && authToken && typeof id === 'number') {
+      await cmsApi.deleteIcon(id);
+    }
+  };
+
+  const getPageIcon = (slug, itemKey) =>
+    pageIcons.find((i) => i.page_slug === slug && i.item_key === itemKey) || null;
+
+  const refreshMedia = async (folder = 'all') => {
+    if (!apiConnected) return [];
+    const res = await cmsApi.listMedia(folder);
+    const items = res?.items || [];
+    setMediaLibrary(items);
+    return items;
+  };
+
+  const uploadMedia = async (file, folder = 'general', altText = '') => {
+    const res = await cmsApi.uploadMedia(file, folder, altText);
+    if (res?.item) {
+      setMediaLibrary((prev) => [res.item, ...prev]);
+    }
+    return res.item;
+  };
+
+  const deleteMedia = async (id) => {
+    await cmsApi.deleteMedia(id);
+    setMediaLibrary((prev) => prev.filter((m) => m.id !== id));
+  };
+
+  const refreshEnquiries = async (status = 'All', q = '') => {
+    if (!apiConnected || !authToken) return inquiries;
+    const res = await cmsApi.listEnquiries(status, q);
+    if (Array.isArray(res?.enquiries)) {
+      setInquiries(res.enquiries);
+      return res.enquiries;
+    }
+    return inquiries;
+  };
+
   // Operations
   const addInquiry = (newInquiry) => {
     const inq = {
@@ -1062,81 +1550,135 @@ export function DataProvider({ children }) {
       date: new Date().toISOString().split('T')[0],
       status: 'Pending'
     };
-    setInquiries(prev => [inq, ...prev]);
+    setInquiries((prev) => [inq, ...prev]);
+    if (apiConnected) {
+      cmsApi.submitEnquiry(newInquiry).then((res) => {
+        if (res?.enquiry) {
+          setInquiries((prev) => prev.map((item) => (item.id === inq.id ? res.enquiry : item)));
+        }
+      }).catch(() => {});
+    }
     return inq;
   };
 
   const updateInquiryStatus = (id, status) => {
-    setInquiries(prev => prev.map(item => item.id === id ? { ...item, status } : item));
+    setInquiries((prev) => prev.map((item) => (item.id === id ? { ...item, status } : item)));
+    if (apiConnected && authToken && typeof id === 'number') {
+      cmsApi.updateEnquiry({ id, status }).catch(() => {});
+    }
+  };
+
+  const updateInquiryNotes = (id, admin_notes) => {
+    setInquiries((prev) => prev.map((item) => (item.id === id ? { ...item, admin_notes } : item)));
+    if (apiConnected && authToken && typeof id === 'number') {
+      cmsApi.updateEnquiry({ id, admin_notes }).catch(() => {});
+    }
+  };
+
+  const deleteInquiry = (id) => {
+    setInquiries((prev) => prev.filter((item) => item.id !== id));
+    if (apiConnected && authToken && typeof id === 'number') {
+      cmsApi.deleteEnquiry(id).catch(() => {});
+    }
   };
 
   const addFaculty = (item) => {
     const member = { ...item, id: `f-${Date.now()}` };
-    setFaculty(prev => [...prev, member]);
+    const next = [...faculty, member];
+    setFaculty(next);
+    syncCollectionToApi('faculty', next);
   };
 
   const updateFaculty = (id, updated) => {
-    setFaculty(prev => prev.map(item => item.id === id ? { ...item, ...updated } : item));
+    const next = faculty.map((item) => (item.id === id ? { ...item, ...updated } : item));
+    setFaculty(next);
+    syncCollectionToApi('faculty', next);
   };
 
   const deleteFaculty = (id) => {
-    setFaculty(prev => prev.filter(item => item.id !== id));
+    const next = faculty.filter((item) => item.id !== id);
+    setFaculty(next);
+    syncCollectionToApi('faculty', next);
   };
 
   const addCourse = (item) => {
     const course = { ...item, id: `c-${Date.now()}` };
-    setCourses(prev => [...prev, course]);
+    const next = [...courses, course];
+    setCourses(next);
+    syncCollectionToApi('courses', next);
   };
 
   const updateCourse = (id, updated) => {
-    setCourses(prev => prev.map(item => item.id === id ? { ...item, ...updated } : item));
+    const next = courses.map((item) => (item.id === id ? { ...item, ...updated } : item));
+    setCourses(next);
+    syncCollectionToApi('courses', next);
   };
 
   const deleteCourse = (id) => {
-    setCourses(prev => prev.filter(item => item.id !== id));
+    const next = courses.filter((item) => item.id !== id);
+    setCourses(next);
+    syncCollectionToApi('courses', next);
   };
 
   const addBook = (item) => {
     const book = { ...item, id: `b-${Date.now()}` };
-    setBooks(prev => [...prev, book]);
+    const next = [...books, book];
+    setBooks(next);
+    syncCollectionToApi('books', next);
   };
 
   const updateBook = (id, updated) => {
-    setBooks(prev => prev.map(item => item.id === id ? { ...item, ...updated } : item));
+    const next = books.map((item) => (item.id === id ? { ...item, ...updated } : item));
+    setBooks(next);
+    syncCollectionToApi('books', next);
   };
 
   const deleteBook = (id) => {
-    setBooks(prev => prev.filter(item => item.id !== id));
+    const next = books.filter((item) => item.id !== id);
+    setBooks(next);
+    syncCollectionToApi('books', next);
   };
 
   const addPodcast = (item) => {
     const pod = { ...item, id: `p-${Date.now()}` };
-    setPodcasts(prev => [pod, ...prev]);
+    const next = [pod, ...podcasts];
+    setPodcasts(next);
+    syncCollectionToApi('podcasts', next);
   };
 
   const updatePodcast = (id, updated) => {
-    setPodcasts(prev => prev.map(item => item.id === id ? { ...item, ...updated } : item));
+    const next = podcasts.map((item) => (item.id === id ? { ...item, ...updated } : item));
+    setPodcasts(next);
+    syncCollectionToApi('podcasts', next);
   };
 
   const deletePodcast = (id) => {
-    setPodcasts(prev => prev.filter(item => item.id !== id));
+    const next = podcasts.filter((item) => item.id !== id);
+    setPodcasts(next);
+    syncCollectionToApi('podcasts', next);
   };
 
   const addEngagement = (item) => {
     const eng = { ...item, id: `e-${Date.now()}` };
-    setEngagements(prev => [eng, ...prev]);
+    const next = [eng, ...engagements];
+    setEngagements(next);
+    syncCollectionToApi('engagements', next);
   };
 
   const updateEngagement = (id, updated) => {
-    setEngagements(prev => prev.map(item => item.id === id ? { ...item, ...updated } : item));
+    const next = engagements.map((item) => (item.id === id ? { ...item, ...updated } : item));
+    setEngagements(next);
+    syncCollectionToApi('engagements', next);
   };
 
   const deleteEngagement = (id) => {
-    setEngagements(prev => prev.filter(item => item.id !== id));
+    const next = engagements.filter((item) => item.id !== id);
+    setEngagements(next);
+    syncCollectionToApi('engagements', next);
   };
 
   const updateCmsRichText = (newSettings) => {
-    setCmsRichText(prev => ({ ...prev, ...newSettings }));
+    setCmsRichText((prev) => ({ ...prev, ...newSettings }));
   };
 
   const resetToDefaults = () => {
@@ -1149,12 +1691,20 @@ export function DataProvider({ children }) {
     localStorage.removeItem('hqx_engagements_v2');
     localStorage.removeItem('hqx_inquiries_v2');
     localStorage.removeItem('hqx_richtext_v2');
+    localStorage.removeItem('hqx_site_settings_v1');
+    localStorage.removeItem('hqx_page_heroes_v1');
+    localStorage.removeItem('hqx_page_contents_v1');
+    localStorage.removeItem('hqx_page_icons_v1');
     setFaculty(INITIAL_FACULTY);
     setCourses(INITIAL_COURSES);
     setBooks(INITIAL_BOOKS);
     setPodcasts(INITIAL_PODCASTS);
     setEngagements(INITIAL_ENGAGEMENTS);
     setInquiries(INITIAL_INQUIRIES);
+    setSiteSettings(INITIAL_SITE_SETTINGS);
+    setPageHeroes(INITIAL_PAGE_HEROES);
+    setPageContents(INITIAL_PAGE_CONTENTS);
+    setPageIcons(INITIAL_PAGE_ICONS);
   };
 
   return (
@@ -1166,6 +1716,14 @@ export function DataProvider({ children }) {
       engagements,
       inquiries,
       cmsRichText,
+      siteSettings,
+      pageHeroes,
+      pageContents,
+      pageIcons,
+      mediaLibrary,
+      adminUser,
+      authToken,
+      apiConnected,
       founderProfile: FOUNDER_PROFILE,
       keyThemes: KEY_THEMES,
       wellbeingPillars: WELLBEING_INVESTMENT_PILLARS,
@@ -1174,8 +1732,25 @@ export function DataProvider({ children }) {
       globalCountries: GLOBAL_FOOTPRINT_COUNTRIES,
       printMedia: PRINT_MEDIA,
       trustedBrands: TRUSTED_BRANDS,
+      loginAdmin,
+      logoutAdmin,
+      saveSiteSettings,
+      savePageHero,
+      getPageHero,
+      savePageContent,
+      deletePageContent,
+      getPageSection,
+      savePageIcon,
+      deletePageIcon,
+      getPageIcon,
+      refreshMedia,
+      uploadMedia,
+      deleteMedia,
+      refreshEnquiries,
       addInquiry,
       updateInquiryStatus,
+      updateInquiryNotes,
+      deleteInquiry,
       addFaculty,
       updateFaculty,
       deleteFaculty,

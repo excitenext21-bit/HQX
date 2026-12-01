@@ -126,8 +126,13 @@ export default function Home() {
     wellbeingPillars,
     engagementBenefits,
     statesCovered,
-    globalCountries
+    globalCountries,
+    getPageHero,
+    getPageSection
   } = useData();
+
+  const homeHero = getPageHero('home');
+  const credentialsSec = getPageSection('home', 'credentials_card');
 
   // Theme Icons mapping for The 10 Key Themes
   const themeIcons = {
@@ -834,7 +839,7 @@ export default function Home() {
           {/* FOREGROUND FULL-SIZE MANNY ANCHAN CUTOUT */}
           <div className="relative md:absolute md:inset-x-0 md:bottom-0 z-20 flex justify-center pointer-events-none animate-hero-manny">
             <img 
-              src="/manny-cutout.webp" 
+              src={homeHero?.media_url || '/manny-cutout.webp'} 
               alt="Manny Anchan - The Happiness Samurai" 
               width="555"
               height="963"
@@ -851,24 +856,27 @@ export default function Home() {
           {/* Left Column: Core Message & Primary CTA (Onload Reveal) */}
           <div className="w-full md:w-5/12 lg:w-4/12 flex flex-col items-start text-left animate-hero-left">
             <h2 className="font-prata text-xl sm:text-2xl lg:text-[1.76rem] text-[#F3EFEA] font-normal leading-snug mb-3 tracking-wide" style={{ fontFamily: '"Prata", serif' }}>
-              Feel Better. Work Better. Live Better.
+              {homeHero?.highlight || 'Feel Better. Work Better. Live Better.'}
             </h2>
             <p className="font-body text-white/70 text-xs sm:text-sm leading-relaxed mb-3.5 font-light max-w-sm">
-              Enterprise well-being and peak performance interventions designed to eradicate executive burnout, instill psychological safety, and drive measurable organizational happiness.
+              {homeHero?.subtitle || 'Enterprise well-being and peak performance interventions designed to eradicate executive burnout, instill psychological safety, and drive measurable organizational happiness.'}
             </p>
             
             <Link 
-              to="#key-themes-section" 
+              to={homeHero?.cta_primary_link || '#key-themes-section'} 
               onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('key-themes-section')?.scrollIntoView({ behavior: 'smooth' });
+                const target = homeHero?.cta_primary_link || '#key-themes-section';
+                if (target.startsWith('#')) {
+                  e.preventDefault();
+                  document.getElementById(target.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+                }
               }}
               className="group relative inline-flex items-center justify-between gap-6 py-2 px-1 font-display font-medium text-[11px] tracking-widest text-white hover:text-hq-yellow transition-colors duration-300"
             >
               {/* Top border line: 1.25px, white by default, on hover width decreases to 20% at right edge and turns theme yellow */}
               <span className="absolute top-0 right-0 w-full group-hover:w-1/5 group-hover:w-[20%] h-[1px] bg-white group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none"></span>
 
-              <span className="relative z-10">Explore Interventions</span>
+              <span className="relative z-10">{homeHero?.cta_primary_label || 'Explore Interventions'}</span>
 
               <svg 
                 className="w-[18px] h-[9px] inline-block transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0" 
@@ -888,24 +896,27 @@ export default function Home() {
           {/* Right Column: Credentials & Secondary CTA (Onload Reveal) */}
           <div className="w-full md:w-5/12 lg:w-4/12 flex flex-col items-start md:items-end text-left md:text-right animate-hero-right">
             <div className="font-display text-white text-base sm:text-lg font-normal mb-2">
-              25+ Years Corporate Stewardship
+              {credentialsSec?.title || '25+ Years Corporate Stewardship'}
             </div>
             <p className="font-body text-white/70 text-xs sm:text-sm leading-relaxed mb-3.5 font-light max-w-xs">
-              Harvard & Columbia alum. Former executive at GE Capital, HDFC, Barclays & ABN AMRO. Trusted across 16 states & 9 countries.
+              {credentialsSec?.body_text || 'Harvard & Columbia alum. Former executive at GE Capital, HDFC, Barclays & ABN AMRO. Trusted across 16 states & 9 countries.'}
             </p>
             
             <Link 
-              to="#team-section" 
+              to={homeHero?.cta_secondary_link || '#team-section'} 
               onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('team-section')?.scrollIntoView({ behavior: 'smooth' });
+                const target = homeHero?.cta_secondary_link || '#team-section';
+                if (target.startsWith('#')) {
+                  e.preventDefault();
+                  document.getElementById(target.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+                }
               }}
               className="group relative inline-flex items-center justify-between gap-6 py-2 px-1 font-display text-[11px] tracking-widest text-white hover:text-hq-yellow transition-colors duration-300"
             >
               {/* Top border line: 1.25px, white by default, on hover width decreases to 20% at right edge and turns theme yellow */}
               <span className="absolute top-0 right-0 w-full group-hover:w-1/5 group-hover:w-[20%] h-[1px] bg-white group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none"></span>
 
-              <span className="relative z-10">Know more</span>
+              <span className="relative z-10">{homeHero?.cta_secondary_label || 'Know more'}</span>
 
               <svg 
                 className="w-[18px] h-[9px] inline-block transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0" 
