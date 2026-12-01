@@ -84,15 +84,12 @@ export const HQX_PAGE_STUDIOS = [
         hasCta: false
       },
       {
-        key: 'tedx_talks',
-        label: '4. TEDx Talks & Global Addresses',
-        hasImage: false,
-        hasCta: false,
-        hasItems: true,
-        itemsLabel: 'TEDx Events (Event & City)',
-        defaultItems: FOUNDER_PROFILE.tedxTalks.map((t) => ({ title: t.event, desc: t.city }))
+        key: 'mannys_journey',
+        label: "4. Manny's Journey & Quote Section",
+        hasImage: true,
+        hasCta: true
       },
-      { key: 'founder_signature', label: '5. Founder Signature & Philosophy', hasImage: true, hasCta: false },
+      { key: 'founder_signature', label: '5. Signature Quote Poster', hasImage: true, hasCta: false },
     ]
   },
   {

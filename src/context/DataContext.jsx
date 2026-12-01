@@ -1297,6 +1297,34 @@ export const INITIAL_PAGE_CONTENTS = [
     is_visible: true
   },
   {
+    id: 53,
+    page_slug: 'founder',
+    section_key: 'mannys_journey',
+    section_label: "Manny's Journey",
+    title: "Manny's Journey",
+    subtitle: '“Be impatient with your actions and patient with your outcomes.”',
+    body_text: "My journey has never been linear. From playing professional and international premier league cricket to spending over two decades in global banking, I experienced success, setbacks, leadership, loss, reinvention and purpose. Every chapter taught me that happiness isn't the destination—it is the operating system for sustained excellence.\n\nWalking away from corporate leadership wasn't about leaving success behind; it was about redefining it. Today, through HQX and the Happiness Samurai movement, I combine behavioural science, Japanese philosophy, neuroscience and practical business wisdom to help leaders build healthier cultures, stronger teams, and meaningful lives.",
+    image_url: '/images/hero_showcase/manny_signature.png',
+    cta_label: 'Connect with Manny',
+    cta_link: '/contact',
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 55,
+    page_slug: 'founder',
+    section_key: 'founder_signature',
+    section_label: 'Signature Quote Poster',
+    title: 'Manny Anchan',
+    subtitle: 'Founder, Happiness Samurai',
+    body_text: '“Work so hard that you have room only for calm over chaos — discipline over distraction, purpose over pressure.”',
+    image_url: '/images/hero_showcase/manny_cap_square.jpg',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 5,
+    is_visible: true
+  },
+  {
     id: 6,
     page_slug: 'why-hqx',
     section_key: 'impacted_industries',

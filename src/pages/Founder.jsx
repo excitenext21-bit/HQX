@@ -48,6 +48,14 @@ export default function Founder() {
   const founderBio = getPageSection('founder', 'founder_bio');
   const pedigreeSec = getPageSection('founder', 'executive_pedigree');
   const epiphanySec = getPageSection('founder', 'executive_epiphany');
+  const journeySec = getPageSection('founder', 'mannys_journey');
+  const signatureSec = getPageSection('founder', 'founder_signature');
+  const journeyParagraphs = (
+    journeySec?.body_text ||
+    "My journey has never been linear. From playing professional and international premier league cricket to spending over two decades in global banking, I experienced success, setbacks, leadership, loss, reinvention and purpose. Every chapter taught me that happiness isn't the destination—it is the operating system for sustained excellence.\n\nWalking away from corporate leadership wasn't about leaving success behind; it was about redefining it. Today, through HQX and the Happiness Samurai movement, I combine behavioural science, Japanese philosophy, neuroscience and practical business wisdom to help leaders build healthier cultures, stronger teams, and meaningful lives."
+  )
+    .split(/\n\s*\n/)
+    .filter(Boolean);
   const pedigreeItems = pedigreeSec?.extra_json?.items?.length
     ? pedigreeSec.extra_json.items
     : [
@@ -351,12 +359,14 @@ export default function Founder() {
                   className="font-serif text-2xl sm:text-3xl lg:text-[2.2rem] xl:text-[2.5rem] leading-[1.25] text-[#E8E6E3] mb-6 relative z-10" 
                   style={{ fontFamily: '"Prata", serif' }}
                 >
-                  “Be impatient with your <span className="text-hq-yellow italic font-normal">actions</span> and patient with your <span className="text-hq-yellow italic font-normal">outcomes</span>.”
+                  {journeySec?.subtitle || (
+                    <>“Be impatient with your <span className="text-hq-yellow italic font-normal">actions</span> and patient with your <span className="text-hq-yellow italic font-normal">outcomes</span>.”</>
+                  )}
                 </blockquote>
                 
                 <div className="flex items-center gap-4 pt-2">
                   <img 
-                    src="/images/hero_showcase/manny_signature.png" 
+                    src={journeySec?.image_url || '/images/hero_showcase/manny_signature.png'} 
                     alt="Manny Anchan Signature" 
                     className="h-10 sm:h-12 w-auto object-contain filter brightness-125"
                   />
@@ -377,28 +387,28 @@ export default function Founder() {
               {/* Heading: Journey (Matching Dual-Tone Dedicated Chapters Style) */}
               <div className="mb-6">
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.08] mb-6">
-                  Manny's <br />
-                  <span className="text-white/60 font-light">Journey</span>
+                  {journeySec?.title || (
+                    <>Manny's <br /><span className="text-white/60 font-light">Journey</span></>
+                  )}
                 </h2>
 
                 {/* Narrative Content from the Spread */}
                 <div className="space-y-5">
-                  <p className="font-body text-base sm:text-lg text-white/85 font-normal leading-relaxed">
-                    My journey has never been linear. From playing professional and international premier league cricket to spending over two decades in global banking, I experienced success, setbacks, leadership, loss, reinvention and purpose. Every chapter taught me that happiness isn't the destination—it is the operating system for sustained excellence.
-                  </p>
-                  <p className="font-body text-base sm:text-lg text-white/85 font-normal leading-relaxed">
-                    Walking away from corporate leadership wasn't about leaving success behind; it was about redefining it. Today, through HQX and the Happiness Samurai movement, I combine behavioural science, Japanese philosophy, neuroscience and practical business wisdom to help leaders build healthier cultures, stronger teams, and meaningful lives.
-                  </p>
+                  {journeyParagraphs.map((para, pIdx) => (
+                    <p key={pIdx} className="font-body text-base sm:text-lg text-white/85 font-normal leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
                 </div>
               </div>
 
               {/* Action Link */}
               <div className="pt-4 flex items-center gap-4">
                 <Link
-                  to="/contact"
+                  to={journeySec?.cta_link || '/contact'}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-hq-yellow text-[#0A0A0A] font-display font-semibold text-xs uppercase tracking-widest hover:bg-white transition-all shadow-md group"
                 >
-                  <span>Connect with Manny</span>
+                  <span>{journeySec?.cta_label || 'Connect with Manny'}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
@@ -419,6 +429,7 @@ export default function Founder() {
 {/* =========================================================================
           4. SIGNATURE QUOTE - SWISS EDITORIAL MASTERPIECE (SLEEK BY 25% / FIT TO SCREEN)
           ========================================================================= */}
+      {signatureSec?.is_visible !== false && (
       <section className="py-7 sm:py-9 md:py-10 bg-[#FAF9F6] border-b border-black/10 flex items-center justify-center relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
           
@@ -435,7 +446,7 @@ export default function Founder() {
             {/* Col 2-3, Row 1: Quote Narrative Text (Aligned Above Glyph 2 & Photo) */}
             <div className="col-start-2 col-span-2 row-start-1 flex flex-col justify-end pb-1.5 sm:pb-2 md:pb-2.5 pl-1 sm:pl-1.5">
               <h3 className="font-display text-base sm:text-lg md:text-[21px] lg:text-[23px] font-light text-[#141414] leading-[1.18] tracking-tight">
-                “Work so hard that you have room only for calm over chaos — discipline over distraction, purpose over pressure.”
+                {signatureSec?.body_text || '“Work so hard that you have room only for calm over chaos — discipline over distraction, purpose over pressure.”'}
               </h3>
             </div>
 
@@ -449,7 +460,7 @@ export default function Founder() {
             {/* Col 3, Row 2: Square Black & White / Moody Studio Portrait of Manny Anchan */}
             <div className="col-start-3 row-start-2 aspect-square bg-[#0E0F12] overflow-hidden shadow-sm relative group">
               <img 
-                src="/images/hero_showcase/manny_cap_square.jpg" 
+                src={signatureSec?.image_url || '/images/hero_showcase/manny_cap_square.jpg'} 
                 alt="Manny Anchan - Founder, Happiness Samurai" 
                 className="w-full h-full object-cover filter contrast-105 brightness-100 group-hover:scale-105 transition-transform duration-700"
               />
@@ -458,10 +469,10 @@ export default function Founder() {
             {/* Col 3, Row 3: Author Name & Designation */}
             <div className="col-start-3 row-start-3 pt-1.5 sm:pt-2 pl-0.5">
               <div className="font-display font-semibold text-xs sm:text-[15px] md:text-sm text-[#141414] dark:text-white tracking-tight">
-                Manny Anchan
+                {signatureSec?.title || 'Manny Anchan'}
               </div>
               <div className="font-body text-[10px] sm:text-[15px] md:text-xs text-[#5A5A5A] dark:text-white/75 font-normal leading-snug mt-0.5">
-                Founder, Happiness Samurai
+                {signatureSec?.subtitle || 'Founder, Happiness Samurai'}
               </div>
               <div className="font-mono text-[8px] sm:text-[9px] text-[#888888] dark:text-white/60 uppercase tracking-wider mt-0.5">
                 Author & Global Speaker
@@ -472,6 +483,7 @@ export default function Founder() {
 
         </div>
       </section>
+      )}
 
       {/* =========================================================================
           5. FULL-WIDTH TRUSTED BY OVER 40+ INDUSTRY TITANS MARQUEE
