@@ -40,6 +40,12 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
   const [studioTab, setStudioTab] = useState('sections'); // 'sections' | 'seo'
   const [collapsed, setCollapsed] = useState({ hero: false });
   const [heroForm, setHeroForm] = useState({});
+  const [heroStats, setHeroStats] = useState([
+    { value: '25+', label: 'Years Boardroom Leadership' },
+    { value: '4x', label: 'TEDx Keynote Stages' },
+    { value: '09', label: 'Global Nations Impacted' },
+    { value: '16', label: 'Indian States Traversed' }
+  ]);
   const [sectionForms, setSectionForms] = useState({});
   const [seoForm, setSeoForm] = useState({ meta_title: '', meta_description: '', og_image: '' });
   const [saving, setSaving] = useState(false);
@@ -109,6 +115,20 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
       meta_description: seoSec?.body_text || currentStudio.description,
       og_image: seoSec?.image_url || '/images/og-preview.jpg'
     });
+
+    if (selectedSlug === 'founder') {
+      const statsSec = pageContents.find((c) => c.page_slug === 'founder' && c.section_key === 'founder_hero_stats');
+      setHeroStats(
+        statsSec?.extra_json?.items?.length
+          ? statsSec.extra_json.items
+          : [
+              { value: '25+', label: 'Years Boardroom Leadership' },
+              { value: '4x', label: 'TEDx Keynote Stages' },
+              { value: '09', label: 'Global Nations Impacted' },
+              { value: '16', label: 'Indian States Traversed' }
+            ]
+      );
+    }
   }, [selectedSlug, pageHeroes, pageContents]);
 
   const toggleCollapse = (key) => {
@@ -203,6 +223,22 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
       for (const sec of Object.values(sectionForms)) {
         await savePageContent({ ...sec, page_slug: selectedSlug });
       }
+      if (selectedSlug === 'founder') {
+        await savePageContent({
+          page_slug: 'founder',
+          section_key: 'founder_hero_stats',
+          section_label: 'Hero Docked Stats Strip',
+          title: 'Docked Hero Stats',
+          subtitle: '',
+          body_text: '',
+          image_url: '',
+          cta_label: '',
+          cta_link: '',
+          extra_json: { items: heroStats },
+          is_visible: true,
+          sort_order: 0
+        });
+      }
       await savePageContent({
         page_slug: selectedSlug,
         section_key: '_seo',
@@ -296,7 +332,9 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                     <div>
                       <div className="text-sm font-semibold text-white">0. Hero Landing Section</div>
                       <div className="text-[11px] text-white/45">
-                        {heroForm.title || 'Main headline'} • {heroForm.media_type || 'image'}
+                        {selectedSlug === 'founder'
+                          ? `${heroForm.eyebrow || 'FOUNDER'} • Editorial Quote & 4 Docked Stats`
+                          : `${heroForm.title || 'Main headline'} • ${heroForm.media_type || 'image'}`}
                       </div>
                     </div>
                   </div>
@@ -305,60 +343,92 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
 
                 {!isCollapsed('hero') && (
                   <div className="px-5 pb-5 pt-2 border-t border-white/[0.07] space-y-4 text-xs">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Eyebrow Tagline</label>
-                        <input
-                          type="text"
-                          value={heroForm.eyebrow || ''}
-                          onChange={(e) => setHeroForm({ ...heroForm, eyebrow: e.target.value })}
-                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Media Type</label>
-                        <select
-                          value={heroForm.media_type || 'image'}
-                          onChange={(e) => setHeroForm({ ...heroForm, media_type: e.target.value })}
-                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
-                        >
-                          <option value="image">Image</option>
-                          <option value="video">Video (MP4)</option>
-                          <option value="canvas">Interactive 3D Canvas</option>
-                        </select>
-                      </div>
-                    </div>
+                    {selectedSlug === 'founder' ? (
+                      <>
+                        <div>
+                          <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">
+                            Vertical Side Tagline (Left)
+                          </label>
+                          <input
+                            type="text"
+                            value={heroForm.eyebrow || ''}
+                            onChange={(e) => setHeroForm({ ...heroForm, eyebrow: e.target.value })}
+                            placeholder="FOUNDER"
+                            className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                          />
+                        </div>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Headline</label>
-                        <input
-                          type="text"
-                          value={heroForm.title || ''}
-                          onChange={(e) => setHeroForm({ ...heroForm, title: e.target.value })}
-                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
-                        />
-                      </div>
-                      <div>
-                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Highlighted Accent</label>
-                        <input
-                          type="text"
-                          value={heroForm.highlight || ''}
-                          onChange={(e) => setHeroForm({ ...heroForm, highlight: e.target.value })}
-                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
-                        />
-                      </div>
-                    </div>
+                        <div>
+                          <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">
+                            Hero Editorial Quote (Right)
+                          </label>
+                          <textarea
+                            rows={3}
+                            value={heroForm.subtitle || ''}
+                            onChange={(e) => setHeroForm({ ...heroForm, subtitle: e.target.value })}
+                            placeholder="“THIS IS HOW THE GOOD COMPANIES FIND THE GOOD COMPANY.”"
+                            className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                          />
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Eyebrow Tagline</label>
+                            <input
+                              type="text"
+                              value={heroForm.eyebrow || ''}
+                              onChange={(e) => setHeroForm({ ...heroForm, eyebrow: e.target.value })}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Media Type</label>
+                            <select
+                              value={heroForm.media_type || 'image'}
+                              onChange={(e) => setHeroForm({ ...heroForm, media_type: e.target.value })}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                            >
+                              <option value="image">Image</option>
+                              <option value="video">Video (MP4)</option>
+                              <option value="canvas">Interactive 3D Canvas</option>
+                            </select>
+                          </div>
+                        </div>
 
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Subtitle / Description</label>
-                      <textarea
-                        rows={3}
-                        value={heroForm.subtitle || ''}
-                        onChange={(e) => setHeroForm({ ...heroForm, subtitle: e.target.value })}
-                        className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
-                      />
-                    </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Headline</label>
+                            <input
+                              type="text"
+                              value={heroForm.title || ''}
+                              onChange={(e) => setHeroForm({ ...heroForm, title: e.target.value })}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Highlighted Accent</label>
+                            <input
+                              type="text"
+                              value={heroForm.highlight || ''}
+                              onChange={(e) => setHeroForm({ ...heroForm, highlight: e.target.value })}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Subtitle / Description</label>
+                          <textarea
+                            rows={3}
+                            value={heroForm.subtitle || ''}
+                            onChange={(e) => setHeroForm({ ...heroForm, subtitle: e.target.value })}
+                            className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                          />
+                        </div>
+                      </>
+                    )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
@@ -410,6 +480,48 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                         <img src={heroForm.media_url} alt="Hero preview" className="mt-3 h-32 rounded-lg object-cover border border-white/10" />
                       )}
                     </div>
+
+                    {selectedSlug === 'founder' && (
+                      <div className="pt-3 border-t border-white/[0.07] space-y-3">
+                        <div className="flex items-center justify-between">
+                          <label className="block font-mono text-[10px] uppercase text-white/50">
+                            Docked Hero Stats Strip (Bottom Bar — 4 Items)
+                          </label>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                          {heroStats.map((stat, idx) => (
+                            <div key={idx} className="bg-[#111214] border border-white/[0.08] rounded-lg p-3 grid grid-cols-3 gap-2.5">
+                              <div>
+                                <label className="block font-mono text-[9px] uppercase text-white/40 mb-1">Stat {idx + 1} Value</label>
+                                <input
+                                  type="text"
+                                  value={stat.value || ''}
+                                  onChange={(e) => {
+                                    const next = [...heroStats];
+                                    next[idx] = { ...next[idx], value: e.target.value };
+                                    setHeroStats(next);
+                                  }}
+                                  className="w-full bg-[#18191D] border border-white/10 rounded p-2 text-amber-400 font-bold text-xs outline-none focus:border-white/30"
+                                />
+                              </div>
+                              <div className="col-span-2">
+                                <label className="block font-mono text-[9px] uppercase text-white/40 mb-1">Stat {idx + 1} Label</label>
+                                <input
+                                  type="text"
+                                  value={stat.label || ''}
+                                  onChange={(e) => {
+                                    const next = [...heroStats];
+                                    next[idx] = { ...next[idx], label: e.target.value };
+                                    setHeroStats(next);
+                                  }}
+                                  className="w-full bg-[#18191D] border border-white/10 rounded p-2 text-white text-xs outline-none focus:border-white/30"
+                                />
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 )}
               </div>
