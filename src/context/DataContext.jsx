@@ -1033,6 +1033,34 @@ export const INITIAL_PAGE_HEROES = {
     media_url: '/videos/why_hqx_walking_portal.mp4',
     media_type: 'video'
   },
+  'eudaimonic-transformation': {
+    page_slug: 'eudaimonic-transformation',
+    page_label: 'Eudaimonic Transformation',
+    eyebrow: 'EUDAIMONIC TRANSFORMATION',
+    title: 'The new',
+    highlight: 'Operating System',
+    subtitle: 'An executive architecture engineered to cultivate Aristotelian eudaimonia—translating employee vitality, purpose, and behavioral neuroscience into quantified organizational output and sustainable enterprise flourishing.',
+    cta_primary_label: 'EXPLORE PILLARS',
+    cta_primary_link: '#pillars-detail',
+    cta_secondary_label: 'for human flourishing',
+    cta_secondary_link: '',
+    media_url: '/images/eudaimonic-hero-sunrise.jpg',
+    media_type: 'image'
+  },
+  'well-being-ethos': {
+    page_slug: 'well-being-ethos',
+    page_label: 'Well-Being Ethos',
+    eyebrow: 'WELL-BEING ETHOS',
+    title: 'Those Who Feel Better',
+    highlight: 'Work Better',
+    subtitle: 'The HQ Well-being Model is an executive framework that promotes holistic vitality by encouraging individuals to develop good habits and make informed decisions that benefit their mental, physical, and emotional health. By prioritizing well-being, leaders reduce stress, elevate cognitive clarity, and drive sustainable enterprise flourishing.',
+    cta_primary_label: 'EXPLORE 5 PILLARS',
+    cta_primary_link: '#pillars',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '/images/wellbeing-halo-man.jpg',
+    media_type: 'image'
+  },
   contact: {
     page_slug: 'contact',
     page_label: 'Contact Page',
@@ -1523,43 +1551,266 @@ export const INITIAL_PAGE_CONTENTS = [
   {
     id: 606,
     page_slug: 'why-hqx',
-    section_key: 'footprint_banner',
-    section_label: 'Nationwide & Global Footprint',
-    title: 'Nationwide & Global Footprint',
-    subtitle: 'Active across 16 Indian States & 9 Global Nations',
-    body_text: 'Measurable leadership impact and organizational resilience delivered across key financial, industrial, and academic hubs worldwide.',
+    section_key: 'global_scale',
+    section_label: 'Engineered for Global Scale. Transform Without Borders.',
+    title: 'Engineered for Global Scale.',
+    subtitle: 'Transform Without Borders.',
+    body_text: 'Empowering enterprise resilience and leadership vitality across 16 Indian states and 9 sovereign global jurisdictions with localized cultural nuance.',
     image_url: '',
-    cta_label: 'Initiate Engagement',
-    cta_link: '/contact',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '16+', title: 'Indian States Covered' },
+        { value: '9', title: 'Sovereign Global Hubs' },
+        { value: '100k+', title: 'Leaders Energized' }
+      ]
+    },
     sort_order: 7,
     is_visible: true
   },
   {
-    id: 7,
+    id: 701,
     page_slug: 'eudaimonic-transformation',
-    section_key: 'sunrise_philosophy',
-    section_label: 'Eudaimonic Philosophy Section',
-    title: 'Beyond Hedonic Perks to Eudaimonic Purpose',
-    subtitle: 'Ancient Wisdom × Modern Neuroscience',
-    body_text: 'Sustainable high performance emerges when individuals align daily work with inner meaning, resilience, and authentic connection.',
-    image_url: '/images/eudaimonic-hero-sunrise.jpg',
-    cta_label: 'Explore Well-Being Ethos',
-    cta_link: '/well-being-ethos',
+    section_key: 'eudaimonic_hero_levers',
+    section_label: 'Hero Docked Enterprise Levers',
+    title: 'Hero Enterprise Levers',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Engagement', desc: 'Fostering deep psychological connection with daily enterprise missions.' },
+        { title: 'Productivity', desc: 'Optimizing attentional architecture and eliminating cognitive friction.' },
+        { title: 'Collaboration', desc: 'Eradicating departmental silos through radical trust and camaraderie.' },
+        { title: 'Profitability', desc: 'Translating employee vitality and resilience directly into bottom-line gains.' }
+      ]
+    },
     sort_order: 1,
     is_visible: true
   },
   {
-    id: 8,
+    id: 702,
+    page_slug: 'eudaimonic-transformation',
+    section_key: 'architecture_pillars',
+    section_label: 'The Architecture of Flourishing (5 Pillars)',
+    title: 'The Architecture',
+    subtitle: 'of Flourishing',
+    body_text: 'From foundational self-regulation to boardroom execution, our five pillars systematize behavioral neuroscience and moral leadership into quantified enterprise resilience.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        {
+          tag: 'From Coercion to Inspiration',
+          title: 'Leadership',
+          desc: 'True leadership is anchored in moral clarity, personal sovereignty, and emotional equilibrium.',
+          metric: '38% Lift in Team Ownership Metrics',
+          image: '/images/hero_showcase/founder_hero_keynote_hires.jpg'
+        },
+        {
+          tag: 'Thriving Amid Disruption',
+          title: 'Adaptability',
+          desc: 'The capacity to rapidly unlearn obsolete organizational patterns without triggering amygdala panic.',
+          metric: '45% Faster Strategic Pivots',
+          image: '/images/hero_showcase/manny_big_bold_brave.jpg'
+        },
+        {
+          tag: 'Grit Without Burnout',
+          title: 'Resilience',
+          desc: 'Developing sustainable endurance that enables executives to withstand peak stress while maintaining calm clarity.',
+          metric: '42% Reduction in Executive Burnout',
+          image: '/images/why-hqx-man-think.jpg'
+        },
+        {
+          tag: 'Systematizing Daily Excellence',
+          title: 'Discipline',
+          desc: 'Replacing erratic motivational bursts with seamless, automatic micro-habits that generate compound advantages.',
+          metric: '3.2x Improvement in Sprint Completion',
+          image: '/images/hero_showcase/manny_absa_bank.jpg'
+        },
+        {
+          tag: 'Fluid Collaboration Across Generations',
+          title: 'Flexibility',
+          desc: 'Dissolving dogmatic rigidity while upholding rigorous high-performance quality benchmarks.',
+          metric: '29% Increase in Inter-Departmental Synergy',
+          image: '/images/hero_showcase/chapters_wellness_clean.jpg'
+        }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 703,
+    page_slug: 'eudaimonic-transformation',
+    section_key: 'eudaimonic_quote_banner',
+    section_label: 'Manny Anchan Editorial Quote Banner',
+    title: 'Manny Anchan',
+    subtitle: 'Happiness Samurai',
+    body_text: 'Work so hard that you have room only for calm over chaos — discipline over distraction, purpose over pressure.',
+    image_url: '/images/hero_showcase/manny_founder_podium.jpg',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 704,
+    page_slug: 'eudaimonic-transformation',
+    section_key: 'transformation_matrix',
+    section_label: 'Problem Identification & Strategic Interventions',
+    title: 'Problem Identification',
+    subtitle: '& Strategic Interventions',
+    body_text: 'Synthesizing root stressors and deploying validated behavioral and psychological architectures across 4 core operational domains.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        {
+          title: 'Physical & Mental Wellness',
+          image: '/profile_assets/page_4_img_1_305.jpeg',
+          problemsText: 'Lack of Mobility and desk-bound physical stagnation\nLack of recreational spaces and recovery zones in modern offices\nChallenges in habit formation & maintaining health routines\nEmotional unawareness & mood swings under deadline pressure\nBehaviour management and behavioural imbalances\nInadequate sleep & circadian rhythm disruption\nAcute work stress, chronic cortisol spikes, and executive burnout',
+          interventionsText: 'Eating Right: Neuro-nutrition guidelines for sustained cognitive energy\nStress Management: Somatic down-regulation and vagal nerve activation\nRegulating Emotions: Mindful emotional awareness and affective labeling\nAnger Management: Conflict defusing protocols in high-stakes boards\nFitness & Daily Movement: Desk-side mobility resets every 45 minutes'
+        },
+        {
+          title: 'Career & Executive Direction',
+          image: '/profile_assets/page_7_img_3_521.jpeg',
+          problemsText: 'Lack of clarity regarding executive trajectory and next milestones\nFear of failure, catastrophic thinking, and risk aversion in leadership\nInability to make sound, grounded decisions under intense market pressure\nWeak work ethic, procrastination, and dopamine-distraction cycles\nUnrealistic professional expectations vs actual capability benchmarks\nMisalignment with management vision and organizational mission',
+          interventionsText: 'Decision Making Frameworks: Inverting problems and second-order thinking\nSelf Direction & Focus: Deep work rituals and cognitive firewall architecture\nGoal Formulation: 90-day actionable OKRs tied to quarterly KPIs\nProblem Solving: Cross-functional post-mortems and root-cause mapping\nWork Ethics & Accountability: High-trust peer review mechanisms'
+        },
+        {
+          title: 'Relationships & Social Cohesion',
+          image: '/profile_assets/page_6_img_1_419.jpeg',
+          problemsText: 'Lack of meaningful connections and superficial workplace networks\nPreference for extreme isolation (Post-Covid psychological retreat)\nLack of shared social responsibility within organizations\nPeer comparison, toxic workplace envy, and status games\nSocietal expectations, unconscious biases, and cultural friction',
+          interventionsText: 'Reflective practices that re-center communal trust\nAdvanced communication & active listening frameworks\nValues-driven collaborative leadership\nBuilding emotional intelligence (EQ) across cross-functional units'
+        },
+        {
+          title: 'Sense of Self & Purpose',
+          image: '/profile_assets/page_8_img_3_618.jpeg',
+          problemsText: 'Fear of ignorance & imposter syndrome in fast-moving industries\nLack of self-awareness, identity crisis, and blurred life vision\nTrapped in societal validation loops over authentic fulfillment',
+          interventionsText: 'Self SWOT Analysis: Objective auditing of strengths and blindspots\nPurpose Setting via IKIGAI: Merging passion, mission, vocation, and profession\nMindful Leadership Foundations for grounded executive presence\nCompound Habit Building & Journaling for continuous self-evolution\nAligning Individual Soul Goals vs. Superficial Societal Validation'
+        }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 801,
     page_slug: 'well-being-ethos',
-    section_key: 'halo_ethos',
-    section_label: '5-Pillar Well-Being Ethos',
-    title: 'Those Who Feel Better Work Better',
-    subtitle: 'The 5-Pillar HQX Model',
-    body_text: 'Physical vitality, emotional regulation, cognitive clarity, financial confidence, and purposeful contribution.',
-    image_url: '/images/wellbeing-halo-man.jpg',
-    cta_label: 'Initiate Intervention',
-    cta_link: '/contact',
+    section_key: 'wellbeing_hero_stats',
+    section_label: 'Hero Docked Stats Strip',
+    title: 'Hero Bottom Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '+34%', title: 'Strategic Clarity' },
+        { value: '-42%', title: 'Burnout Reduction' },
+        { value: '+28%', title: 'Cross-Functional Synergy' },
+        { value: '365 Days', title: 'Continuous Stewardship' }
+      ]
+    },
     sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 802,
+    page_slug: 'well-being-ethos',
+    section_key: 'ethos_pillars',
+    section_label: 'The 5 Well-Being Pillars',
+    title: 'The 5 Well-Being',
+    subtitle: 'Pillars',
+    body_text: 'Employee well-being acknowledges the deep interrelation between various facets of an individual’s life within and beyond a corporate setting.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { tag: 'Cognitive Poise, Clarity & Attentional Architecture', title: 'Mental Well-Being', desc: 'Fostering deep mental tranquility and attentional hygiene. In an attention-scarce economy, mental well-being ensures executives maintain clear decision-making capacity and cognitive stamina without overwhelm.', metric: '+34% increase in strategic clarity' },
+        { tag: 'Affective Self-Regulation & Grounded Poise', title: 'Emotional Well-Being', desc: 'Leaders project their emotional weather onto the entire enterprise. Mastering affective self-regulation neutralizes panic cascades during high-stakes volatility and constructs psychological safety.', metric: '-42% drop in leadership burnout' },
+        { tag: 'Belonging, Camaraderie & Trust Networks', title: 'Social Well-Being', desc: 'Solitary achievements are fragile. High-performing cultures cultivate genuine camaraderie where team members support each other’s blindspots without corporate politics.', metric: '+28% faster cross-functional synergy' },
+        { tag: 'Circadian Pacing, Mobility & Neuro-Nutrition', title: 'Physical Well-Being', desc: 'The brain is a biological organ. Executive decisions made under chronic sleep debt and metabolic crashes are quantitatively impaired. Physical vitality forms the bedrock of all organizational output.', metric: '-31% reduction in unplanned absenteeism' },
+        { tag: 'Financial Literacy, Stewardship & Freedom', title: 'Financial Well-Being', desc: 'Financial anxiety is a silent productivity assassin across all corporate income tiers. True financial well-being is the freedom from scarcity terror and alignment with long-term legacy.', metric: '+45% higher retention of high-potential talent' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 803,
+    page_slug: 'well-being-ethos',
+    section_key: 'engagement_outcomes',
+    section_label: 'Engagement Outcomes Strip',
+    title: 'Engagement Outcomes',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'FOCUS ON ENGAGEMENT', desc: 'Keeps interest alive, promotes voluntary participation, and sparks lasting executive commitment.' },
+        { title: 'STRATEGIES THAT DRIVE IMPACT', desc: 'Boosts productivity, sharpens memory retention, improves understanding, and builds speaker confidence.' },
+        { title: 'SYNERGY & STRONG CULTURE', desc: 'Fosters camaraderie, increases collaboration across silos, and strengthens high-trust culture.' }
+      ]
+    },
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 804,
+    page_slug: 'well-being-ethos',
+    section_key: 'key_themes_showcase',
+    section_label: 'The 12 Key Themes of Well-Being',
+    title: 'The 12 Key Themes',
+    subtitle: 'of Well-Being',
+    body_text: 'The foundational modules deployed across our corporate workshops, keynotes, and digital micro-courses.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Ikigai & Personal Mastery', desc: 'Aligning passion, mission, vocation, and profession into daily executive clarity.', image: '/profile_assets/page_8_img_3_618.jpeg' },
+        { title: 'Financial Well-Being & Abundance', desc: 'Dismantling scarcity anxiety and cultivating intentional wealth stewardship.', image: '/profile_assets/page_8_img_2_610.jpeg' },
+        { title: 'Stress & Burnout Eradication', desc: 'Somatic regulation and vagal recovery protocols for high-stakes leaders.', image: '/profile_assets/page_8_img_6_642.jpeg' },
+        { title: 'Physical Vitality & Longevity', desc: 'Circadian rhythm alignment, mobility, and sustainable executive energy.', image: '/profile_assets/page_8_img_5_634.jpeg' },
+        { title: 'Authentic Conscious Leadership', desc: 'Leading with moral clarity, psychological safety, and grounded presence.', image: '/profile_assets/page_8_img_4_626.jpeg' },
+        { title: 'Core Values & Ethical Integrity', desc: 'Anchoring organizational decisions in enduring eudaimonic principles.', image: '/profile_assets/page_9_img_5_708.jpeg' },
+        { title: 'Work-Life Harmony', desc: 'Beyond compartmentalization toward integrated, fulfilling life rhythms.', image: '/images/hero_showcase/happy_wellbeing.jpg' },
+        { title: 'Mindfulness & Attentional Hygiene', desc: 'Reclaiming deep focus in an era of relentless digital fragmentation.', image: '/profile_assets/page_9_img_2_684.jpeg' },
+        { title: 'Psychology of Wealth', desc: 'Rewiring subconscious money scripts for clarity and legacy.', image: '/profile_assets/page_9_img_4_700.jpeg' },
+        { title: 'Compound Habit Architecture', desc: '100-day neuroplastic micro-habits that build lasting behavioral change.', image: '/profile_assets/page_9_img_6_717.jpeg' },
+        { title: 'Emotional Resilience & Healing', desc: 'Affective labeling and constructive emotional processing under pressure.', image: '/profile_assets/page_9_img_3_692.jpeg' },
+        { title: 'Neuro-Nutrition & Brain Fuel', desc: 'Metabolic habits that stabilize mood, cognition, and afternoon stamina.', image: '/profile_assets/page_8_img_1_602.jpeg' }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 805,
+    page_slug: 'well-being-ethos',
+    section_key: 'ethos_roi',
+    section_label: 'Why Strategic Investment in Well-Being?',
+    title: 'Why Strategic Investment',
+    subtitle: 'in Well-Being?',
+    body_text: 'Hands-on. Immersive. Experiential. Disciplined. Investment in employee well-being is not an expense—it is a measurable strategic driver of corporate durability.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: WELLBEING_INVESTMENT_PILLARS.map((p) => ({ title: p.title, desc: p.desc }))
+    },
+    sort_order: 5,
     is_visible: true
   },
   {

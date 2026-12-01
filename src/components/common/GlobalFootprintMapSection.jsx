@@ -4,6 +4,7 @@ import { Globe, MapPin, Building2, Users, ArrowUpRight, CheckCircle2, ArrowLeft,
 import worldDots from '../../data/world_dots.json';
 import indiaDots from '../../data/india_dots.json';
 import indiaStatesData from '../../data/india_states_data.json';
+import { useData } from '../../context/DataContext';
 
 const GLOBAL_HUBS = [
   {
@@ -120,9 +121,23 @@ const GLOBAL_HUBS = [
 ];
 
 export default function GlobalFootprintMapSection() {
+  const { getPageSection } = useData();
+  const globalScaleSec = getPageSection('why-hqx', 'global_scale');
+  const scaleMetrics = globalScaleSec?.extra_json?.items?.length
+    ? globalScaleSec.extra_json.items
+    : [
+        { value: '16+', title: 'Indian States Covered' },
+        { value: '9', title: 'Sovereign Global Hubs' },
+        { value: '100k+', title: 'Leaders Energized' }
+      ];
+
   const [viewMode, setViewMode] = useState('global'); // 'global' | 'india'
   const [activeHub, setActiveHub] = useState(null);
   const [activeState, setActiveState] = useState(null);
+
+  if (globalScaleSec?.is_visible === false) {
+    return null;
+  }
 
   return (
     <section className="py-16 md:py-24 px-6 md:px-12 bg-[#FAF8F5] text-[#0A0A0A] relative overflow-visible border-t border-b border-black/5">
@@ -139,49 +154,45 @@ export default function GlobalFootprintMapSection() {
           {/* Left Column: Heading and Narrative */}
           <div className="max-w-xl">
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#0A0A0A] leading-[1.1] mb-3">
-              Engineered for Global Scale. <br />
-              <span className="text-[#666666] font-light">Transform Without Borders.</span>
+              {globalScaleSec?.title || 'Engineered for Global Scale.'} <br />
+              <span className="text-[#666666] font-light">{globalScaleSec?.subtitle || 'Transform Without Borders.'}</span>
             </h2>
             <p className="font-body text-xs sm:text-sm text-[#0A0A0A]/60 font-light leading-relaxed">
-              Empowering enterprise resilience and leadership vitality across 16 Indian states and 9 sovereign global jurisdictions with localized cultural nuance.
+              {globalScaleSec?.body_text || 'Empowering enterprise resilience and leadership vitality across 16 Indian states and 9 sovereign global jurisdictions with localized cultural nuance.'}
             </p>
           </div>
 
           {/* Right Column: 3 Horizontal Big Bold Metrics */}
           <div className="flex flex-wrap items-baseline gap-8 sm:gap-10 lg:gap-12 border-t lg:border-t-0 pt-6 lg:pt-0 border-black/10 w-full lg:w-auto">
-            <div 
-              onClick={() => setViewMode('india')}
-              className="cursor-pointer group"
-              title="Click to view all 16 Indian states"
-            >
-              <div className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0A0A0A] group-hover:text-black transition-colors leading-none flex items-center gap-1.5">
-                <span>16+</span>
-                <span className="text-xs px-2 py-0.5 rounded-full bg-hq-yellow/20 text-[#0A0A0A] font-mono font-semibold tracking-normal uppercase text-[10px]">
-                  Explore
-                </span>
-              </div>
-              <div className="font-body text-xs text-[#0A0A0A]/60 font-medium mt-1.5 group-hover:text-black transition-colors">
-                Indian States Covered
-              </div>
-            </div>
-
-            <div>
-              <div className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0A0A0A] leading-none">
-                9
-              </div>
-              <div className="font-body text-xs text-[#0A0A0A]/60 font-medium mt-1.5">
-                Sovereign Global Hubs
-              </div>
-            </div>
-
-            <div>
-              <div className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0A0A0A] leading-none">
-                100k+
-              </div>
-              <div className="font-body text-xs text-[#0A0A0A]/60 font-medium mt-1.5">
-                Leaders Energized
-              </div>
-            </div>
+            {scaleMetrics.map((m, idx) =>
+              idx === 0 ? (
+                <div
+                  key={idx}
+                  onClick={() => setViewMode('india')}
+                  className="cursor-pointer group"
+                  title="Click to view all 16 Indian states"
+                >
+                  <div className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0A0A0A] group-hover:text-black transition-colors leading-none flex items-center gap-1.5">
+                    <span>{m.value}</span>
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-hq-yellow/20 text-[#0A0A0A] font-mono font-semibold tracking-normal uppercase text-[10px]">
+                      Explore
+                    </span>
+                  </div>
+                  <div className="font-body text-xs text-[#0A0A0A]/60 font-medium mt-1.5 group-hover:text-black transition-colors">
+                    {m.title}
+                  </div>
+                </div>
+              ) : (
+                <div key={idx}>
+                  <div className="font-display text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0A0A0A] leading-none">
+                    {m.value}
+                  </div>
+                  <div className="font-body text-xs text-[#0A0A0A]/60 font-medium mt-1.5">
+                    {m.title}
+                  </div>
+                </div>
+              )
+            )}
           </div>
 
         </div>

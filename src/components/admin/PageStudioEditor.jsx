@@ -747,6 +747,102 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                         placeholder="Pillar Description"
                                         className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
                                       />
+                                      {secDef.hasItemImage && (
+                                        <div className="space-y-2 pt-1">
+                                          <div className="flex flex-wrap gap-2">
+                                            <input
+                                              type="text"
+                                              value={item.image || ''}
+                                              onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'image', e.target.value)}
+                                              placeholder="/images/... or /uploads/..."
+                                              className="flex-1 min-w-[200px] bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-mono outline-none"
+                                            />
+                                            <label className="cursor-pointer px-3 py-1.5 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                              <Upload className="w-3.5 h-3.5" />
+                                              <span>{uploadingKey === `${secDef.key}-${itemIdx}` ? 'Uploading...' : 'Upload'}</span>
+                                              <input
+                                                type="file"
+                                                className="hidden"
+                                                accept="image/*,.svg"
+                                                onChange={(e) => handleDirectUpload(e, { type: 'sectionItem', key: secDef.key, itemIdx })}
+                                              />
+                                            </label>
+                                            <button
+                                              type="button"
+                                              onClick={() => setPickerTarget({ type: 'sectionItem', key: secDef.key, itemIdx })}
+                                              className="px-3 py-1.5 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                                            >
+                                              <ImageIcon className="w-3.5 h-3.5" />
+                                              <span>Library</span>
+                                            </button>
+                                          </div>
+                                          {item.image && (
+                                            <img src={item.image} alt={item.title || 'Pillar'} className="h-24 rounded-lg object-cover border border-white/10" />
+                                          )}
+                                        </div>
+                                      )}
+                                    </div>
+                                  ) : secDef.hasMatrixFields ? (
+                                    <div className="space-y-2.5">
+                                      <input
+                                        type="text"
+                                        value={item.title || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                        placeholder="Domain Title"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                      />
+                                      <div className="flex flex-wrap gap-2">
+                                        <input
+                                          type="text"
+                                          value={item.image || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'image', e.target.value)}
+                                          placeholder="/images/... or /uploads/..."
+                                          className="flex-1 min-w-[200px] bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-mono outline-none"
+                                        />
+                                        <label className="cursor-pointer px-3 py-1.5 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                          <Upload className="w-3.5 h-3.5" />
+                                          <span>{uploadingKey === `${secDef.key}-${itemIdx}` ? 'Uploading...' : 'Upload'}</span>
+                                          <input
+                                            type="file"
+                                            className="hidden"
+                                            accept="image/*,.svg"
+                                            onChange={(e) => handleDirectUpload(e, { type: 'sectionItem', key: secDef.key, itemIdx })}
+                                          />
+                                        </label>
+                                        <button
+                                          type="button"
+                                          onClick={() => setPickerTarget({ type: 'sectionItem', key: secDef.key, itemIdx })}
+                                          className="px-3 py-1.5 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                                        >
+                                          <ImageIcon className="w-3.5 h-3.5" />
+                                          <span>Library</span>
+                                        </button>
+                                      </div>
+                                      {item.image && (
+                                        <img src={item.image} alt={item.title || 'Domain'} className="h-24 rounded-lg object-cover border border-white/10" />
+                                      )}
+                                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                                        <div>
+                                          <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Problems Identified (1 per line)</label>
+                                          <textarea
+                                            rows={4}
+                                            value={item.problemsText || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'problemsText', e.target.value)}
+                                            placeholder="One problem per line..."
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                        <div>
+                                          <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Strategic Interventions (1 per line)</label>
+                                          <textarea
+                                            rows={4}
+                                            value={item.interventionsText || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'interventionsText', e.target.value)}
+                                            placeholder="One intervention per line..."
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                      </div>
                                     </div>
                                   ) : secDef.hasComparisonCols ? (
                                     <div className="space-y-2">
@@ -864,6 +960,40 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           placeholder="Row Description"
                                           className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
                                         />
+                                      )}
+                                      {secDef.hasItemImage && (
+                                        <div className="space-y-2 pt-1">
+                                          <div className="flex flex-wrap gap-2">
+                                            <input
+                                              type="text"
+                                              value={item.image || ''}
+                                              onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'image', e.target.value)}
+                                              placeholder="/images/... or /uploads/..."
+                                              className="flex-1 min-w-[200px] bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-mono outline-none"
+                                            />
+                                            <label className="cursor-pointer px-3 py-1.5 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                              <Upload className="w-3.5 h-3.5" />
+                                              <span>{uploadingKey === `${secDef.key}-${itemIdx}` ? 'Uploading...' : 'Upload'}</span>
+                                              <input
+                                                type="file"
+                                                className="hidden"
+                                                accept="image/*,.svg"
+                                                onChange={(e) => handleDirectUpload(e, { type: 'sectionItem', key: secDef.key, itemIdx })}
+                                              />
+                                            </label>
+                                            <button
+                                              type="button"
+                                              onClick={() => setPickerTarget({ type: 'sectionItem', key: secDef.key, itemIdx })}
+                                              className="px-3 py-1.5 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                                            >
+                                              <ImageIcon className="w-3.5 h-3.5" />
+                                              <span>Library</span>
+                                            </button>
+                                          </div>
+                                          {item.image && (
+                                            <img src={item.image} alt={item.title || 'Item'} className="h-20 rounded-lg object-cover border border-white/10" />
+                                          )}
+                                        </div>
                                       )}
                                     </>
                                   )}

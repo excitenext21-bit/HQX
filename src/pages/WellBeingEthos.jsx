@@ -117,10 +117,62 @@ export default function WellBeingEthos() {
     nutrition: '/profile_assets/page_8_img_1_602.jpeg',
   };
 
-  const { getPageSection } = useData();
+  const { getPageHero, getPageSection } = useData();
+  const wellHero = getPageHero('well-being-ethos');
+  const heroStatsSec = getPageSection('well-being-ethos', 'wellbeing_hero_stats');
+  const ethosPillarsSec = getPageSection('well-being-ethos', 'ethos_pillars');
+  const outcomesSec = getPageSection('well-being-ethos', 'engagement_outcomes');
+  const themesSec = getPageSection('well-being-ethos', 'key_themes_showcase');
+  const roiSec = getPageSection('well-being-ethos', 'ethos_roi');
   const haloSec = getPageSection('well-being-ethos', 'halo_ethos');
 
-  const currentPillar = pillars.find(p => p.id === selectedPillar) || pillars[0];
+  const mergedPillars = ethosPillarsSec?.extra_json?.items?.length
+    ? pillars.map((p, idx) => {
+        const cms = ethosPillarsSec.extra_json.items[idx];
+        return cms
+          ? {
+              ...p,
+              name: cms.title || p.name,
+              tagline: cms.tag || p.tagline,
+              overview: cms.desc || p.overview,
+              impact: cms.metric || p.impact
+            }
+          : p;
+      })
+    : pillars;
+
+  const heroStats = heroStatsSec?.extra_json?.items?.length
+    ? heroStatsSec.extra_json.items
+    : [
+        { value: '+34%', title: 'Strategic Clarity' },
+        { value: '-42%', title: 'Burnout Reduction' },
+        { value: '+28%', title: 'Cross-Functional Synergy' },
+        { value: '365 Days', title: 'Continuous Stewardship' }
+      ];
+
+  const engagementOutcomes = outcomesSec?.extra_json?.items?.length
+    ? outcomesSec.extra_json.items
+    : [
+        { title: 'FOCUS ON ENGAGEMENT', desc: 'Keeps interest alive, promotes voluntary participation, and sparks lasting executive commitment.' },
+        { title: 'STRATEGIES THAT DRIVE IMPACT', desc: 'Boosts productivity, sharpens memory retention, improves understanding, and builds speaker confidence.' },
+        { title: 'SYNERGY & STRONG CULTURE', desc: 'Fosters camaraderie, increases collaboration across silos, and strengthens high-trust culture.' }
+      ];
+
+  const keyThemesList = themesSec?.extra_json?.items?.length
+    ? KEY_THEMES.map((t, idx) => {
+        const cms = themesSec.extra_json.items[idx];
+        return cms ? { ...t, title: cms.title || t.title, desc: cms.desc || t.desc, image: cms.image || '' } : t;
+      })
+    : KEY_THEMES;
+
+  const investmentPillars = roiSec?.extra_json?.items?.length
+    ? WELLBEING_INVESTMENT_PILLARS.map((p, idx) => {
+        const cms = roiSec.extra_json.items[idx];
+        return cms ? { ...p, title: cms.title || p.title, desc: cms.desc || p.desc } : p;
+      })
+    : WELLBEING_INVESTMENT_PILLARS;
+
+  const currentPillar = mergedPillars.find(p => p.id === selectedPillar) || mergedPillars[0];
   const PillarIcon = currentPillar.icon;
 
   return (
@@ -133,7 +185,7 @@ export default function WellBeingEthos() {
           
           {/* Base Man Image (Anchored naturally to the right, fully visible, pure black void) */}
           <img 
-            src={haloSec?.image_url || '/images/wellbeing-halo-man.jpg'} 
+            src={wellHero?.media_url || haloSec?.image_url || '/images/wellbeing-halo-man.jpg'} 
             alt="Well-Being Ethos - Those Who Feel Better Work Better" 
             className="absolute right-0 top-0 h-full w-auto max-w-none object-contain object-right filter contrast-110 brightness-100"
           />
@@ -189,7 +241,7 @@ export default function WellBeingEthos() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              WELL-BEING ETHOS
+              {wellHero?.eyebrow || 'WELL-BEING ETHOS'}
             </span>
             <motion.span 
               initial={{ scaleY: 0 }}
@@ -219,7 +271,7 @@ export default function WellBeingEthos() {
                 style={{ fontWeight: 300 }}
                 className="inline-block font-light"
               >
-                Those Who Feel Better
+                {wellHero?.title || 'Those Who Feel Better'}
               </motion.span> <br />
               <motion.span 
                 initial={{ opacity: 0, y: 16, scale: 0.98 }}
@@ -228,7 +280,7 @@ export default function WellBeingEthos() {
                 style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                 className="text-hq-yellow font-extrabold inline-block drop-shadow-[0_0_25px_rgba(255,204,0,0.35)] tracking-tight"
               >
-                Work Better
+                {wellHero?.highlight || 'Work Better'}
               </motion.span>
             </motion.h1>
 
@@ -239,7 +291,13 @@ export default function WellBeingEthos() {
               transition={{ duration: 0.85, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8 max-w-xl drop-shadow-sm"
             >
-              The <strong className="text-hq-yellow font-medium">HQ Well-being Model</strong> is an executive framework that promotes holistic vitality by encouraging individuals to develop good habits and make informed decisions that benefit their mental, physical, and emotional health. By prioritizing well-being, leaders reduce stress, elevate cognitive clarity, and drive sustainable enterprise flourishing.
+              {wellHero?.subtitle ? (
+                wellHero.subtitle
+              ) : (
+                <>
+                  The <strong className="text-hq-yellow font-medium">HQ Well-being Model</strong> is an executive framework that promotes holistic vitality by encouraging individuals to develop good habits and make informed decisions that benefit their mental, physical, and emotional health. By prioritizing well-being, leaders reduce stress, elevate cognitive clarity, and drive sustainable enterprise flourishing.
+                </>
+              )}
             </motion.p>
 
             {/* Signature HQX Hero Button with On-Load Reveal Animation */}
@@ -250,17 +308,20 @@ export default function WellBeingEthos() {
               className="pt-1"
             >
               <a
-                href="#pillars"
+                href={wellHero?.cta_primary_link || '#pillars'}
                 onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('pillars')?.scrollIntoView({ behavior: 'smooth' });
+                  const target = wellHero?.cta_primary_link || '#pillars';
+                  if (target.startsWith('#')) {
+                    e.preventDefault();
+                    document.getElementById(target.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
                 className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase cursor-pointer"
               >
                 {/* Top hairline border line */}
                 <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                <span className="relative z-10 font-semibold tracking-widest">EXPLORE 5 PILLARS</span>
+                <span className="relative z-10 font-semibold tracking-widest">{wellHero?.cta_primary_label || 'EXPLORE 5 PILLARS'}</span>
 
                 <svg 
                   className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0" 
@@ -288,25 +349,15 @@ export default function WellBeingEthos() {
           className="w-full bg-black/95 backdrop-blur-md text-white/80 py-3.5 sm:py-4 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip"
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">+34%</span>
-              <span className="text-white/70">Strategic Clarity</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">-42%</span>
-              <span className="text-white/70">Burnout Reduction</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">+28%</span>
-              <span className="text-white/70">Cross-Functional Synergy</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">365 Days</span>
-              <span className="text-white/70">Continuous Stewardship</span>
-            </div>
+            {heroStats.map((stat, idx) => (
+              <React.Fragment key={idx}>
+                {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
+                <div className="flex items-center gap-2">
+                  <span className="text-hq-yellow font-bold">{stat.value}</span>
+                  <span className="text-white/70">{stat.title || stat.label}</span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </motion.div>
 
@@ -314,6 +365,7 @@ export default function WellBeingEthos() {
 
 
       {/* BALANCE Beyond WORKLIFE: The 5 Well-Being Pillars (Fixonic-Inspired Split Philosophy Section) */}
+      {ethosPillarsSec?.is_visible !== false && (
       <section id="pillars" className="py-20 sm:py-24 px-6 md:px-12 max-w-7xl mx-auto scroll-mt-20">
         
         {/* Section Header: Left Bold Title • Right Explanatory Context (Matching The Architecture of Flourishing Style) */}
@@ -321,15 +373,15 @@ export default function WellBeingEthos() {
           {/* Left Column: Main Headline */}
           <div className="max-w-xl">
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-              The 5 Well-Being <br />
-              <span className="text-[#666666] dark:text-white/60 font-light">Pillars</span>
+              {ethosPillarsSec?.title || 'The 5 Well-Being'} <br />
+              <span className="text-[#666666] dark:text-white/60 font-light">{ethosPillarsSec?.subtitle || 'Pillars'}</span>
             </h2>
           </div>
 
           {/* Right Column: Explanatory Context */}
           <div className="md:max-w-md lg:max-w-lg md:pt-2">
             <p className="font-body text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
-              Employee well-being acknowledges the deep interrelation between various facets of an individual’s life within and beyond a corporate setting.
+              {ethosPillarsSec?.body_text || 'Employee well-being acknowledges the deep interrelation between various facets of an individual’s life within and beyond a corporate setting.'}
             </p>
           </div>
         </div>
@@ -341,7 +393,7 @@ export default function WellBeingEthos() {
           <div className="lg:col-span-5 bg-black text-white p-6 sm:p-8 md:p-10 lg:p-12 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-white/10">
             <div>
               <div className="space-y-0 divide-y divide-white/10">
-                {pillars.map((pillar) => {
+                {mergedPillars.map((pillar) => {
                   const isSelected = selectedPillar === pillar.id;
                   return (
                     <div 
@@ -482,56 +534,37 @@ export default function WellBeingEthos() {
         </div>
 
       </section>
+      )}
 
       {/* Engagement Outcomes Feature Strip */}
+      {outcomesSec?.is_visible !== false && (
       <section className="relative bg-[#060607] text-white overflow-hidden border-t border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 sm:py-14 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-white/10">
-            
-            {/* Pillar 1 */}
-            <div className="text-left md:pr-8 flex items-start gap-4 group">
-              <Target className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
-              <div>
-                <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
-                  FOCUS ON ENGAGEMENT
-                </h4>
-                <p className="font-body text-xs text-white/55 font-light leading-relaxed">
-                  Keeps interest alive, promotes voluntary participation, and sparks lasting executive commitment.
-                </p>
-              </div>
-            </div>
-
-            {/* Pillar 2 */}
-            <div className="text-left md:px-8 flex items-start gap-4 group">
-              <Zap className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
-              <div>
-                <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
-                  STRATEGIES THAT DRIVE IMPACT
-                </h4>
-                <p className="font-body text-xs text-white/55 font-light leading-relaxed">
-                  Boosts productivity, sharpens memory retention, improves understanding, and builds speaker confidence.
-                </p>
-              </div>
-            </div>
-
-            {/* Pillar 3 */}
-            <div className="text-left md:pl-8 flex items-start gap-4 group">
-              <Users className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
-              <div>
-                <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
-                  SYNERGY &amp; STRONG CULTURE
-                </h4>
-                <p className="font-body text-xs text-white/55 font-light leading-relaxed">
-                  Fosters camaraderie, increases collaboration across silos, and strengthens high-trust culture.
-                </p>
-              </div>
-            </div>
-
+            {engagementOutcomes.slice(0, 3).map((out, idx) => {
+              const IconComp = [Target, Zap, Users][idx] || Sparkles;
+              const padCls = idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8';
+              return (
+                <div key={idx} className={`text-left ${padCls} flex items-start gap-4 group`}>
+                  <IconComp className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
+                  <div>
+                    <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
+                      {out.title}
+                    </h4>
+                    <p className="font-body text-xs text-white/55 font-light leading-relaxed">
+                      {out.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
+      )}
 
       {/* The 12 KEY THEMES (Profile Pages 8 & 9) */}
+      {themesSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 bg-hq-gray border-t border-b border-hq-black/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Section Header: Left Bold Dual-Tone Title • Right Explanatory Context */}
@@ -539,25 +572,25 @@ export default function WellBeingEthos() {
             {/* Left Column: Main Headline */}
             <div className="max-w-xl">
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-                The 12 Key Themes <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">of Well-Being</span>
+                {themesSec?.title || 'The 12 Key Themes'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{themesSec?.subtitle || 'of Well-Being'}</span>
               </h2>
             </div>
 
             {/* Right Column: Explanatory Context */}
             <div className="md:max-w-md lg:max-w-lg md:pt-2">
               <p className="font-body text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
-                The foundational modules deployed across our corporate workshops, keynotes, and digital micro-courses.
+                {themesSec?.body_text || 'The foundational modules deployed across our corporate workshops, keynotes, and digital micro-courses.'}
               </p>
             </div>
           </div>
 
           {/* Halsa-Inspired 4-Column Alternating Checkerboard Grid (Photo Tiles + White / Yellow / Black Cards) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
-            {KEY_THEMES.map((theme, idx) => {
+            {keyThemesList.map((theme, idx) => {
               const rowIndex = Math.floor(idx / 2);
               const isPhotoFirst = rowIndex % 2 === 0;
-              const imgSrc = themeImages[theme.id] || '/images/hero_showcase/happy_wellbeing.jpg';
+              const imgSrc = theme.image || themeImages[theme.id] || '/images/hero_showcase/happy_wellbeing.jpg';
 
               const variantKey = ['white', 'yellow', 'black'][idx % 3];
               const cardTheme = {
@@ -638,8 +671,10 @@ export default function WellBeingEthos() {
           </div>
         </div>
       </section>
+      )}
 
       {/* WHY Strategic Investment in Well-Being? (Profile Page 10 - Solid Pure Black Canvas) */}
+      {roiSec?.is_visible !== false && (
       <section className="relative bg-[#000000] text-white overflow-hidden border-t border-b border-white/10">
 
         {/* Main Content Grid */}
@@ -650,15 +685,15 @@ export default function WellBeingEthos() {
             {/* Left Column: Main Headline */}
             <div className="max-w-xl">
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
-                Why Strategic Investment <br />
-                <span className="text-white/55 font-light">in Well-Being?</span>
+                {roiSec?.title || 'Why Strategic Investment'} <br />
+                <span className="text-white/55 font-light">{roiSec?.subtitle || 'in Well-Being?'}</span>
               </h2>
             </div>
 
             {/* Right Column: Explanatory Context */}
             <div className="md:max-w-md lg:max-w-lg md:pt-2">
               <p className="font-body text-sm sm:text-base text-white/75 font-light leading-relaxed">
-                Hands-on. Immersive. Experiential. Disciplined. Investment in employee well-being is not an expense—it is a measurable strategic driver of corporate durability.
+                {roiSec?.body_text || 'Hands-on. Immersive. Experiential. Disciplined. Investment in employee well-being is not an expense—it is a measurable strategic driver of corporate durability.'}
               </p>
             </div>
           </div>
@@ -669,7 +704,7 @@ export default function WellBeingEthos() {
             <div className="lg:col-span-6">
               {/* Interactive Full-Width Architectural Bottom-Border Rows */}
               <div className="flex flex-col w-full">
-                {WELLBEING_INVESTMENT_PILLARS.map((item, idx) => {
+                {investmentPillars.map((item, idx) => {
                   const isActive = activeInvestment === idx;
                   return (
                     <button
@@ -706,7 +741,7 @@ export default function WellBeingEthos() {
             {/* Right Column: Chamfered Frosted Glass HUD Card (Exact Axi Reference Layout) */}
             <div className="lg:col-span-6">
               {(() => {
-                const activeItem = WELLBEING_INVESTMENT_PILLARS[activeInvestment] || WELLBEING_INVESTMENT_PILLARS[0];
+                const activeItem = investmentPillars[activeInvestment] || investmentPillars[0];
                 const telemetryMap = [
                   {
                     bigStat: '365 Days',
@@ -855,6 +890,7 @@ export default function WellBeingEthos() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

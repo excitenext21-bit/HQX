@@ -193,8 +193,60 @@ export default function EudaimonicTransformation() {
     }
   };
 
-  const { getPageHero } = useData();
+  const { getPageHero, getPageSection } = useData();
   const eudaimonicHero = getPageHero('eudaimonic-transformation');
+  const heroLeversSec = getPageSection('eudaimonic-transformation', 'eudaimonic_hero_levers');
+  const architectureSec = getPageSection('eudaimonic-transformation', 'architecture_pillars');
+  const quoteBannerSec = getPageSection('eudaimonic-transformation', 'eudaimonic_quote_banner');
+  const matrixSec = getPageSection('eudaimonic-transformation', 'transformation_matrix');
+
+  const pillarKeys = ['leadership', 'adaptability', 'resilience', 'discipline', 'flexibility'];
+  if (architectureSec?.extra_json?.items?.length) {
+    architectureSec.extra_json.items.forEach((item, idx) => {
+      const k = pillarKeys[idx];
+      if (k && pillars[k]) {
+        pillars[k] = {
+          ...pillars[k],
+          title: item.title || pillars[k].title,
+          subtitle: item.tag || pillars[k].subtitle,
+          summary: item.desc || pillars[k].summary,
+          metric: item.metric || pillars[k].metric,
+          image: item.image || pillars[k].image
+        };
+      }
+    });
+  }
+
+  const domainKeys = ['physical', 'career', 'social', 'self'];
+  if (matrixSec?.extra_json?.items?.length) {
+    matrixSec.extra_json.items.forEach((item, idx) => {
+      const k = domainKeys[idx];
+      if (k && matrixDomains[k]) {
+        const parsedProblems = item.problemsText
+          ? item.problemsText.split('\n').map((s) => s.trim()).filter(Boolean)
+          : matrixDomains[k].problems;
+        const parsedInterventions = item.interventionsText
+          ? item.interventionsText.split('\n').map((s) => s.trim()).filter(Boolean)
+          : matrixDomains[k].interventions;
+        matrixDomains[k] = {
+          ...matrixDomains[k],
+          label: item.title || matrixDomains[k].label,
+          image: item.image || matrixDomains[k].image,
+          problems: parsedProblems,
+          interventions: parsedInterventions
+        };
+      }
+    });
+  }
+
+  const heroLevers = heroLeversSec?.extra_json?.items?.length
+    ? heroLeversSec.extra_json.items
+    : [
+        { title: 'Engagement', desc: 'Fostering deep psychological connection with daily enterprise missions.' },
+        { title: 'Productivity', desc: 'Optimizing attentional architecture and eliminating cognitive friction.' },
+        { title: 'Collaboration', desc: 'Eradicating departmental silos through radical trust and camaraderie.' },
+        { title: 'Profitability', desc: 'Translating employee vitality and resilience directly into bottom-line gains.' }
+      ];
 
   const ActivePillarIcon = activePillar && pillars[activePillar] ? pillars[activePillar].icon : null;
   const currentDomain = matrixDomains[activeDomain];
@@ -291,7 +343,7 @@ export default function EudaimonicTransformation() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-white/90 drop-shadow-md">
-              EUDAIMONIC TRANSFORMATION
+              {eudaimonicHero?.eyebrow || 'EUDAIMONIC TRANSFORMATION'}
             </span>
             <ArrowRight className="w-3.5 h-3.5 text-hq-yellow" />
           </div>
@@ -311,14 +363,30 @@ export default function EudaimonicTransformation() {
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
               className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight text-white leading-[1.14] mb-4 sm:mb-5"
             >
-              The new <br />
-              <span
-                style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-white font-extrabold"
-              >
-                Operating System
-              </span> <br />
-              for human flourishing
+              {eudaimonicHero?.title || 'The new'} <br />
+              {eudaimonicHero?.highlight ? (
+                <>
+                  <span
+                    style={{ fontFamily: '"Geist", Arial, sans-serif' }}
+                    className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-white font-extrabold"
+                  >
+                    {eudaimonicHero.highlight}
+                  </span>{' '}
+                  <br />
+                  {eudaimonicHero?.cta_secondary_label || 'for human flourishing'}
+                </>
+              ) : (
+                <>
+                  <span
+                    style={{ fontFamily: '"Geist", Arial, sans-serif' }}
+                    className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-white font-extrabold"
+                  >
+                    Operating System
+                  </span>{' '}
+                  <br />
+                  for human flourishing
+                </>
+              )}
             </motion.h1>
 
             {/* 3-line paragraph related to Eudaimonic Transformation (matching About Us text properties) */}
@@ -328,7 +396,7 @@ export default function EudaimonicTransformation() {
               transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
               className="font-body text-xs sm:text-sm md:text-base text-white/80 font-light leading-relaxed mb-6 sm:mb-8 max-w-xl"
             >
-              An executive architecture engineered to cultivate Aristotelian eudaimonia—translating employee vitality, purpose, and behavioral neuroscience into quantified organizational output and sustainable enterprise flourishing.
+              {eudaimonicHero?.subtitle || 'An executive architecture engineered to cultivate Aristotelian eudaimonia—translating employee vitality, purpose, and behavioral neuroscience into quantified organizational output and sustainable enterprise flourishing.'}
             </motion.p>
 
             {/* Explore Pillars Button - EXACT Signature HQX Hero Button from Home Page */}
@@ -339,17 +407,20 @@ export default function EudaimonicTransformation() {
               className="pt-1"
             >
               <a
-                href="#pillars-detail"
+                href={eudaimonicHero?.cta_primary_link || '#pillars-detail'}
                 onClick={(e) => {
-                  e.preventDefault();
-                  document.getElementById('pillars-detail')?.scrollIntoView({ behavior: 'smooth' });
+                  const target = eudaimonicHero?.cta_primary_link || '#pillars-detail';
+                  if (target.startsWith('#')) {
+                    e.preventDefault();
+                    document.getElementById(target.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+                  }
                 }}
                 className="group relative inline-flex items-center justify-between gap-6 py-3.5 px-1 font-display font-medium text-xs tracking-widest text-white hover:text-hq-yellow transition-colors duration-300"
               >
                 {/* Top border line: 1.25px, white by default, on hover width decreases to 20% at right edge and turns theme yellow */}
                 <span className="absolute top-0 right-0 w-full group-hover:w-1/5 group-hover:w-[20%] h-[1px] bg-white group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                <span className="relative z-10 uppercase tracking-[0.2em]">EXPLORE PILLARS</span>
+                <span className="relative z-10 uppercase tracking-[0.2em]">{eudaimonicHero?.cta_primary_label || 'EXPLORE PILLARS'}</span>
 
                 <svg
                   className="w-[18px] h-[9px] inline-block transition-transform duration-300 group-hover:translate-x-1 flex-shrink-0"
@@ -372,58 +443,25 @@ export default function EudaimonicTransformation() {
         {/* DOCKED 4 ENTERPRISE LEVERS STRIP (INSIDE HERO SECTION, FIT TO SCREEN AT BOTTOM LIKE FOUNDER HERO) */}
         <div className="w-full bg-[#0A0A0A] text-white/80 py-3 sm:py-3.5 border-t border-white/10 overflow-hidden relative z-20 mt-auto hero-docked-strip">
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row md:items-center justify-between gap-3 md:gap-4 text-[13px]">
-
-            {/* Engagement */}
-            <div className="flex flex-col gap-0.5 max-w-[270px]">
-              <span className="text-hq-yellow font-bold font-mono text-xs uppercase tracking-widest">
-                Engagement
-              </span>
-              <span className="text-white/70 text-[15px] sm:text-xs font-light leading-snug">
-                Fostering deep psychological connection with daily enterprise missions.
-              </span>
-            </div>
-
-            <span className="text-white/20 hidden md:inline text-sm">•</span>
-
-            {/* Productivity */}
-            <div className="flex flex-col gap-0.5 max-w-[270px]">
-              <span className="text-hq-yellow font-bold font-mono text-xs uppercase tracking-widest">
-                Productivity
-              </span>
-              <span className="text-white/70 text-[15px] sm:text-xs font-light leading-snug">
-                Optimizing attentional architecture and eliminating cognitive friction.
-              </span>
-            </div>
-
-            <span className="text-white/20 hidden md:inline text-sm">•</span>
-
-            {/* Collaboration */}
-            <div className="flex flex-col gap-0.5 max-w-[270px]">
-              <span className="text-hq-yellow font-bold font-mono text-xs uppercase tracking-widest">
-                Collaboration
-              </span>
-              <span className="text-white/70 text-[15px] sm:text-xs font-light leading-snug">
-                Eradicating departmental silos through radical trust and camaraderie.
-              </span>
-            </div>
-
-            <span className="text-white/20 hidden md:inline text-sm">•</span>
-
-            {/* Profitability */}
-            <div className="flex flex-col gap-0.5 max-w-[270px]">
-              <span className="text-hq-yellow font-bold font-mono text-xs uppercase tracking-widest">
-                Profitability
-              </span>
-              <span className="text-white/70 text-[15px] sm:text-xs font-light leading-snug">
-                Translating employee vitality and resilience directly into bottom-line gains.
-              </span>
-            </div>
-
+            {heroLevers.map((lever, idx) => (
+              <React.Fragment key={idx}>
+                {idx > 0 && <span className="text-white/20 hidden md:inline text-sm">•</span>}
+                <div className="flex flex-col gap-0.5 max-w-[270px]">
+                  <span className="text-hq-yellow font-bold font-mono text-xs uppercase tracking-widest">
+                    {lever.title}
+                  </span>
+                  <span className="text-white/70 text-[15px] sm:text-xs font-light leading-snug">
+                    {lever.desc}
+                  </span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </section>
 
       {/* The Architecture of Flourishing - Accordion Section (Matching Reference Style) */}
+      {architectureSec?.is_visible !== false && (
       <section id="pillars-detail" className="py-20 sm:py-24 bg-[#F8F9FA] text-hq-black border-b border-black/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
 
@@ -432,15 +470,15 @@ export default function EudaimonicTransformation() {
             {/* Left Column: Main Headline */}
             <div className="max-w-xl">
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-                The Architecture <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">of Flourishing</span>
+                {architectureSec?.title || 'The Architecture'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{architectureSec?.subtitle || 'of Flourishing'}</span>
               </h2>
             </div>
 
             {/* Right Column: Explanatory Context */}
             <div className="md:max-w-md lg:max-w-lg md:pt-2">
               <p className="font-body text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
-                From foundational self-regulation to boardroom execution, our five pillars systematize behavioral neuroscience and moral leadership into quantified enterprise resilience.
+                {architectureSec?.body_text || 'From foundational self-regulation to boardroom execution, our five pillars systematize behavioral neuroscience and moral leadership into quantified enterprise resilience.'}
               </p>
             </div>
           </div>
@@ -553,8 +591,10 @@ export default function EudaimonicTransformation() {
 
         </div>
       </section>
+      )}
 
       {/* Manny Anchan Editorial Quote Banner (Same Yellow Quote Section Style as Keynotes Page) */}
+      {quoteBannerSec?.is_visible !== false && (
       <section className="h-[340px] sm:h-[400px] lg:h-[430px] bg-hq-yellow text-[#0A0A0A] relative overflow-hidden border-b border-black/10">
         <div className="max-w-7xl mx-auto h-full px-6 md:px-12 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12 lg:gap-16">
           {/* Left: Manny Anchan B&W Portrait Clipped Inside Giant Closing-Quote Silhouette */}
@@ -573,7 +613,7 @@ export default function EudaimonicTransformation() {
               <g clipPath="url(#eudaimonicMannyQuoteClip)">
                 <rect x="0" y="0" width="360" height="420" fill="#070709" />
                 <image
-                  href="/images/hero_showcase/manny_founder_podium.jpg"
+                  href={quoteBannerSec?.image_url || '/images/hero_showcase/manny_founder_podium.jpg'}
                   x="-36"
                   y="0"
                   width="432"
@@ -588,38 +628,49 @@ export default function EudaimonicTransformation() {
 
           {/* Right: Crisp Dual-Tone Editorial Quote & Attribution Directly on HQX Yellow */}
           <div className="max-w-2xl text-center sm:text-left">
-            <p
-              style={{ fontFamily: '"Prata", serif' }}
-              className="font-prata font-normal text-xl sm:text-2xl md:text-3xl lg:text-[34px] leading-[1.22] tracking-tight mb-5"
-            >
-              <span className="text-[#0A0A0A]/45">Work so hard that you</span>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]/45">have room only for</span>{' '}
-              <em className="italic font-semibold text-[#0A0A0A]">calm</em>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]/45">over chaos</span>{' '}
-              <span className="text-[#0A0A0A]">&mdash;</span>{' '}
-              <em className="italic font-semibold text-[#0A0A0A]">discipline</em>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]/45">over distraction,</span>{' '}
-              <em className="italic font-semibold text-[#0A0A0A]">purpose</em>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]/45">over pressure.&rdquo;</span>
-            </p>
+            {quoteBannerSec?.body_text ? (
+              <p
+                style={{ fontFamily: '"Prata", serif' }}
+                className="font-prata font-normal text-xl sm:text-2xl md:text-3xl lg:text-[34px] leading-[1.22] tracking-tight mb-5 text-[#0A0A0A]"
+              >
+                {quoteBannerSec.body_text}
+              </p>
+            ) : (
+              <p
+                style={{ fontFamily: '"Prata", serif' }}
+                className="font-prata font-normal text-xl sm:text-2xl md:text-3xl lg:text-[34px] leading-[1.22] tracking-tight mb-5"
+              >
+                <span className="text-[#0A0A0A]/45">Work so hard that you</span>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]/45">have room only for</span>{' '}
+                <em className="italic font-semibold text-[#0A0A0A]">calm</em>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]/45">over chaos</span>{' '}
+                <span className="text-[#0A0A0A]">&mdash;</span>{' '}
+                <em className="italic font-semibold text-[#0A0A0A]">discipline</em>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]/45">over distraction,</span>{' '}
+                <em className="italic font-semibold text-[#0A0A0A]">purpose</em>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]/45">over pressure.&rdquo;</span>
+              </p>
+            )}
             <div className="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
               <span className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#0A0A0A]">
-                &mdash; Manny Anchan
+                &mdash; {quoteBannerSec?.title || 'Manny Anchan'}
               </span>
               <span className="text-[15px] font-mono text-[#0A0A0A]/65 tracking-wider">
-                Happiness Samurai
+                {quoteBannerSec?.subtitle || 'Happiness Samurai'}
               </span>
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* Pages 4-8 Matrix: Problem Identification vs. Interventions Framework */}
       {/* Problem Identification & Strategic Interventions Section */}
+      {matrixSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 bg-[#F8F9FA] border-b border-black/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
 
@@ -627,12 +678,12 @@ export default function EudaimonicTransformation() {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-10 pb-6 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0A0A0A] leading-[1.08]">
-                Problem Identification <br />
-                <span className="text-[#666666] font-light">& Strategic Interventions</span>
+                {matrixSec?.title || 'Problem Identification'} <br />
+                <span className="text-[#666666] font-light">{matrixSec?.subtitle || '& Strategic Interventions'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-black/65 max-w-md font-light leading-relaxed">
-              Synthesizing root stressors and deploying validated behavioral and psychological architectures across 4 core operational domains.
+              {matrixSec?.body_text || 'Synthesizing root stressors and deploying validated behavioral and psychological architectures across 4 core operational domains.'}
             </p>
           </div>
 
@@ -751,6 +802,7 @@ export default function EudaimonicTransformation() {
 
         </div>
       </section>
+      )}
 
     </div>
   );
