@@ -4,7 +4,7 @@
   DirectorySlash Off
   RewriteRule ^index\.html$ - [L]
   RewriteRule ^api/ - [L]
-  RewriteRule ^uploads/ - [L]
+  RewriteRule ^uploads/(.*)$ /api/file.php?f=$1 [L,QSA]
   RewriteRule ^admin(/.*)?$ /index.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
