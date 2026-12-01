@@ -1186,34 +1186,6 @@ export const INITIAL_PAGE_HEROES = {
     cta_secondary_link: '',
     media_url: '',
     media_type: 'image'
-  },
-  'eudaimonic-transformation': {
-    page_slug: 'eudaimonic-transformation',
-    page_label: 'Eudaimonic Transformation',
-    eyebrow: 'PHILOSOPHY & SCIENCE',
-    title: 'Eudaimonic',
-    highlight: 'Transformation',
-    subtitle: 'Moving organizations beyond fleeting perks into deep, purpose-driven human flourishing.',
-    cta_primary_label: 'Explore Framework',
-    cta_primary_link: '#framework',
-    cta_secondary_label: '',
-    cta_secondary_link: '',
-    media_url: '/images/eudaimonic-hero-sunrise.jpg',
-    media_type: 'image'
-  },
-  'well-being-ethos': {
-    page_slug: 'well-being-ethos',
-    page_label: 'Well-Being Ethos',
-    eyebrow: 'THE 5-PILLAR MODEL',
-    title: 'Those Who Feel Better',
-    highlight: 'Work Better',
-    subtitle: 'A holistic framework uniting physical vitality, emotional poise, financial clarity, and spiritual purpose.',
-    cta_primary_label: 'Explore Pillars',
-    cta_primary_link: '#ethos-pillars',
-    cta_secondary_label: '',
-    cta_secondary_link: '',
-    media_url: '/images/wellbeing-halo-man.jpg',
-    media_type: 'image'
   }
 };
 
