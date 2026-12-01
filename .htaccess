@@ -1,9 +1,11 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+  DirectorySlash Off
   RewriteRule ^index\.html$ - [L]
   RewriteRule ^api/ - [L]
   RewriteRule ^uploads/ - [L]
+  RewriteRule ^admin(/.*)?$ /index.html [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
   RewriteRule . /index.html [L]
