@@ -1325,6 +1325,20 @@ export const INITIAL_PAGE_CONTENTS = [
     is_visible: true
   },
   {
+    id: 55,
+    page_slug: 'founder',
+    section_key: 'founder_signature',
+    section_label: 'Signature Quote Poster',
+    title: 'Manny Anchan',
+    subtitle: 'Founder, Happiness Samurai',
+    body_text: '“Work so hard that you have room only for calm over chaos — discipline over distraction, purpose over pressure.”',
+    image_url: '/images/hero_showcase/manny_cap_square.jpg',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 5,
+    is_visible: true
+  },
+  {
     id: 6,
     page_slug: 'why-hqx',
     section_key: 'impacted_industries',
@@ -1580,7 +1594,19 @@ export function DataProvider({ children }) {
 
   const [pageContents, setPageContents] = useState(() => {
     const saved = localStorage.getItem('hqx_page_contents_v2');
-    return saved ? JSON.parse(saved) : INITIAL_PAGE_CONTENTS;
+    if (!saved) return INITIAL_PAGE_CONTENTS;
+    const parsed = JSON.parse(saved);
+    const merged = [...INITIAL_PAGE_CONTENTS];
+    if (Array.isArray(parsed)) {
+      parsed.forEach((item) => {
+        const idx = merged.findIndex(
+          (m) => m.page_slug === item.page_slug && m.section_key === item.section_key
+        );
+        if (idx >= 0) merged[idx] = { ...merged[idx], ...item };
+        else merged.push(item);
+      });
+    }
+    return merged;
   });
 
   const [pageIcons, setPageIcons] = useState(() => {

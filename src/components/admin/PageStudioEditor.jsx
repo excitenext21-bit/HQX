@@ -53,8 +53,9 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
 
   const currentStudio = HQX_PAGE_STUDIOS.find((p) => p.slug === selectedSlug) || HQX_PAGE_STUDIOS[0];
 
-  // Hydrate hero + all sections for selectedSlug
+  // Hydrate hero + all sections for selectedSlug (skip mid-save loop to prevent flicker)
   useEffect(() => {
+    if (saving) return;
     const heroData = pageHeroes[selectedSlug] || INITIAL_PAGE_HEROES[selectedSlug] || {
       page_slug: selectedSlug,
       page_label: currentStudio.label,
@@ -222,8 +223,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
   };
 
   return (
-    <div className="space-y-6">
-      {/* Studio Top Bar (Otis-style) */}
+    <div className="space-y-6 pb-20">
+      {/* Studio Top Bar (Save button moved to floating bottom-right) */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
         <div className="flex items-start gap-3">
           {onBack && (
@@ -252,23 +253,6 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
             </div>
             <p className="text-xs text-white/50 mt-1">{currentStudio.description}</p>
           </div>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5">
-          {savedBanner && (
-            <span className="text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-full flex items-center gap-1.5">
-              <CheckCircle2 className="w-3.5 h-3.5" /> {savedBanner}
-            </span>
-          )}
-          <button
-            type="button"
-            onClick={handleSavePage}
-            disabled={saving}
-            className="bg-white text-[#111214] text-xs font-semibold px-5 py-2.5 rounded-lg hover:bg-white/90 transition-colors flex items-center gap-2 shadow-sm"
-          >
-            <Save className="w-3.5 h-3.5" />
-            <span>{saving ? 'Saving Page...' : 'Save Page Changes'}</span>
-          </button>
         </div>
       </div>
 
@@ -672,6 +656,24 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
           }
         }}
       />
+
+      {/* Floating Save Button (persists bottom-right throughout the Admin Page Studio) */}
+      <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
+        {savedBanner && (
+          <span className="text-xs font-mono text-emerald-300 bg-[#18191D]/95 backdrop-blur-md border border-emerald-500/30 px-3.5 py-2 rounded-full flex items-center gap-1.5 shadow-xl">
+            <CheckCircle2 className="w-3.5 h-3.5" /> {savedBanner}
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={handleSavePage}
+          disabled={saving}
+          className="bg-white text-[#111214] text-xs font-semibold px-5 py-3 rounded-full hover:bg-hq-yellow transition-all flex items-center gap-2 shadow-[0_12px_35px_rgba(0,0,0,0.65)] border border-white/20"
+        >
+          <Save className="w-4 h-4" />
+          <span>{saving ? 'Saving Page...' : 'Save Page Changes'}</span>
+        </button>
+      </div>
     </div>
   );
 }

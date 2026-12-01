@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
 import {
   LayoutDashboard,
@@ -58,8 +59,27 @@ export default function AdminCMS() {
     resetToDefaults
   } = useData();
 
-  const [activeTab, setActiveTab] = useState('dashboard');
-  const [studioPageSlug, setStudioPageSlug] = useState('home');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [activeTab, setActiveTabState] = useState(() => searchParams.get('tab') || localStorage.getItem('hqx_admin_tab') || 'dashboard');
+  const [studioPageSlug, setStudioPageSlugState] = useState(() => searchParams.get('page') || localStorage.getItem('hqx_admin_page') || 'home');
+
+  const setActiveTab = (tab) => {
+    setActiveTabState(tab);
+    localStorage.setItem('hqx_admin_tab', tab);
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', tab);
+    if (tab !== 'page-studio') next.delete('page');
+    setSearchParams(next, { replace: true });
+  };
+
+  const setStudioPageSlug = (slug) => {
+    setStudioPageSlugState(slug);
+    localStorage.setItem('hqx_admin_page', slug);
+    const next = new URLSearchParams(searchParams);
+    next.set('tab', 'page-studio');
+    next.set('page', slug);
+    setSearchParams(next, { replace: true });
+  };
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState({ overview: true, pages: true, content: true, tools: true });

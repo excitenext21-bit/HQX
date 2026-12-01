@@ -239,12 +239,16 @@ export default function Founder() {
 
               {/* Motivational Speaker Bio (Font Weight: 400) */}
               <div className="space-y-4 mb-8">
-                <p className="font-body text-sm sm:text-base text-[#1A1A1A] font-normal leading-relaxed">
-                  {founderBio?.body_text || 'Manny Anchan is a dynamic motivational speaker known for his engaging storytelling and powerful insights. With a passion for inspiring others, he shares his journey of overcoming challenges and achieving success.'}
-                </p>
-                <p className="font-body text-sm sm:text-base text-[#1A1A1A] font-normal leading-relaxed">
-                  Manny's talks focus on personal growth, resilience, and the importance of a positive mindset. His relatable approach and practical advice resonate with audiences, making him a sought-after speaker at conferences and workshops.
-                </p>
+                {(founderBio?.body_text ||
+                  "Manny Anchan is a dynamic motivational speaker known for his engaging storytelling and powerful insights. With a passion for inspiring others, he shares his journey of overcoming challenges and achieving success.\n\nManny's talks focus on personal growth, resilience, and the importance of a positive mindset. His relatable approach and practical advice resonate with audiences, making him a sought-after speaker at conferences and workshops."
+                )
+                  .split(/\n\s*\n/)
+                  .filter(Boolean)
+                  .map((para, idx) => (
+                    <p key={idx} className="font-body text-sm sm:text-base text-[#1A1A1A] font-normal leading-relaxed">
+                      {para}
+                    </p>
+                  ))}
               </div>
 
               {/* Executive Pedigree & Stewardship (2x2 Open Grid Without Card/Box, No Secretariat) */}
