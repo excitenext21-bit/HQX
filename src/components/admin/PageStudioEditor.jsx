@@ -272,33 +272,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
         </div>
       </div>
 
-      {/* Page Selector Pills + Sections/SEO Sub-tabs */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* Left: All 15 Pages Navigator */}
-        <div className="lg:col-span-3 bg-[#18191D] border border-white/[0.08] rounded-xl p-2.5 space-y-1 h-fit">
-          <div className="px-2.5 py-2 text-[10px] font-mono uppercase text-white/40 border-b border-white/[0.06]">
-            Website Pages ({HQX_PAGE_STUDIOS.length})
-          </div>
-          {HQX_PAGE_STUDIOS.map((p) => {
-            const active = p.slug === selectedSlug;
-            return (
-              <button
-                key={p.slug}
-                type="button"
-                onClick={() => setSelectedSlug(p.slug)}
-                className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-colors ${
-                  active ? 'bg-white/[0.1] text-white font-medium' : 'text-white/60 hover:bg-white/[0.04] hover:text-white'
-                }`}
-              >
-                <span className="truncate">{p.label}</span>
-                <span className="text-[10px] font-mono text-white/35">{p.sections.length + 1}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Right: Sections / SEO Studio */}
-        <div className="lg:col-span-9 space-y-4">
+      {/* Sections / SEO Studio (Full Width — Page selection is in the main left sidebar) */}
+      <div className="space-y-4 w-full">
           {/* Sub-Tabs */}
           <div className="flex items-center gap-2 bg-[#18191D] border border-white/[0.08] p-1 rounded-xl w-fit">
             <button
@@ -627,13 +602,15 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                     placeholder="Row Title"
                                     className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
                                   />
-                                  <textarea
-                                    rows={2}
-                                    value={item.desc || ''}
-                                    onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'desc', e.target.value)}
-                                    placeholder="Row Description"
-                                    className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
-                                  />
+                                  {!secDef.singleLineItem && (
+                                    <textarea
+                                      rows={2}
+                                      value={item.desc || ''}
+                                      onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'desc', e.target.value)}
+                                      placeholder="Row Description"
+                                      className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                    />
+                                  )}
                                 </div>
                               ))}
                             </div>
@@ -681,7 +658,6 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
               </div>
             </div>
           )}
-        </div>
       </div>
 
       <MediaPickerModal

@@ -7,9 +7,10 @@ import { useData } from '../context/DataContext';
 export default function Keynotes() {
   const { getPageSection } = useData();
   const fridaySec = getPageSection('keynotes', 'friday_talks');
+  const tracksSec = getPageSection('keynotes', 'keynote_tracks');
   const [selectedEventIdx, setSelectedEventIdx] = useState(0);
   const [activeEventFilter, setActiveEventFilter] = useState('All');
-  const topics = [
+  const defaultTopics = [
     {
       title: 'The Happiness Maverick: The Science of High Performance',
       duration: '60 - 90 Minutes',
@@ -39,6 +40,14 @@ export default function Keynotes() {
       audience: 'Senior Executives, Board Retreats'
     }
   ];
+
+  const topics = tracksSec?.extra_json?.items?.length
+    ? tracksSec.extra_json.items.map((item, idx) => ({
+        ...(defaultTopics[idx] || defaultTopics[0]),
+        title: item.title || defaultTopics[idx]?.title,
+        desc: item.desc || defaultTopics[idx]?.desc,
+      }))
+    : defaultTopics;
 
   const engageEvents = [
     {

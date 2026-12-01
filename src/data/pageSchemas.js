@@ -1,4 +1,4 @@
-import { WELLBEING_INVESTMENT_PILLARS, KEY_THEMES } from '../context/DataContext';
+import { WELLBEING_INVESTMENT_PILLARS, KEY_THEMES, ENGAGEMENT_BENEFITS, FOUNDER_PROFILE } from '../context/DataContext';
 
 /**
  * Per-Page Section Registry for HQX Page Studio (Otis-style section-by-section editor).
@@ -34,6 +34,16 @@ export const HQX_PAGE_STUDIOS = [
         itemsLabel: 'Key Theme Cards (12)',
         defaultItems: KEY_THEMES
       },
+      {
+        key: 'benefits_engagement',
+        label: '6. Benefits of Engagement',
+        hasImage: false,
+        hasCta: true,
+        hasItems: true,
+        singleLineItem: true,
+        itemsLabel: 'Engagement Benefits List (10)',
+        defaultItems: ENGAGEMENT_BENEFITS.map((b) => ({ title: b, desc: '' }))
+      },
     ]
   },
   {
@@ -53,7 +63,16 @@ export const HQX_PAGE_STUDIOS = [
     description: 'Keynote hero portrait, About the Founder bio, executive pedigree, and TEDx highlights.',
     sections: [
       { key: 'founder_bio', label: '1. About the Founder Bio & Portrait', hasImage: true, hasCta: true },
-      { key: 'founder_signature', label: '2. Founder Signature & Philosophy', hasImage: true, hasCta: false },
+      {
+        key: 'tedx_talks',
+        label: '2. TEDx Talks & Global Addresses',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        itemsLabel: 'TEDx Events (Event & City)',
+        defaultItems: FOUNDER_PROFILE.tedxTalks.map((t) => ({ title: t.event, desc: t.city }))
+      },
+      { key: 'founder_signature', label: '3. Founder Signature & Philosophy', hasImage: true, hasCta: false },
     ]
   },
   {
@@ -83,7 +102,22 @@ export const HQX_PAGE_STUDIOS = [
     description: 'Halo Man hero, 5-pillar interactive ethos model, and corporate ROI benchmarks.',
     sections: [
       { key: 'halo_ethos', label: '1. 5-Pillar Well-Being Ethos Visual', hasImage: true, hasCta: true },
-      { key: 'ethos_roi', label: '2. Workplace ROI & Engagement Narrative', hasImage: false, hasCta: true },
+      {
+        key: 'ethos_pillars',
+        label: '2. The 5 Well-Being Pillars',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        itemsLabel: 'Well-Being Pillars (5)',
+        defaultItems: [
+          { title: 'Mental Well-Being', desc: 'Cognitive Poise, Clarity & Attentional Architecture' },
+          { title: 'Emotional Well-Being', desc: 'Affective Self-Regulation & Grounded Poise' },
+          { title: 'Social Well-Being', desc: 'Belonging, Camaraderie & Trust Networks' },
+          { title: 'Physical Well-Being', desc: 'Biological Vitality, Sleep & Sustained Stamina' },
+          { title: 'Financial Well-Being', desc: 'Abundance Psychology & Strategic Stewardship' }
+        ]
+      },
+      { key: 'ethos_roi', label: '3. Workplace ROI & Engagement Narrative', hasImage: false, hasCta: true },
     ]
   },
   {
@@ -93,7 +127,23 @@ export const HQX_PAGE_STUDIOS = [
     description: 'Leadership iceberg hero, C-suite immersion modules, and executive FAQs.',
     sections: [
       { key: 'iceberg_immersion', label: '1. Leadership Iceberg Immersion', hasImage: true, hasCta: true },
-      { key: 'deep_dive_outcomes', label: '2. Executive Offsite Outcomes', hasImage: false, hasCta: true },
+      {
+        key: 'deep_dive_faqs',
+        label: '2. Executive Immersion FAQs',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        itemsLabel: 'FAQ Questions & Answers',
+        defaultItems: [
+          { title: 'What is the ideal format and duration for a Leadership Deep Dive?', desc: 'The immersion runs across 2 to 3 full days in a residential or executive offsite setting, intentionally structured to remove senior decision-makers from operational noise into deep strategic reflection and experiential mastery.' },
+          { title: 'Who is this program designed for and what is the cohort size?', desc: 'Leadership Deep Dive is tailored for cohorts of 15 to 60 senior CXOs, board members, and business unit leaders—maintaining an intimate environment for psychological safety and executive candor.' },
+          { title: 'Who facilitates the Leadership Deep Dive sessions?', desc: 'Every immersion is personally conducted by HQX founder Manny Anchan alongside select multidisciplinary advisory faculty mentors.' },
+          { title: 'Can modules be customized around our organization’s current challenges?', desc: 'Yes. Each cohort begins with pre-immersion leadership alignment discovery tailored to your enterprise priorities.' },
+          { title: 'Where can Leadership Deep Dive offsites be hosted?', desc: 'We deliver immersions across domestic retreat hubs (Goa, Lonavala, Mumbai, Pune) and international destinations such as Tanzania and Mauritius.' },
+          { title: 'How do we schedule a Leadership Deep Dive for our executive team?', desc: 'Reach out via our Contact page to share your target dates, cohort size, and strategic objectives.' }
+        ]
+      },
+      { key: 'deep_dive_outcomes', label: '3. Executive Offsite Outcomes', hasImage: false, hasCta: true },
     ]
   },
   {
@@ -103,7 +153,20 @@ export const HQX_PAGE_STUDIOS = [
     description: 'Interactive lightbulb hero, workshop catalog, and live roundtable immersion card.',
     sections: [
       { key: 'roundtable_immersion', label: '1. Live Roundtable Immersion Card', hasImage: true, hasCta: true },
-      { key: 'workshops_intro', label: '2. Hands-On Workshop Labs Intro', hasImage: false, hasCta: true },
+      {
+        key: 'workshops_catalog',
+        label: '2. Workshop Tracks & Modules',
+        hasImage: false,
+        hasCta: true,
+        hasItems: true,
+        itemsLabel: 'Workshop Programs',
+        defaultItems: [
+          { title: 'Strategic Thinking & Performance Optimization', desc: 'Enhance professional capabilities, eliminate execution bottlenecks, and align operational priorities with strategic long-term vision.' },
+          { title: 'Mindfulness, Self-Compassion & Stress Resilience', desc: 'Autonomic nervous system regulation, vagal tone activation, mindfulness techniques, and clinical burnout prevention.' },
+          { title: 'Grit, Composure & Championship Team Dynamics', desc: 'Lessons from international sports podiums on bouncing back from setbacks, maintaining composure, and clutch execution.' },
+          { title: 'Conscious Parenting & Work-Life Harmony', desc: 'Navigating executive pressure while showing up emotionally grounded for modern families.' }
+        ]
+      },
     ]
   },
   {
@@ -113,7 +176,20 @@ export const HQX_PAGE_STUDIOS = [
     description: '3D conference stage hero, Friday Talks spotlight, and keynote topic tracks.',
     sections: [
       { key: 'friday_talks', label: '1. Friday Talks Spotlight & Stage Photo', hasImage: true, hasCta: true },
-      { key: 'keynote_tracks', label: '2. Flagship Keynote Tracks', hasImage: false, hasCta: true },
+      {
+        key: 'keynote_tracks',
+        label: '2. Flagship Keynote Tracks',
+        hasImage: false,
+        hasCta: true,
+        hasItems: true,
+        itemsLabel: 'Keynote Topics (4)',
+        defaultItems: [
+          { title: 'The Happiness Maverick: The Science of High Performance', desc: 'Manny Anchan’s flagship corporate keynote unraveling how top Fortune 500 performers replace exhaustion with sustainable joy, purposeful clarity, and biological vitality.' },
+          { title: 'Friday Talks: Fast-Paced Employee Engagement', desc: 'A vibrant, high-energy session delivering immediate neuroscience hacks on purpose alignment, team cohesion, and entering high-restoration weekends.' },
+          { title: 'Psychology of Wealth: Beyond Financial Scarcity', desc: 'Decoding financial anxiety, cultivating abundance mindsets, and aligning material stewardship with enduring personal and enterprise legacy.' },
+          { title: 'Grit, Grace & Governance: Leading When Things Break', desc: 'Lessons from 25 years at GE Capital, Barclays & ABN AMRO on managing volatility, investor scrutiny, and cross-cultural team panic with unshakeable calm.' }
+        ]
+      },
     ]
   },
   {

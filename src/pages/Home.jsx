@@ -135,6 +135,10 @@ export default function Home() {
   const credentialsSec = getPageSection('home', 'credentials_card');
   const reasonsSec = getPageSection('home', 'reasons_header');
   const worklifeSec = getPageSection('home', 'worklife_horizon');
+  const benefitsSec = getPageSection('home', 'benefits_engagement');
+  const benefitsList = benefitsSec?.extra_json?.items?.length
+    ? benefitsSec.extra_json.items.map((i) => i.title).filter(Boolean)
+    : engagementBenefits;
 
   // Theme Icons mapping for The 10 Key Themes
   const themeIcons = {
@@ -1530,6 +1534,7 @@ export default function Home() {
       </section>
 
       {/* 6. BENEFITS & IMPORTANCE OF ENGAGEMENT (STYLED WITH ASYMMETRIC 2-COLUMN PLACEMENT & LITE BG) */}
+      {benefitsSec?.is_visible !== false && (
       <section id="benefits-section" className="section-reveal py-20 sm:py-24 bg-[#FAF7F2] dark:bg-[#0D0E12] border-b border-hq-black/10 dark:border-white/10 transition-colors">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 lg:items-center">
@@ -1537,20 +1542,19 @@ export default function Home() {
             {/* Left Column: Heading, Subtitle & Pill Button (Vertically Centered) */}
             <div className="lg:col-span-5 flex flex-col items-start">
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-hq-black dark:text-white leading-[1.1] mb-4">
-                Benefits of <br className="hidden sm:inline" />
-                <span className="text-hq-yellow">Engagement</span>
+                {benefitsSec?.title || 'Benefits of Engagement'}
               </h2>
 
               <p className="font-body text-[16px] font-[400] text-hq-black/75 dark:text-white/70 leading-relaxed mb-8 max-w-md">
-                The compounding power of immersive, experiential learning.
+                {benefitsSec?.subtitle || 'The compounding power of immersive, experiential learning.'}
               </p>
 
               <div>
                 <Link
-                  to="#key-themes-section"
+                  to={benefitsSec?.cta_link || '#key-themes-section'}
                   className="inline-flex items-center gap-3 bg-[#1E2024] text-white hover:bg-hq-yellow hover:text-hq-black dark:bg-white dark:text-black dark:hover:bg-hq-yellow dark:hover:text-black font-display text-xs uppercase tracking-widest font-semibold px-8 py-3.5 rounded-full transition-all shadow-md group"
                 >
-                  <span>Explore Interventions</span>
+                  <span>{benefitsSec?.cta_label || 'Explore Interventions'}</span>
                   <LongArrow className="group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -1562,7 +1566,7 @@ export default function Home() {
                 
                 {/* Column 1 */}
                 <div className="space-y-4 sm:space-y-5">
-                  {engagementBenefits.slice(0, 5).map((benefit, idx) => (
+                  {benefitsList.slice(0, Math.ceil(benefitsList.length / 2)).map((benefit, idx) => (
                     <div 
                       key={idx}
                       className="group flex items-center gap-3.5 cursor-default py-1 sm:py-1.5"
@@ -1577,7 +1581,7 @@ export default function Home() {
 
                 {/* Column 2 */}
                 <div className="space-y-4 sm:space-y-5">
-                  {engagementBenefits.slice(5, 10).map((benefit, idx) => (
+                  {benefitsList.slice(Math.ceil(benefitsList.length / 2)).map((benefit, idx) => (
                     <div 
                       key={idx}
                       className="group flex items-center gap-3.5 cursor-default py-1 sm:py-1.5"
@@ -1596,6 +1600,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 7. NATIONWIDE & GLOBAL FOOTPRINT (COMPLETE DARK MODE - FIT TO SCREEN WITH RIGHT-ALIGNED GLOBE) */}
       <section id="footprint-section" className="section-reveal bg-[#07080B] text-white overflow-hidden relative lg:h-screen lg:min-h-[700px] lg:max-h-[950px] flex items-center py-16 lg:py-0 border-b border-white/10">

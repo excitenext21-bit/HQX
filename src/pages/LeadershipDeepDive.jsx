@@ -20,10 +20,11 @@ export default function LeadershipDeepDive() {
   const { getPageHero, getPageSection } = useData();
   const lddHero = getPageHero('leadership-deep-dive');
   const icebergSec = getPageSection('leadership-deep-dive', 'iceberg_immersion');
+  const faqsSec = getPageSection('leadership-deep-dive', 'deep_dive_faqs');
   const [activeClient, setActiveClient] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
 
-  const faqs = [
+  const defaultFaqs = [
     {
       q: 'What is the ideal format and duration for a Leadership Deep Dive?',
       a: 'The immersion runs across 2 to 3 full days in a residential or executive offsite setting, intentionally structured to remove senior decision-makers from operational noise into deep strategic reflection and experiential mastery.'
@@ -49,6 +50,10 @@ export default function LeadershipDeepDive() {
       a: 'Reach out via our Contact page to share your target dates, cohort size, and strategic objectives. Our executive coordinator responds within 4 business hours with custom immersion proposals.'
     }
   ];
+
+  const faqs = faqsSec?.extra_json?.items?.length
+    ? faqsSec.extra_json.items.map((i) => ({ q: i.title, a: i.desc }))
+    : defaultFaqs;
 
   const keyBenefits = [
     {
