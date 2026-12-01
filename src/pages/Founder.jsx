@@ -46,6 +46,22 @@ export default function Founder() {
   const { getPageHero, getPageSection } = useData();
   const founderHero = getPageHero('founder');
   const founderBio = getPageSection('founder', 'founder_bio');
+  const pedigreeSec = getPageSection('founder', 'executive_pedigree');
+  const epiphanySec = getPageSection('founder', 'executive_epiphany');
+  const pedigreeItems = pedigreeSec?.extra_json?.items?.length
+    ? pedigreeSec.extra_json.items
+    : [
+        { title: 'Executive Education', desc: 'Harvard & Columbia Business School Alumni' },
+        { title: 'Global Keynotes', desc: '4x TEDx Speaker (Katra, ElPro, Navrachana, Man Sagar)' },
+        { title: 'Corporate Leadership', desc: 'GE Capital, HDFC Bank, Barclays, ABN AMRO, AUB, FAB' },
+        { title: 'Global Footprint', desc: 'High-trust summits across 9 nations & 16 Indian states' }
+      ];
+  const epiphanyParagraphs = (
+    epiphanySec?.body_text ||
+    "I spent over twenty-five years building businesses, leading global teams, and navigating high-pressure boardrooms. Along the way, I discovered a truth that no business school teaches—success without wellbeing is simply another form of burnout.\n\nToday, I help leaders and organizations pursue a different definition of excellence: one where high performance is fuelled by purpose, elite habits, emotional resilience and mental wealth. My mission is simple—to help people become happier humans and better performers."
+  )
+    .split(/\n\s*\n/)
+    .filter(Boolean);
   return (
     <div className="min-h-screen bg-hq-white text-hq-black overflow-x-hidden selection:bg-hq-yellow selection:text-black">
       
@@ -224,78 +240,58 @@ export default function Founder() {
               </div>
 
               {/* Executive Pedigree & Stewardship (2x2 Open Grid Without Card/Box, No Secretariat) */}
+              {pedigreeSec?.is_visible !== false && (
               <div className="mb-8 pt-2">
                 <div className="flex items-center justify-between border-b border-black/10 pb-3 mb-6">
                   <div className="flex items-center gap-2.5 text-xs font-mono uppercase tracking-widest font-bold text-[#0A0A0A]">
                     <Award className="w-4 h-4 text-hq-yellow" />
-                    <span>Executive Pedigree &amp; Stewardship</span>
+                    <span>{pedigreeSec?.title || 'Executive Pedigree & Stewardship'}</span>
                   </div>
                   <ShieldCheck className="w-4 h-4 text-black/40" />
                 </div>
 
                 {/* 2x2 Grid of Points */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6 text-xs font-body">
-                  <div className="flex items-start gap-3.5">
-                    <span className="w-7 h-7 rounded-full bg-black text-hq-yellow font-mono text-[15px] flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-sm">
-                      01
-                    </span>
-                    <div>
-                      <div className="font-semibold text-sm sm:text-[15px] text-[#0A0A0A]">Executive Education</div>
-                      <div className="text-[#555555] text-xs sm:text-[15px] mt-0.5 leading-relaxed">Harvard &amp; Columbia Business School Alumni</div>
+                  {pedigreeItems.map((item, idx) => (
+                    <div key={idx} className="flex items-start gap-3.5">
+                      <span className="w-7 h-7 rounded-full bg-black text-hq-yellow font-mono text-[15px] flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-sm">
+                        {String(idx + 1).padStart(2, '0')}
+                      </span>
+                      <div>
+                        <div className="font-semibold text-sm sm:text-[15px] text-[#0A0A0A]">{item.title}</div>
+                        <div className="text-[#555555] text-xs sm:text-[15px] mt-0.5 leading-relaxed">{item.desc}</div>
+                      </div>
                     </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="w-7 h-7 rounded-full bg-black text-hq-yellow font-mono text-[15px] flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-sm">
-                      02
-                    </span>
-                    <div>
-                      <div className="font-semibold text-sm sm:text-[15px] text-[#0A0A0A]">Global Keynotes</div>
-                      <div className="text-[#555555] text-xs sm:text-[15px] mt-0.5 leading-relaxed">4x TEDx Speaker (Katra, ElPro, Navrachana, Man Sagar)</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="w-7 h-7 rounded-full bg-black text-hq-yellow font-mono text-[15px] flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-sm">
-                      03
-                    </span>
-                    <div>
-                      <div className="font-semibold text-sm sm:text-[15px] text-[#0A0A0A]">Corporate Leadership</div>
-                      <div className="text-[#555555] text-xs sm:text-[15px] mt-0.5 leading-relaxed">GE Capital, HDFC Bank, Barclays, ABN AMRO, AUB, FAB</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3.5">
-                    <span className="w-7 h-7 rounded-full bg-black text-hq-yellow font-mono text-[15px] flex items-center justify-center shrink-0 mt-0.5 font-bold shadow-sm">
-                      04
-                    </span>
-                    <div>
-                      <div className="font-semibold text-sm sm:text-[15px] text-[#0A0A0A]">Global Footprint</div>
-                      <div className="text-[#555555] text-xs sm:text-[15px] mt-0.5 leading-relaxed">High-trust summits across 9 nations &amp; 16 Indian states</div>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
+              )}
 
               {/* 25-Year Executive Epiphany / MISSION Card */}
+              {epiphanySec?.is_visible !== false && (
               <div className="bg-white/90 dark:bg-[#14151B] backdrop-blur-md p-6 sm:p-7 rounded-[24px] border border-black/10 dark:border-white/15 shadow-sm mb-8 space-y-3.5">
                 <div className="flex items-center justify-between pb-3 border-b border-black/10 dark:border-white/10">
                   <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest font-bold text-[#0A0A0A] dark:text-white">
                     <Sparkles className="w-4 h-4 text-hq-yellow fill-hq-yellow" />
-                    <span>25-Year Executive Epiphany</span>
+                    <span>{epiphanySec?.title || '25-Year Executive Epiphany'}</span>
                   </div>
                   <span className="text-[10px] font-mono uppercase tracking-widest font-bold text-[#0A0A0A] dark:text-hq-yellow bg-hq-yellow/30 dark:bg-hq-yellow/15 px-2.5 py-0.5 rounded-full">
-                    MISSION
+                    {epiphanySec?.subtitle || 'MISSION'}
                   </span>
                 </div>
 
-                <p className="font-body text-xs sm:text-sm text-[#1A1A1A] dark:text-white/85 font-light leading-relaxed">
-                  I spent over twenty-five years building businesses, leading global teams, and navigating high-pressure boardrooms. Along the way, I discovered a truth that no business school teaches—success without wellbeing is simply another form of burnout.
-                </p>
-                <p className="font-body text-xs sm:text-sm text-[#1A1A1A] dark:text-white/85 font-light leading-relaxed pt-2 border-t border-black/5 dark:border-white/10">
-                  Today, I help leaders and organizations pursue a different definition of excellence: one where high performance is fuelled by purpose, elite habits, emotional resilience and mental wealth. My mission is simple—to help people become happier humans and better performers.
-                </p>
+                {epiphanyParagraphs.map((para, pIdx) => (
+                  <p
+                    key={pIdx}
+                    className={`font-body text-xs sm:text-sm text-[#1A1A1A] dark:text-white/85 font-light leading-relaxed ${
+                      pIdx > 0 ? 'pt-2 border-t border-black/5 dark:border-white/10' : ''
+                    }`}
+                  >
+                    {para}
+                  </p>
+                ))}
               </div>
+              )}
 
               {/* High-Impact Primary Call-to-Action Buttons */}
               <div className="flex flex-wrap items-center gap-4 pt-1">

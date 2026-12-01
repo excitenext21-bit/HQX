@@ -1261,6 +1261,42 @@ export const INITIAL_PAGE_CONTENTS = [
     is_visible: true
   },
   {
+    id: 51,
+    page_slug: 'founder',
+    section_key: 'executive_pedigree',
+    section_label: 'Executive Pedigree & Stewardship',
+    title: 'Executive Pedigree & Stewardship',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Executive Education', desc: 'Harvard & Columbia Business School Alumni' },
+        { title: 'Global Keynotes', desc: '4x TEDx Speaker (Katra, ElPro, Navrachana, Man Sagar)' },
+        { title: 'Corporate Leadership', desc: 'GE Capital, HDFC Bank, Barclays, ABN AMRO, AUB, FAB' },
+        { title: 'Global Footprint', desc: 'High-trust summits across 9 nations & 16 Indian states' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 52,
+    page_slug: 'founder',
+    section_key: 'executive_epiphany',
+    section_label: '25-Year Executive Epiphany',
+    title: '25-Year Executive Epiphany',
+    subtitle: 'MISSION',
+    body_text: "I spent over twenty-five years building businesses, leading global teams, and navigating high-pressure boardrooms. Along the way, I discovered a truth that no business school teaches—success without wellbeing is simply another form of burnout.\n\nToday, I help leaders and organizations pursue a different definition of excellence: one where high performance is fuelled by purpose, elite habits, emotional resilience and mental wealth. My mission is simple—to help people become happier humans and better performers.",
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 3,
+    is_visible: true
+  },
+  {
     id: 6,
     page_slug: 'why-hqx',
     section_key: 'impacted_industries',

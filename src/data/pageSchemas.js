@@ -64,15 +64,35 @@ export const HQX_PAGE_STUDIOS = [
     sections: [
       { key: 'founder_bio', label: '1. About the Founder Bio & Portrait', hasImage: true, hasCta: true },
       {
+        key: 'executive_pedigree',
+        label: '2. Executive Pedigree & Stewardship (01–04)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        itemsLabel: 'Pedigree Pillars (01–04)',
+        defaultItems: [
+          { title: 'Executive Education', desc: 'Harvard & Columbia Business School Alumni' },
+          { title: 'Global Keynotes', desc: '4x TEDx Speaker (Katra, ElPro, Navrachana, Man Sagar)' },
+          { title: 'Corporate Leadership', desc: 'GE Capital, HDFC Bank, Barclays, ABN AMRO, AUB, FAB' },
+          { title: 'Global Footprint', desc: 'High-trust summits across 9 nations & 16 Indian states' }
+        ]
+      },
+      {
+        key: 'executive_epiphany',
+        label: '3. 25-Year Executive Epiphany (Mission Card)',
+        hasImage: false,
+        hasCta: false
+      },
+      {
         key: 'tedx_talks',
-        label: '2. TEDx Talks & Global Addresses',
+        label: '4. TEDx Talks & Global Addresses',
         hasImage: false,
         hasCta: false,
         hasItems: true,
         itemsLabel: 'TEDx Events (Event & City)',
         defaultItems: FOUNDER_PROFILE.tedxTalks.map((t) => ({ title: t.event, desc: t.city }))
       },
-      { key: 'founder_signature', label: '3. Founder Signature & Philosophy', hasImage: true, hasCta: false },
+      { key: 'founder_signature', label: '5. Founder Signature & Philosophy', hasImage: true, hasCta: false },
     ]
   },
   {
