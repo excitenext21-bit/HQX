@@ -45,9 +45,15 @@ if ($method === 'POST') {
         jsonResponse(['error' => 'File exceeds 25MB limit'], 400);
     }
 
-    $uploadBase = dirname(__DIR__) . '/uploads/' . $folder;
+    $uploadBase = dirname(__DIR__, 2) . '/hqx_uploads/' . $folder;
     if (!is_dir($uploadBase)) {
-        mkdir($uploadBase, 0755, true);
+        @mkdir($uploadBase, 0755, true);
+    }
+    if (!is_dir($uploadBase)) {
+        $uploadBase = dirname(__DIR__) . '/uploads/' . $folder;
+        if (!is_dir($uploadBase)) {
+            mkdir($uploadBase, 0755, true);
+        }
     }
 
     $safeBase = preg_replace('/[^a-zA-Z0-9_-]/', '-', pathinfo($file['name'], PATHINFO_FILENAME));
@@ -101,10 +107,11 @@ if ($method === 'DELETE') {
     $row = $stmt->fetch();
 
     if ($row && !empty($row['file_url'])) {
-        $fullPath = dirname(__DIR__) . $row['file_url'];
-        if (file_exists($fullPath)) {
-            @unlink($fullPath);
-        }
+        $rel = ltrim(preg_replace('#^/uploads/#', '', $row['file_url']), '/');
+        $p1 = dirname(__DIR__, 2) . '/hqx_uploads/' . $rel;
+        $p2 = dirname(__DIR__) . $row['file_url'];
+        if (file_exists($p1)) @unlink($p1);
+        if (file_exists($p2)) @unlink($p2);
     }
 
     $pdo->prepare('DELETE FROM media_library WHERE id = ?')->execute([$id]);

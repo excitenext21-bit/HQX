@@ -489,13 +489,6 @@ export default function Founder() {
       </section>
       )}
 
-      {/* =========================================================================
-          5. FULL-WIDTH TRUSTED BY OVER 40+ INDUSTRY TITANS MARQUEE
-          ========================================================================= */}
-      <div className="w-full m-0 p-0 border-t border-white/10">
-        <CorporatePartnersMarquee showHeader={true} title="Trusted by Over 40+ Industry Titans" reversed={true} />
-      </div>
-
     </div>
   );
 }

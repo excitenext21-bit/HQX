@@ -1046,11 +1046,6 @@ export default function AboutUs() {
 
         </div>
       </section>
-
-      {/* FULL-WIDTH TRUSTED BY OVER 40+ INDUSTRY TITANS MARQUEE TOUCHING ABOVE FOOTER WITHOUT GAP */}
-      <div className="w-full m-0 p-0">
-        <CorporatePartnersMarquee showHeader={true} title="Trusted by Over 40+ Industry Titans" reversed={true} />
-      </div>
     </div>
   );
 }
