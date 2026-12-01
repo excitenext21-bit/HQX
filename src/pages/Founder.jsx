@@ -45,15 +45,6 @@ const fadeUpVariants = {
 export default function Founder() {
   const { getPageHero, getPageSection } = useData();
   const founderHero = getPageHero('founder');
-  const founderHeroStatsSec = getPageSection('founder', 'founder_hero_stats');
-  const founderHeroStats = founderHeroStatsSec?.extra_json?.items?.length
-    ? founderHeroStatsSec.extra_json.items
-    : [
-        { value: '25+', label: 'Years Boardroom Leadership' },
-        { value: '4x', label: 'TEDx Keynote Stages' },
-        { value: '09', label: 'Global Nations Impacted' },
-        { value: '16', label: 'Indian States Traversed' }
-      ];
   const founderBio = getPageSection('founder', 'founder_bio');
   const pedigreeSec = getPageSection('founder', 'executive_pedigree');
   const epiphanySec = getPageSection('founder', 'executive_epiphany');
@@ -95,7 +86,7 @@ export default function Founder() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              {founderHero?.eyebrow || 'FOUNDER'}
+              FOUNDER
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25"></span>
           </div>
@@ -138,19 +129,19 @@ export default function Founder() {
                 style={{ fontFamily: '"Prata", serif' }}
                 className="founder-hero-quote font-prata text-2xl sm:text-3xl md:text-4xl lg:text-[2.2rem] xl:text-[2.6rem] font-normal leading-[1.25] tracking-wide uppercase text-[#F3EFEA] mb-8 sm:mb-10 border-l-[3px] border-hq-yellow pl-5 sm:pl-7"
               >
-                {founderHero?.subtitle || '“THIS IS HOW THE GOOD COMPANIES FIND THE GOOD COMPANY.”'}
+                “THIS IS HOW THE GOOD COMPANIES FIND THE GOOD COMPANY.”
               </motion.blockquote>
 
               {/* Primary Action Button (Awwwards Magnetic Style) */}
               <motion.div variants={fadeUpVariants} className="pl-5 sm:pl-7">
                 <Link 
-                  to={founderHero?.cta_primary_link || '/contact'} 
+                  to="/contact" 
                   className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                 >
                   {/* Top hairline border line */}
                   <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                  <span className="relative z-10 font-semibold">{founderHero?.cta_primary_label || 'INQUIRE KEYNOTE'}</span>
+                  <span className="relative z-10 font-semibold">INQUIRE KEYNOTE</span>
 
                   <svg 
                     className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0" 
@@ -175,15 +166,25 @@ export default function Founder() {
         {/* DOCKED STATS & REPUTATION TICKER STRIP (FIT TO SCREEN AT SCREEN BOTTOM) */}
         <div className="w-full bg-black text-white/80 py-3.5 sm:py-4 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            {founderHeroStats.map((stat, idx) => (
-              <React.Fragment key={idx}>
-                {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
-                <div className="flex items-center gap-2">
-                  <span className="text-hq-yellow font-bold">{stat.value}</span>
-                  <span className="text-white/70">{stat.label}</span>
-                </div>
-              </React.Fragment>
-            ))}
+            <div className="flex items-center gap-2">
+              <span className="text-hq-yellow font-bold">25+</span>
+              <span className="text-white/70">Years Boardroom Leadership</span>
+            </div>
+            <span className="text-white/20 hidden md:inline">•</span>
+            <div className="flex items-center gap-2">
+              <span className="text-hq-yellow font-bold">4x</span>
+              <span className="text-white/70">TEDx Keynote Stages</span>
+            </div>
+            <span className="text-white/20 hidden md:inline">•</span>
+            <div className="flex items-center gap-2">
+              <span className="text-hq-yellow font-bold">09</span>
+              <span className="text-white/70">Global Nations Impacted</span>
+            </div>
+            <span className="text-white/20 hidden md:inline">•</span>
+            <div className="flex items-center gap-2">
+              <span className="text-hq-yellow font-bold">16</span>
+              <span className="text-white/70">Indian States Traversed</span>
+            </div>
           </div>
         </div>
       </section>
