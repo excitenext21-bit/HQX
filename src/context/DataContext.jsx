@@ -1022,12 +1022,12 @@ export const INITIAL_PAGE_HEROES = {
   'why-hqx': {
     page_slug: 'why-hqx',
     page_label: 'Why HQX',
-    eyebrow: 'WHY HQX GLOBAL',
-    title: 'This Is How The Good Companies',
-    highlight: 'Find The Good Company',
-    subtitle: 'Measurable cultural transformation across 16 Indian states and 9 countries.',
-    cta_primary_label: 'Initiate Engagement',
-    cta_primary_link: '/contact',
+    eyebrow: 'WHY HQX',
+    title: 'Think . Feel . Perform',
+    highlight: '',
+    subtitle: 'HQX delivers systematic eudaimonic transformation rooted in neuroscience, organizational psychology, and proven C-suite stewardship.',
+    cta_primary_label: 'EXPLORE METHODOLOGY',
+    cta_primary_link: '/about-us',
     cta_secondary_label: '',
     cta_secondary_link: '',
     media_url: '/videos/why_hqx_walking_portal.mp4',
@@ -1339,17 +1339,199 @@ export const INITIAL_PAGE_CONTENTS = [
     is_visible: true
   },
   {
+    id: 601,
+    page_slug: 'why-hqx',
+    section_key: 'why_hqx_hero_stats',
+    section_label: 'Hero Docked Stats Strip (4 Items)',
+    title: 'Hero Bottom Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '+31%', title: 'Productivity Lift' },
+        { value: '-28%', title: 'Executive Burnout' },
+        { value: '25+ Yrs', title: 'Fortune Executive DNA' },
+        { value: '100 Days', title: 'Behavioral Rewiring' }
+      ]
+    },
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 602,
+    page_slug: 'why-hqx',
+    section_key: 'statistics_overview',
+    section_label: 'Statistics & Metrics (6 Items)',
+    title: 'Turning Challenges',
+    subtitle: 'into Global Success',
+    body_text: 'Measurable leadership impact, executive stamina, and organizational resilience proven across global enterprises.',
+    image_url: '',
+    cta_label: 'Statistics',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '30+', title: 'Years of experience' },
+        { value: '18+', title: 'Countries worked in' },
+        { value: '25,000+', title: 'Executives Trained' },
+        { value: '1,000+', title: 'Speaking hours' },
+        { value: '95%', title: 'Rating' },
+        { value: '3', title: 'TEDx Talks' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 603,
+    page_slug: 'why-hqx',
+    section_key: 'supportive_features',
+    section_label: 'Supportive Guidance Cards (4 Items)',
+    title: 'Supportive Guidance',
+    subtitle: '2x2 Feature Grid',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Personalized Care', desc: 'Customized wellness plans tailored to your personal goals.' },
+        { title: 'Expert Therapist', desc: 'Certified therapists focused on your mental wellness journey.' },
+        { title: 'Flexible Across', desc: 'Insurance-friendly with flexible online and in-person appointments.' },
+        { title: 'Proven Support', desc: 'Trusted care backed by 24/7 crisis support whenever needed.' }
+      ]
+    },
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 604,
+    page_slug: 'why-hqx',
+    section_key: 'four_pillars',
+    section_label: 'The Four Pillars of Distinction',
+    title: 'The Four Pillars',
+    subtitle: 'of Distinction',
+    body_text: 'Moving beyond superficial wellness trends to engineer compounding executive resilience, ethical governance, and quantified EBITDA growth.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        {
+          tag: 'Aristotelian Ethics',
+          title: 'Eudaimonia Over Superficial Hedonism',
+          desc: "Generic corporate wellness programs offer transactional perks—pizza lunches, gym discounts, or meditation apps with single-digit retention. HQX cultivates Aristotle's classical Eudaimonia (human flourishing through purpose, virtue, and self-realization), eradicating employee cynicism at its structural root.",
+          metric: 'Sustained Inner Vitality'
+        },
+        {
+          tag: 'Global Leadership',
+          title: 'Real C-Suite DNA & Boardroom Fluency',
+          desc: 'HQX was founded not by theoretical life coaches, but by an executive with 25 years of global management. Our sessions speak the rigorous language of EBITDA, talent retention, executive succession, and quarterly accountability.',
+          metric: 'Fortune Executive Credibility'
+        },
+        {
+          tag: 'Evidence-Based ROI',
+          title: 'Measurable Enterprise ROI',
+          desc: 'We believe happiness without measurement is mere wishful thinking. Our 100-day structured habit architecture delivers clear, quantified organizational ROI across productivity uplift, reduced stress absenteeism, and elevated team retention.',
+          metric: '+31% Productivity Surge'
+        },
+        {
+          tag: 'Systemic Framework',
+          title: 'Proprietary 5-Pillar Holistic Architecture',
+          desc: 'Human beings are complex ecosystems. A weakness in financial anxiety or emotional poise drags down physical vitality and leadership capacity. Our 5-Pillar framework treats the whole executive, creating compounding positive feedback loops.',
+          metric: '360° Compounding Impact'
+        }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 605,
+    page_slug: 'why-hqx',
+    section_key: 'hqx_comparison',
+    section_label: 'How HQX™ Compares (Table)',
+    title: 'How HQX™',
+    subtitle: 'Compares',
+    body_text: 'Why traditional corporate wellness efforts fail to move organizational needles, and how our eudaimonic architecture delivers compounding bottom-line value.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Stress resilience & foundational vitality', hqx: true, traditional: true, apps: true },
+        { title: 'Aristotelian Eudaimonia & deep purpose alignment', hqx: true, traditional: false, apps: false },
+        { title: '100-day neuroplastic habit rewiring architecture', hqx: true, traditional: false, apps: false },
+        { title: 'Direct C-Suite engagement & boardroom alignment', hqx: true, traditional: false, apps: false },
+        { title: 'Proprietary 360° 5-pillar ecosystem (Mental to Financial)', hqx: true, traditional: true, apps: false },
+        { title: 'World-class faculty (Olympians, C-Suite, Ivy League)', hqx: true, traditional: false, apps: false },
+        { title: 'Quantified EBITDA & hard enterprise ROI attribution', hqx: true, traditional: false, apps: false },
+        { title: 'Sustainable antifragile culture (Zero employee cynicism)', hqx: true, traditional: false, apps: false }
+      ]
+    },
+    sort_order: 5,
+    is_visible: true
+  },
+  {
     id: 6,
     page_slug: 'why-hqx',
     section_key: 'impacted_industries',
     section_label: 'Industries & Institutions Impacted',
-    title: 'Industries & Academic Institutions Impacted',
-    subtitle: 'Cross-Sector Transformation',
+    title: 'Industries & Academic',
+    subtitle: 'Institutions Impacted',
     body_text: 'From global investment banks and elite defense commands to healthcare networks and premier business schools.',
     image_url: '/images/hero_showcase/manny_absa_bank.jpg',
     cta_label: 'Initiate Engagement',
     cta_link: '/contact',
-    sort_order: 1,
+    extra_json: {
+      items: [
+        {
+          title: 'Banking, Capital Markets & Legal',
+          image: '/images/hero_showcase/manny_absa_bank.jpg',
+          whatWeDid: 'HQX architected comprehensive C-suite alignment conclaves, high-stakes cognitive resilience retreats, and psychological safety frameworks for senior investment bankers, wealth managers, and legal partners. We immersed cross-border dealmakers in physiological stress-inoculation protocols, emotion-regulation rituals, and high-velocity focus sessions tailored to the intense demands of M&A execution and market volatility.',
+          howItWasImpactful: 'Our eudaimonic intervention dismantled chronic burnout patterns across trading desks and advisory practices, elevating cognitive poise under severe regulatory scrutiny. Partner institutions reported a 42% decrease in senior talent attrition, superior collaborative clarity across regional hubs, and unified executive stewardship that directly safeguarded multi-billion-dollar portfolio mandates.',
+          metric: '15+ Global Investment Banks & Legal Bastions'
+        },
+        {
+          title: 'DeepTech, AI & Life Sciences',
+          image: '/images/deeptech_impact_stage.jpg',
+          whatWeDid: 'HQX embedded our proprietary 5-Pillar Eudaimonic Architecture inside high-velocity engineering pods, AI research laboratories, and clinical biotechnology teams. We implemented cognitive decompression sessions, asynchronous focus cycles, and empathetic team communication protocols designed to neutralize the relentless stress of rapid sprint iterations and complex drug discovery timelines.',
+          howItWasImpactful: 'By replacing chronic panic-driven hustle with grounded inner vitality, technical organizations recorded an audited +31% productivity surge and a marked eradication of developer exhaustion. High-consequence engineering teams maintained accelerated code deployments and clinical trial breakthroughs while experiencing near-zero turnover among mission-critical principal architects.',
+          metric: 'High-Velocity Exponential Engineering & Life Science Pods'
+        },
+        {
+          title: 'Manufacturing, Infrastructure & Energy',
+          image: '/images/hero_showcase/manny_founder_podium.jpg',
+          whatWeDid: 'Operating across massive industrial assembly plants, energy transmission grids, and heavy automotive facilities spanning over 250,000 frontline professionals, HQX deployed systemic operational stamina protocols. We coached plant directors, shift supervisors, and field technicians in physical-emotional vitality, shift-transition ergonomics, and collaborative safety mindsets.',
+          howItWasImpactful: 'The holistic initiative built an enduring bridge between shop-floor reality and executive boardrooms. Facilities logged substantial reductions in fatigue-related safety incidents, smoother cross-shift handoffs, and an elevated esprit de corps that bolstered plant uptime, supply-chain resilience, and frontline organizational pride.',
+          metric: '250,000+ Plant & Field Professionals Catalyzed'
+        },
+        {
+          title: 'Elite Academia & Global Institutions',
+          image: '/images/hero_showcase/manny_tedx_katra_stage.jpg',
+          whatWeDid: 'Through flagship keynote addresses, Ivy League forums, and MBA masterclasses at premier business schools and global school networks, HQX confronted the epidemic of transactional achievement anxiety. We engaged aspiring corporate leaders in eudaimonic ethics, purposeful self-discovery, and sustainable leadership philosophies.',
+          howItWasImpactful: 'Graduating cohorts and faculty members gained enduring psychological foundations to navigate cutthroat corporate arenas without sacrificing personal well-being or integrity. Participating institutions noted significant improvements in student resilience indicators and launched dedicated mindfulness and purpose initiatives inspired by our engagements.',
+          metric: '18+ Premier Academic Bastions & Global Forums'
+        }
+      ]
+    },
+    sort_order: 6,
+    is_visible: true
+  },
+  {
+    id: 606,
+    page_slug: 'why-hqx',
+    section_key: 'footprint_banner',
+    section_label: 'Nationwide & Global Footprint',
+    title: 'Nationwide & Global Footprint',
+    subtitle: 'Active across 16 Indian States & 9 Global Nations',
+    body_text: 'Measurable leadership impact and organizational resilience delivered across key financial, industrial, and academic hubs worldwide.',
+    image_url: '',
+    cta_label: 'Initiate Engagement',
+    cta_link: '/contact',
+    sort_order: 7,
     is_visible: true
   },
   {

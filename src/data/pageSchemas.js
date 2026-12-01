@@ -96,10 +96,149 @@ export const HQX_PAGE_STUDIOS = [
     slug: 'why-hqx',
     label: 'Why HQX',
     route: '/why-hqx',
-    description: 'Walking portal video hero, Industries & Academic Institutions Impacted, and Global Footprint.',
+    description: 'Walking portal video hero, statistics, 4 pillars of distinction, comparison table, and impacted industries.',
     sections: [
-      { key: 'impacted_industries', label: '1. Industries & Academic Institutions', hasImage: true, hasCta: true },
-      { key: 'footprint_banner', label: '2. Nationwide & Global Footprint', hasImage: false, hasCta: true },
+      {
+        key: 'why_hqx_hero_stats',
+        label: '1. Hero Docked Stats Strip (4 Items)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        hasValueField: true,
+        itemsLabel: 'Hero Bottom Stats',
+        defaultItems: [
+          { value: '+31%', title: 'Productivity Lift' },
+          { value: '-28%', title: 'Executive Burnout' },
+          { value: '25+ Yrs', title: 'Fortune Executive DNA' },
+          { value: '100 Days', title: 'Behavioral Rewiring' }
+        ]
+      },
+      {
+        key: 'statistics_overview',
+        label: '2. Statistics & Metrics (6 Items)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        hasValueField: true,
+        itemsLabel: 'Core Metrics (6 Items)',
+        defaultItems: [
+          { value: '30+', title: 'Years of experience' },
+          { value: '18+', title: 'Countries worked in' },
+          { value: '25,000+', title: 'Executives Trained' },
+          { value: '1,000+', title: 'Speaking hours' },
+          { value: '95%', title: 'Rating' },
+          { value: '3', title: 'TEDx Talks' }
+        ]
+      },
+      {
+        key: 'supportive_features',
+        label: '3. Supportive Guidance Cards (4 Items)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        itemsLabel: '2x2 Feature Cards',
+        defaultItems: [
+          { title: 'Personalized Care', desc: 'Customized wellness plans tailored to your personal goals.' },
+          { title: 'Expert Therapist', desc: 'Certified therapists focused on your mental wellness journey.' },
+          { title: 'Flexible Across', desc: 'Insurance-friendly with flexible online and in-person appointments.' },
+          { title: 'Proven Support', desc: 'Trusted care backed by 24/7 crisis support whenever needed.' }
+        ]
+      },
+      {
+        key: 'four_pillars',
+        label: '4. The Four Pillars of Distinction (01–04)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        hasPillarFields: true,
+        itemsLabel: 'Four Pillars',
+        defaultItems: [
+          {
+            tag: 'Aristotelian Ethics',
+            title: 'Eudaimonia Over Superficial Hedonism',
+            desc: "Generic corporate wellness programs offer transactional perks—pizza lunches, gym discounts, or meditation apps with single-digit retention. HQX cultivates Aristotle's classical Eudaimonia (human flourishing through purpose, virtue, and self-realization), eradicating employee cynicism at its structural root.",
+            metric: 'Sustained Inner Vitality'
+          },
+          {
+            tag: 'Global Leadership',
+            title: 'Real C-Suite DNA & Boardroom Fluency',
+            desc: 'HQX was founded not by theoretical life coaches, but by an executive with 25 years of global management. Our sessions speak the rigorous language of EBITDA, talent retention, executive succession, and quarterly accountability.',
+            metric: 'Fortune Executive Credibility'
+          },
+          {
+            tag: 'Evidence-Based ROI',
+            title: 'Measurable Enterprise ROI',
+            desc: 'We believe happiness without measurement is mere wishful thinking. Our 100-day structured habit architecture delivers clear, quantified organizational ROI across productivity uplift, reduced stress absenteeism, and elevated team retention.',
+            metric: '+31% Productivity Surge'
+          },
+          {
+            tag: 'Systemic Framework',
+            title: 'Proprietary 5-Pillar Holistic Architecture',
+            desc: 'Human beings are complex ecosystems. A weakness in financial anxiety or emotional poise drags down physical vitality and leadership capacity. Our 5-Pillar framework treats the whole executive, creating compounding positive feedback loops.',
+            metric: '360° Compounding Impact'
+          }
+        ]
+      },
+      {
+        key: 'hqx_comparison',
+        label: '5. How HQX™ Compares (Table)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        hasComparisonCols: true,
+        itemsLabel: 'Comparison Criteria Rows',
+        defaultItems: [
+          { title: 'Stress resilience & foundational vitality', hqx: true, traditional: true, apps: true },
+          { title: 'Aristotelian Eudaimonia & deep purpose alignment', hqx: true, traditional: false, apps: false },
+          { title: '100-day neuroplastic habit rewiring architecture', hqx: true, traditional: false, apps: false },
+          { title: 'Direct C-Suite engagement & boardroom alignment', hqx: true, traditional: false, apps: false },
+          { title: 'Proprietary 360° 5-pillar ecosystem (Mental to Financial)', hqx: true, traditional: true, apps: false },
+          { title: 'World-class faculty (Olympians, C-Suite, Ivy League)', hqx: true, traditional: false, apps: false },
+          { title: 'Quantified EBITDA & hard enterprise ROI attribution', hqx: true, traditional: false, apps: false },
+          { title: 'Sustainable antifragile culture (Zero employee cynicism)', hqx: true, traditional: false, apps: false }
+        ]
+      },
+      {
+        key: 'impacted_industries',
+        label: '6. Industries & Academic Institutions Impacted (01–04)',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        hasItemImage: true,
+        hasIndustryFields: true,
+        itemsLabel: 'Industry Cards (01–04)',
+        defaultItems: [
+          {
+            title: 'Banking, Capital Markets & Legal',
+            image: '/images/hero_showcase/manny_absa_bank.jpg',
+            whatWeDid: 'HQX architected comprehensive C-suite alignment conclaves, high-stakes cognitive resilience retreats, and psychological safety frameworks for senior investment bankers, wealth managers, and legal partners. We immersed cross-border dealmakers in physiological stress-inoculation protocols, emotion-regulation rituals, and high-velocity focus sessions tailored to the intense demands of M&A execution and market volatility.',
+            howItWasImpactful: 'Our eudaimonic intervention dismantled chronic burnout patterns across trading desks and advisory practices, elevating cognitive poise under severe regulatory scrutiny. Partner institutions reported a 42% decrease in senior talent attrition, superior collaborative clarity across regional hubs, and unified executive stewardship that directly safeguarded multi-billion-dollar portfolio mandates.',
+            metric: '15+ Global Investment Banks & Legal Bastions'
+          },
+          {
+            title: 'DeepTech, AI & Life Sciences',
+            image: '/images/deeptech_impact_stage.jpg',
+            whatWeDid: 'HQX embedded our proprietary 5-Pillar Eudaimonic Architecture inside high-velocity engineering pods, AI research laboratories, and clinical biotechnology teams. We implemented cognitive decompression sessions, asynchronous focus cycles, and empathetic team communication protocols designed to neutralize the relentless stress of rapid sprint iterations and complex drug discovery timelines.',
+            howItWasImpactful: 'By replacing chronic panic-driven hustle with grounded inner vitality, technical organizations recorded an audited +31% productivity surge and a marked eradication of developer exhaustion. High-consequence engineering teams maintained accelerated code deployments and clinical trial breakthroughs while experiencing near-zero turnover among mission-critical principal architects.',
+            metric: 'High-Velocity Exponential Engineering & Life Science Pods'
+          },
+          {
+            title: 'Manufacturing, Infrastructure & Energy',
+            image: '/images/hero_showcase/manny_founder_podium.jpg',
+            whatWeDid: 'Operating across massive industrial assembly plants, energy transmission grids, and heavy automotive facilities spanning over 250,000 frontline professionals, HQX deployed systemic operational stamina protocols. We coached plant directors, shift supervisors, and field technicians in physical-emotional vitality, shift-transition ergonomics, and collaborative safety mindsets.',
+            howItWasImpactful: 'The holistic initiative built an enduring bridge between shop-floor reality and executive boardrooms. Facilities logged substantial reductions in fatigue-related safety incidents, smoother cross-shift handoffs, and an elevated esprit de corps that bolstered plant uptime, supply-chain resilience, and frontline organizational pride.',
+            metric: '250,000+ Plant & Field Professionals Catalyzed'
+          },
+          {
+            title: 'Elite Academia & Global Institutions',
+            image: '/images/hero_showcase/manny_tedx_katra_stage.jpg',
+            whatWeDid: 'Through flagship keynote addresses, Ivy League forums, and MBA masterclasses at premier business schools and global school networks, HQX confronted the epidemic of transactional achievement anxiety. We engaged aspiring corporate leaders in eudaimonic ethics, purposeful self-discovery, and sustainable leadership philosophies.',
+            howItWasImpactful: 'Graduating cohorts and faculty members gained enduring psychological foundations to navigate cutthroat corporate arenas without sacrificing personal well-being or integrity. Participating institutions noted significant improvements in student resilience indicators and launched dedicated mindfulness and purpose initiatives inspired by our engagements.',
+            metric: '18+ Premier Academic Bastions & Global Forums'
+          }
+        ]
+      },
+      { key: 'footprint_banner', label: '7. Nationwide & Global Footprint', hasImage: false, hasCta: true },
     ]
   },
   {

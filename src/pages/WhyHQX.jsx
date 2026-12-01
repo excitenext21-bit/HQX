@@ -21,11 +21,20 @@ import {
   Calendar,
   RotateCcw
 } from 'lucide-react';
-import { STATES_COVERED, GLOBAL_FOOTPRINT_COUNTRIES } from '../context/DataContext';
+import { STATES_COVERED, GLOBAL_FOOTPRINT_COUNTRIES, useData } from '../context/DataContext';
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
 import GlobalFootprintMapSection from '../components/common/GlobalFootprintMapSection';
 
 export default function WhyHQX() {
+  const { getPageHero, getPageSection } = useData();
+  const whyHero = getPageHero('why-hqx');
+  const heroStatsSec = getPageSection('why-hqx', 'why_hqx_hero_stats');
+  const statsOverviewSec = getPageSection('why-hqx', 'statistics_overview');
+  const supportiveSec = getPageSection('why-hqx', 'supportive_features');
+  const fourPillarsSec = getPageSection('why-hqx', 'four_pillars');
+  const comparisonSec = getPageSection('why-hqx', 'hqx_comparison');
+  const impactedSec = getPageSection('why-hqx', 'impacted_industries');
+
   const [activeIndustry, setActiveIndustry] = useState(0);
   const industriesContainerRef = useRef(null);
 
@@ -108,7 +117,7 @@ export default function WhyHQX() {
     textShadow: 'none',
   });
 
-  const IMPACTED_INDUSTRIES = [
+  const DEFAULT_IMPACTED_INDUSTRIES = [
     {
       num: '01',
       id: 'finance',
@@ -294,32 +303,131 @@ export default function WhyHQX() {
     }
   ];
 
+  const IMPACTED_INDUSTRIES = (impactedSec?.extra_json?.items?.length
+    ? impactedSec.extra_json.items
+    : DEFAULT_IMPACTED_INDUSTRIES
+  ).map((item, idx) => {
+    const fallback = DEFAULT_IMPACTED_INDUSTRIES[idx] || DEFAULT_IMPACTED_INDUSTRIES[0];
+    return {
+      ...fallback,
+      ...item,
+      num: String(idx + 1).padStart(2, '0'),
+      id: item.id || fallback.id || `ind-${idx}`,
+      brandLogos: fallback.brandLogos
+    };
+  });
+
+  const heroWords = (whyHero?.title || 'Think . Feel . Perform')
+    .split('.')
+    .map((w) => w.trim())
+    .filter(Boolean);
+
+  const heroStats = heroStatsSec?.extra_json?.items?.length
+    ? heroStatsSec.extra_json.items
+    : [
+        { value: '+31%', title: 'Productivity Lift' },
+        { value: '-28%', title: 'Executive Burnout' },
+        { value: '25+ Yrs', title: 'Fortune Executive DNA' },
+        { value: '100 Days', title: 'Behavioral Rewiring' }
+      ];
+
+  const coreMetrics = statsOverviewSec?.extra_json?.items?.length
+    ? statsOverviewSec.extra_json.items
+    : [
+        { value: '30+', title: 'Years of experience' },
+        { value: '18+', title: 'Countries worked in' },
+        { value: '25,000+', title: 'Executives Trained' },
+        { value: '1,000+', title: 'Speaking hours' },
+        { value: '95%', title: 'Rating' },
+        { value: '3', title: 'TEDx Talks' }
+      ];
+
+  const supportiveFeatures = supportiveSec?.extra_json?.items?.length
+    ? supportiveSec.extra_json.items
+    : [
+        { title: 'Personalized Care', desc: 'Customized wellness plans tailored to your personal goals.' },
+        { title: 'Expert Therapist', desc: 'Certified therapists focused on your mental wellness journey.' },
+        { title: 'Flexible Across', desc: 'Insurance-friendly with flexible online and in-person appointments.' },
+        { title: 'Proven Support', desc: 'Trusted care backed by 24/7 crisis support whenever needed.' }
+      ];
+
+  const fourPillars = (fourPillarsSec?.extra_json?.items?.length
+    ? fourPillarsSec.extra_json.items
+    : [
+        {
+          tag: 'Aristotelian Ethics',
+          title: 'Eudaimonia Over Superficial Hedonism',
+          desc: "Generic corporate wellness programs offer transactional perks—pizza lunches, gym discounts, or meditation apps with single-digit retention. HQX cultivates Aristotle's classical Eudaimonia (human flourishing through purpose, virtue, and self-realization), eradicating employee cynicism at its structural root.",
+          metric: 'Sustained Inner Vitality'
+        },
+        {
+          tag: 'Global Leadership',
+          title: 'Real C-Suite DNA & Boardroom Fluency',
+          desc: 'HQX was founded not by theoretical life coaches, but by an executive with 25 years of global management. Our sessions speak the rigorous language of EBITDA, talent retention, executive succession, and quarterly accountability.',
+          metric: 'Fortune Executive Credibility'
+        },
+        {
+          tag: 'Evidence-Based ROI',
+          title: 'Measurable Enterprise ROI',
+          desc: 'We believe happiness without measurement is mere wishful thinking. Our 100-day structured habit architecture delivers clear, quantified organizational ROI across productivity uplift, reduced stress absenteeism, and elevated team retention.',
+          metric: '+31% Productivity Surge'
+        },
+        {
+          tag: 'Systemic Framework',
+          title: 'Proprietary 5-Pillar Holistic Architecture',
+          desc: 'Human beings are complex ecosystems. A weakness in financial anxiety or emotional poise drags down physical vitality and leadership capacity. Our 5-Pillar framework treats the whole executive, creating compounding positive feedback loops.',
+          metric: '360° Compounding Impact'
+        }
+      ]
+  ).map((p, idx) => ({ ...p, num: p.num || String(idx + 1).padStart(2, '0') }));
+
+  const comparisonRows = comparisonSec?.extra_json?.items?.length
+    ? comparisonSec.extra_json.items
+    : [
+        { title: 'Stress resilience & foundational vitality', hqx: true, traditional: true, apps: true },
+        { title: 'Aristotelian Eudaimonia & deep purpose alignment', hqx: true, traditional: false, apps: false },
+        { title: '100-day neuroplastic habit rewiring architecture', hqx: true, traditional: false, apps: false },
+        { title: 'Direct C-Suite engagement & boardroom alignment', hqx: true, traditional: false, apps: false },
+        { title: 'Proprietary 360° 5-pillar ecosystem (Mental to Financial)', hqx: true, traditional: true, apps: false },
+        { title: 'World-class faculty (Olympians, C-Suite, Ivy League)', hqx: true, traditional: false, apps: false },
+        { title: 'Quantified EBITDA & hard enterprise ROI attribution', hqx: true, traditional: false, apps: false },
+        { title: 'Sustainable antifragile culture (Zero employee cynicism)', hqx: true, traditional: false, apps: false }
+      ];
+
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
       {/* HERO SECTION WITH CINEMATIC LIGHT PORTAL BACKGROUND (FIT TO SCREEN) */}
       <section className="bg-[#0A0A0A] text-hq-white relative overflow-hidden h-screen min-h-[640px] max-h-[1080px] w-full flex flex-col justify-between border-b border-white/10">
-        {/* Cinematic Background Video: Man Walking Toward Portal & Looking Outside */}
+        {/* Cinematic Background Video / Image */}
         <div className="absolute inset-0 w-full h-full pointer-events-none">
-          <video
-            ref={videoRef}
-            src="/videos/why_hqx_walking_portal.mp4"
-            poster="/images/why-hqx-man-think.jpg"
-            autoPlay
-            loop
-            muted
-            playsInline
-            onTimeUpdate={(e) => {
-              const t = e.currentTarget.currentTime;
-              if (t < 2.4) {
-                setHeroStep(0);
-              } else if (t < 5.0) {
-                setHeroStep(1);
-              } else {
-                setHeroStep(2);
-              }
-            }}
-            className="w-full h-full object-cover object-[72%_center] lg:object-[68%_center]"
-          />
+          {whyHero?.media_type === 'image' && whyHero?.media_url ? (
+            <img
+              src={whyHero.media_url}
+              alt={whyHero.title || 'Why HQX'}
+              className="w-full h-full object-cover object-[72%_center] lg:object-[68%_center]"
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              src={whyHero?.media_url || '/videos/why_hqx_walking_portal.mp4'}
+              poster="/images/why-hqx-man-think.jpg"
+              autoPlay
+              loop
+              muted
+              playsInline
+              onTimeUpdate={(e) => {
+                const t = e.currentTarget.currentTime;
+                if (t < 2.4) {
+                  setHeroStep(0);
+                } else if (t < 5.0) {
+                  setHeroStep(1);
+                } else {
+                  setHeroStep(2);
+                }
+              }}
+              className="w-full h-full object-cover object-[72%_center] lg:object-[68%_center]"
+            />
+          )}
           {/* Multi-tier Contrast Scrim Overlays */}
           {/* Left-to-right gradient to guarantee crystal-clear contrast for headline & narrative */}
           <div className="absolute inset-0 bg-gradient-to-r from-[#07080A]/95 via-[#07080A]/85 sm:via-[#07080A]/70 lg:via-[#07080A]/40 to-transparent"></div>
@@ -343,7 +451,7 @@ export default function WhyHQX() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              WHY HQX
+              {whyHero?.eyebrow || 'WHY HQX'}
             </span>
             <motion.span 
               initial={{ scaleY: 0 }}
@@ -365,40 +473,46 @@ export default function WhyHQX() {
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
               className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight leading-[1.15] mb-5"
             >
-              <span 
-                style={{ ...getStepStyle(0), fontFamily: '"Geist", Arial, sans-serif' }}
-                className="transition-all duration-500 inline-block font-extrabold"
-              >
-                Think
-              </span>
+              {heroWords.length >= 3 ? (
+                <>
+                  <span 
+                    style={{ ...getStepStyle(0), fontFamily: '"Geist", Arial, sans-serif' }}
+                    className="transition-all duration-500 inline-block font-extrabold"
+                  >
+                    {heroWords[0]}
+                  </span>
 
-              <span 
-                style={getDotStyle(1)}
-                className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
-              >
-                .
-              </span>
+                  <span 
+                    style={getDotStyle(1)}
+                    className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
+                  >
+                    .
+                  </span>
 
-              <span 
-                style={{ ...getStepStyle(1), fontFamily: '"Geist", Arial, sans-serif' }}
-                className="transition-all duration-500 inline-block font-extrabold"
-              >
-                Feel
-              </span>
+                  <span 
+                    style={{ ...getStepStyle(1), fontFamily: '"Geist", Arial, sans-serif' }}
+                    className="transition-all duration-500 inline-block font-extrabold"
+                  >
+                    {heroWords[1]}
+                  </span>
 
-              <span 
-                style={getDotStyle(2)}
-                className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
-              >
-                .
-              </span>
+                  <span 
+                    style={getDotStyle(2)}
+                    className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
+                  >
+                    .
+                  </span>
 
-              <span 
-                style={{ ...getStepStyle(2), fontFamily: '"Geist", Arial, sans-serif' }}
-                className="transition-all duration-500 inline-block font-extrabold"
-              >
-                Perform
-              </span>
+                  <span 
+                    style={{ ...getStepStyle(2), fontFamily: '"Geist", Arial, sans-serif' }}
+                    className="transition-all duration-500 inline-block font-extrabold"
+                  >
+                    {heroWords[2]}
+                  </span>
+                </>
+              ) : (
+                <span className="font-extrabold text-white">{whyHero?.title || 'Think . Feel . Perform'}</span>
+              )}
             </motion.h1>
 
             {/* Lead Narrative with on-load slide-up */}
@@ -408,7 +522,7 @@ export default function WhyHQX() {
               transition={{ duration: 0.85, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
               className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8 drop-shadow-sm"
             >
-              HQX delivers systematic eudaimonic transformation rooted in neuroscience, organizational psychology, and proven C-suite stewardship.
+              {whyHero?.subtitle || 'HQX delivers systematic eudaimonic transformation rooted in neuroscience, organizational psychology, and proven C-suite stewardship.'}
             </motion.p>
 
             {/* Signature HQX Hero Button with on-load reveal */}
@@ -419,13 +533,13 @@ export default function WhyHQX() {
               className="pt-1"
             >
               <Link
-                to="/about-us"
+                to={whyHero?.cta_primary_link || '/about-us'}
                 className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
               >
                 {/* Top hairline border line */}
                 <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                <span className="relative z-10 font-semibold tracking-widest">EXPLORE METHODOLOGY</span>
+                <span className="relative z-10 font-semibold tracking-widest">{whyHero?.cta_primary_label || 'EXPLORE METHODOLOGY'}</span>
 
                 <svg 
                   className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0" 
@@ -452,25 +566,15 @@ export default function WhyHQX() {
           className="w-full bg-[#0A0A0A]/95 backdrop-blur-md text-white/80 py-3.5 sm:py-4 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip"
         >
           <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">+31%</span>
-              <span className="text-white/70">Productivity Lift</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">-28%</span>
-              <span className="text-white/70">Executive Burnout</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">25+ Yrs</span>
-              <span className="text-white/70">Fortune Executive DNA</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">100 Days</span>
-              <span className="text-white/70">Behavioral Rewiring</span>
-            </div>
+            {heroStats.map((stat, idx) => (
+              <React.Fragment key={idx}>
+                {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
+                <div className="flex items-center gap-2">
+                  <span className="text-hq-yellow font-bold">{stat.value}</span>
+                  <span className="text-white/70">{stat.title || stat.label}</span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </motion.div>
       </section>
@@ -478,6 +582,7 @@ export default function WhyHQX() {
 
 
 {/* WHY CHOOSE US / SUPPORTIVE GUIDANCE SHOWCASE (FIT TO SCREEN) */}
+      {statsOverviewSec?.is_visible !== false && (
       <section className="min-h-[100svh] lg:h-screen lg:min-h-[640px] lg:max-h-[1080px] bg-[#FAF8F5] border-b border-black/10 flex flex-col justify-center py-10 lg:py-12">
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full flex-1 flex flex-col justify-center space-y-8 sm:space-y-10 lg:space-y-12">
           
@@ -485,15 +590,15 @@ export default function WhyHQX() {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-6 lg:pb-8 border-b border-black/10">
             <div>
               <span className="text-[15px] font-mono uppercase tracking-[0.22em] text-[#A37B1E] dark:text-hq-yellow font-bold block mb-1">
-                Statistics
+                {statsOverviewSec?.cta_label || 'Statistics'}
               </span>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.1]">
-                Turning Challenges <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">into Global Success</span>
+                {statsOverviewSec?.title || 'Turning Challenges'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{statsOverviewSec?.subtitle || 'into Global Success'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Measurable leadership impact, executive stamina, and organizational resilience proven across global enterprises.
+              {statsOverviewSec?.body_text || 'Measurable leadership impact, executive stamina, and organizational resilience proven across global enterprises.'}
             </p>
           </div>
 
@@ -503,177 +608,74 @@ export default function WhyHQX() {
             {/* Left Column: 6 Core Metrics from Yellow Spec */}
             <div className="lg:col-span-6">
               <div className="grid grid-cols-2 gap-x-8 sm:gap-x-10 gap-y-5 sm:gap-y-6">
-                <div className="pb-4 border-b border-black/10">
-                  <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
-                    30+
+                {coreMetrics.map((m, idx) => (
+                  <div key={idx} className={idx < coreMetrics.length - 2 ? 'pb-4 border-b border-black/10' : idx === coreMetrics.length - 2 ? 'pb-2 border-b sm:border-b-0 border-black/10' : 'pb-2'}>
+                    <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
+                      {m.value}
+                    </div>
+                    <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
+                      {m.title}
+                    </div>
                   </div>
-                  <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
-                    Years of experience
-                  </div>
-                </div>
-
-                <div className="pb-4 border-b border-black/10">
-                  <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
-                    18+
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
-                    Countries worked in
-                  </div>
-                </div>
-
-                <div className="pb-4 border-b border-black/10">
-                  <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
-                    25,000+
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
-                    Executives Trained
-                  </div>
-                </div>
-
-                <div className="pb-4 border-b border-black/10">
-                  <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
-                    1,000+
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
-                    Speaking hours
-                  </div>
-                </div>
-
-                <div className="pb-2 border-b sm:border-b-0 border-black/10">
-                  <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
-                    95%
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
-                    Rating
-                  </div>
-                </div>
-
-                <div className="pb-2">
-                  <div className="font-display text-3xl sm:text-4xl lg:text-[40px] font-bold text-[#1E1915] dark:text-white leading-none">
-                    3
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-[#1E1915]/70 dark:text-white/70 font-medium mt-2">
-                    TEDx Talks
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
 
             {/* Right Column: 2x2 Feature Grid with Crosshair Dividers */}
+            {supportiveSec?.is_visible !== false && (
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2">
-              
-              {/* Feature 1: Personalized Care */}
-              <div className="p-5 sm:p-6 lg:p-7 sm:border-r sm:border-b border-black/10">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EFECE6] text-[#6E645A] flex items-center justify-center mb-4 shadow-xs">
-                  <Brain className="w-5 h-5 stroke-[1.8]" />
-                </div>
-                <h3 className="font-display text-base sm:text-lg font-medium text-[#1E1915] mb-1.5">
-                  Personalized Care
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-[#6E6660] font-light leading-relaxed">
-                  Customized wellness plans tailored to your personal goals.
-                </p>
-              </div>
-
-              {/* Feature 2: Expert Therapist */}
-              <div className="p-5 sm:p-6 lg:p-7 sm:border-b border-black/10 border-t sm:border-t-0">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EFECE6] text-[#6E645A] flex items-center justify-center mb-4 shadow-xs">
-                  <Award className="w-5 h-5 stroke-[1.8]" />
-                </div>
-                <h3 className="font-display text-base sm:text-lg font-medium text-[#1E1915] mb-1.5">
-                  Expert Therapist
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-[#6E6660] font-light leading-relaxed">
-                  Certified therapists focused on your mental wellness journey.
-                </p>
-              </div>
-
-              {/* Feature 3: Flexible Across */}
-              <div className="p-5 sm:p-6 lg:p-7 sm:border-r border-black/10 border-t sm:border-t-0">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EFECE6] text-[#6E645A] flex items-center justify-center mb-4 shadow-xs">
-                  <Calendar className="w-5 h-5 stroke-[1.8]" />
-                </div>
-                <h3 className="font-display text-base sm:text-lg font-medium text-[#1E1915] mb-1.5">
-                  Flexible Across
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-[#6E6660] font-light leading-relaxed">
-                  Insurance-friendly with flexible online and in-person appointments.
-                </p>
-              </div>
-
-              {/* Feature 4: Proven Support */}
-              <div className="p-5 sm:p-6 lg:p-7 border-t sm:border-t-0 border-black/10">
-                <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EFECE6] text-[#6E645A] flex items-center justify-center mb-4 shadow-xs">
-                  <RotateCcw className="w-5 h-5 stroke-[1.8]" />
-                </div>
-                <h3 className="font-display text-base sm:text-lg font-medium text-[#1E1915] mb-1.5">
-                  Proven Support
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-[#6E6660] font-light leading-relaxed">
-                  Trusted care backed by 24/7 crisis support whenever needed.
-                </p>
-              </div>
-
+              {supportiveFeatures.slice(0, 4).map((feat, idx) => {
+                const IconComp = [Brain, Award, Calendar, RotateCcw][idx] || Sparkles;
+                const borderClasses = [
+                  'p-5 sm:p-6 lg:p-7 sm:border-r sm:border-b border-black/10',
+                  'p-5 sm:p-6 lg:p-7 sm:border-b border-black/10 border-t sm:border-t-0',
+                  'p-5 sm:p-6 lg:p-7 sm:border-r border-black/10 border-t sm:border-t-0',
+                  'p-5 sm:p-6 lg:p-7 border-t sm:border-t-0 border-black/10'
+                ][idx] || 'p-5 sm:p-6 lg:p-7';
+                return (
+                  <div key={idx} className={borderClasses}>
+                    <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#EFECE6] text-[#6E645A] flex items-center justify-center mb-4 shadow-xs">
+                      <IconComp className="w-5 h-5 stroke-[1.8]" />
+                    </div>
+                    <h3 className="font-display text-base sm:text-lg font-medium text-[#1E1915] mb-1.5">
+                      {feat.title}
+                    </h3>
+                    <p className="font-body text-xs sm:text-sm text-[#6E6660] font-light leading-relaxed">
+                      {feat.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
+            )}
 
           </div>
 
         </div>
       </section>
+      )}
 
       
             {/* 4 PILLARS OF DISTINCTION - ULTRA-MODERN UNBOXED EDITORIAL ARCHITECTURE (MINIMIZED BOTTOM WHITE SPACE) */}
+      {fourPillarsSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 bg-white border-b border-hq-black/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Section Header: Dual-Tone Title & Top Narrative (Matches Supportive Guidance style) */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-8 sm:mb-10 pb-6 sm:pb-8 border-b border-black/10">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#0A0A0A] leading-[1.1]">
-                The Four Pillars <br />
-                <span className="text-[#666666] font-light">of Distinction</span>
+                {fourPillarsSec?.title || 'The Four Pillars'} <br />
+                <span className="text-[#666666] font-light">{fourPillarsSec?.subtitle || 'of Distinction'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-normal leading-relaxed lg:pb-1">
-              Moving beyond superficial wellness trends to engineer compounding executive resilience, ethical governance, and quantified EBITDA growth.
+              {fourPillarsSec?.body_text || 'Moving beyond superficial wellness trends to engineer compounding executive resilience, ethical governance, and quantified EBITDA growth.'}
             </p>
           </div>
 
           {/* Open Architectural Horizontal Rows (No Box Style - Clean Zero Margin Below Pillar 4) */}
           <div className="divide-y divide-hq-black/15 mb-0">
-            {[
-              {
-                num: '01',
-                title: 'Eudaimonia Over Superficial Hedonism',
-                subtitle: 'Deep Purpose Alignment vs Fleeting Transactional Perks',
-                desc: "Generic corporate wellness programs offer transactional perks—pizza lunches, gym discounts, or meditation apps with single-digit retention. HQX cultivates Aristotle's classical Eudaimonia (human flourishing through purpose, virtue, and self-realization), eradicating employee cynicism at its structural root.",
-                metric: 'Sustained Inner Vitality',
-                tag: 'Aristotelian Ethics'
-              },
-              {
-                num: '02',
-                title: 'Real C-Suite DNA & Boardroom Fluency',
-                subtitle: '25+ Years at GE Capital, Barclays, ABN AMRO & HDFC Bank',
-                desc: 'HQX was founded not by theoretical life coaches, but by an executive with 25 years of global management. Our sessions speak the rigorous language of EBITDA, talent retention, executive succession, and quarterly accountability.',
-                metric: 'Fortune Executive Credibility',
-                tag: 'Global Leadership'
-              },
-              {
-                num: '03',
-                title: 'Measurable Enterprise ROI',
-                subtitle: 'Quantified Behavioral Blueprints & Proven Financial Uplift',
-                desc: 'We believe happiness without measurement is mere wishful thinking. Our 100-day structured habit architecture delivers clear, quantified organizational ROI across productivity uplift, reduced stress absenteeism, and elevated team retention.',
-                metric: '+31% Productivity Surge',
-                tag: 'Evidence-Based ROI'
-              },
-              {
-                num: '04',
-                title: 'Proprietary 5-Pillar Holistic Architecture',
-                subtitle: 'Integrated Ecosystem: Mental, Emotional, Physical, Financial & Values',
-                desc: 'Human beings are complex ecosystems. A weakness in financial anxiety or emotional poise drags down physical vitality and leadership capacity. Our 5-Pillar framework treats the whole executive, creating compounding positive feedback loops.',
-                metric: '360° Compounding Impact',
-                tag: 'Systemic Framework'
-              }
-            ].map((pillar, idx) => (
+            {fourPillars.map((pillar, idx) => (
               <div 
                 key={idx}
                 className="group py-8 sm:py-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-12 hover:bg-hq-gray/30 -mx-4 sm:-mx-6 px-4 sm:px-6 transition-colors duration-300"
@@ -715,8 +717,10 @@ export default function WhyHQX() {
 
         </div>
       </section>
+      )}
 
       {/* HOW HQX COMPARES (FULL BG BLACK - FIT TO SCREEN WITHOUT VERTICAL SCROLL) */}
+      {comparisonSec?.is_visible !== false && (
       <section className="min-h-[100svh] lg:h-screen lg:min-h-[600px] lg:max-h-[1080px] bg-black text-white border-b border-white/10 relative overflow-hidden flex flex-col justify-center py-6 sm:py-8 lg:py-8">
         {/* Subtle Ambient Radial Highlight */}
         <div className="absolute top-1/2 left-1/3 -translate-y-1/2 w-[700px] h-[700px] bg-[#FFCE00]/[0.02] rounded-full blur-[160px] pointer-events-none" />
@@ -727,12 +731,12 @@ export default function WhyHQX() {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 pb-4 sm:pb-5 lg:pb-6 border-b border-white/10">
             <div>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-tight text-white leading-[1.08]">
-                How HQX™ <br />
-                <span className="text-white/60 font-light">Compares</span>
+                {comparisonSec?.title || 'How HQX™'} <br />
+                <span className="text-white/60 font-light">{comparisonSec?.subtitle || 'Compares'}</span>
               </h2>
             </div>
             <p className="font-body text-xs sm:text-sm lg:text-[14.5px] text-white/70 max-w-md font-normal leading-relaxed lg:pb-1">
-              Why traditional corporate wellness efforts fail to move organizational needles, and how our eudaimonic architecture delivers compounding bottom-line value.
+              {comparisonSec?.body_text || 'Why traditional corporate wellness efforts fail to move organizational needles, and how our eudaimonic architecture delivers compounding bottom-line value.'}
             </p>
           </div>
 
@@ -763,63 +767,14 @@ export default function WhyHQX() {
 
               {/* Table Body Rows */}
               <div className="divide-y divide-white/[0.06] relative z-10">
-                {[
-                  { 
-                    feature: 'Stress resilience & foundational vitality', 
-                    hqx: true, 
-                    traditional: true, 
-                    apps: true 
-                  },
-                  { 
-                    feature: 'Aristotelian Eudaimonia & deep purpose alignment', 
-                    hqx: true, 
-                    traditional: false, 
-                    apps: false 
-                  },
-                  { 
-                    feature: '100-day neuroplastic habit rewiring architecture', 
-                    hqx: true, 
-                    traditional: false, 
-                    apps: false 
-                  },
-                  { 
-                    feature: 'Direct C-Suite engagement & boardroom alignment', 
-                    hqx: true, 
-                    traditional: false, 
-                    apps: false 
-                  },
-                  { 
-                    feature: 'Proprietary 360° 5-pillar ecosystem (Mental to Financial)', 
-                    hqx: true, 
-                    traditional: true, 
-                    apps: false 
-                  },
-                  { 
-                    feature: 'World-class faculty (Olympians, C-Suite, Ivy League)', 
-                    hqx: true, 
-                    traditional: false, 
-                    apps: false 
-                  },
-                  { 
-                    feature: 'Quantified EBITDA & hard enterprise ROI attribution', 
-                    hqx: true, 
-                    traditional: false, 
-                    apps: false 
-                  },
-                  { 
-                    feature: 'Sustainable antifragile culture (Zero employee cynicism)', 
-                    hqx: true, 
-                    traditional: false, 
-                    apps: false 
-                  }
-                ].map((row, idx) => (
+                {comparisonRows.map((row, idx) => (
                   <div 
                     key={idx}
                     className="grid grid-cols-12 items-center py-2 sm:py-2.5"
                   >
                     {/* Feature Name */}
                     <div className="col-span-5 pr-4 text-xs sm:text-sm font-body text-white/90 font-light leading-snug">
-                      {row.feature}
+                      {row.feature || row.title}
                     </div>
 
                     {/* HQX Status (Solid Yellow Dot with Subtle Glow) */}
@@ -857,8 +812,10 @@ export default function WhyHQX() {
 
         </div>
       </section>
+      )}
 
       {/* INDUSTRIES & ACADEMIC INSTITUTIONS IMPACTED - SCROLL-DRIVEN SEQUENTIAL DETAIL CARDS (FIT TO SCREEN) */}
+      {impactedSec?.is_visible !== false && (
       <section 
         ref={industriesContainerRef}
         className="relative h-[250vh] sm:h-[280vh] bg-[#FAF8F5] border-b border-black/10"
@@ -871,8 +828,8 @@ export default function WhyHQX() {
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-black/10">
               <div>
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#0A0A0A] leading-[1.1]">
-                  Industries & Academic <br />
-                  <span className="text-[#666666] font-light">Institutions Impacted</span>
+                  {impactedSec?.title || 'Industries & Academic'} <br />
+                  <span className="text-[#666666] font-light">{impactedSec?.subtitle || 'Institutions Impacted'}</span>
                 </h2>
               </div>
               
@@ -992,6 +949,7 @@ export default function WhyHQX() {
           </div>
         </div>
       </section>
+      )}
 
       {/* NATIONWIDE & GLOBAL FOOTPRINT - DOTTED MATRIX WORLD MAP (UPLOADED SPEC) */}
       <GlobalFootprintMapSection />

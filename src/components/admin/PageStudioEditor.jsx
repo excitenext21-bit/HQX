@@ -197,13 +197,20 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
       alert('Connect Hostinger MySQL + PHP API first to upload files.');
       return;
     }
-    const key = target.type === 'hero' ? 'hero' : target.key;
+    const key =
+      target.type === 'hero'
+        ? 'hero'
+        : target.type === 'sectionItem'
+        ? `${target.key}-${target.itemIdx}`
+        : target.key;
     setUploadingKey(key);
     try {
       const item = await uploadMedia(file, target.type === 'hero' ? 'hero' : 'general');
       if (item?.file_url) {
         if (target.type === 'hero') {
           setHeroForm((prev) => ({ ...prev, media_url: item.file_url }));
+        } else if (target.type === 'sectionItem') {
+          updateSectionItem(target.key, target.itemIdx, 'image', item.file_url);
         } else {
           updateSectionField(target.key, 'image_url', item.file_url);
         }
@@ -691,21 +698,174 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                       <Trash2 className="w-3.5 h-3.5" />
                                     </button>
                                   </div>
-                                  <input
-                                    type="text"
-                                    value={item.title || ''}
-                                    onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
-                                    placeholder="Row Title"
-                                    className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
-                                  />
-                                  {!secDef.singleLineItem && (
-                                    <textarea
-                                      rows={2}
-                                      value={item.desc || ''}
-                                      onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'desc', e.target.value)}
-                                      placeholder="Row Description"
-                                      className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
-                                    />
+                                  {secDef.hasValueField ? (
+                                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                      <input
+                                        type="text"
+                                        value={item.value || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'value', e.target.value)}
+                                        placeholder="Value (e.g. +31%)"
+                                        className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-400 font-bold outline-none focus:border-white/30"
+                                      />
+                                      <input
+                                        type="text"
+                                        value={item.title || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                        placeholder="Label"
+                                        className="sm:col-span-2 bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                      />
+                                    </div>
+                                  ) : secDef.hasPillarFields ? (
+                                    <div className="space-y-2">
+                                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <input
+                                          type="text"
+                                          value={item.tag || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'tag', e.target.value)}
+                                          placeholder="Category Tag"
+                                          className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 outline-none focus:border-white/30"
+                                        />
+                                        <input
+                                          type="text"
+                                          value={item.metric || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'metric', e.target.value)}
+                                          placeholder="Metric Pill"
+                                          className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                        />
+                                      </div>
+                                      <input
+                                        type="text"
+                                        value={item.title || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                        placeholder="Pillar Title"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                      />
+                                      <textarea
+                                        rows={3}
+                                        value={item.desc || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'desc', e.target.value)}
+                                        placeholder="Pillar Description"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                      />
+                                    </div>
+                                  ) : secDef.hasComparisonCols ? (
+                                    <div className="space-y-2">
+                                      <input
+                                        type="text"
+                                        value={item.title || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                        placeholder="Comparison Criteria"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                      />
+                                      <div className="flex flex-wrap gap-4 pt-1 text-[11px] text-white/75">
+                                        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                          <input
+                                            type="checkbox"
+                                            checked={Boolean(item.hqx)}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'hqx', e.target.checked)}
+                                          />
+                                          <span className="text-amber-300 font-semibold">HQX™</span>
+                                        </label>
+                                        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                          <input
+                                            type="checkbox"
+                                            checked={Boolean(item.traditional)}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'traditional', e.target.checked)}
+                                          />
+                                          <span>Leading Corporate Wellness</span>
+                                        </label>
+                                        <label className="inline-flex items-center gap-1.5 cursor-pointer">
+                                          <input
+                                            type="checkbox"
+                                            checked={Boolean(item.apps)}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'apps', e.target.checked)}
+                                          />
+                                          <span>All-in-One Apps & Perks</span>
+                                        </label>
+                                      </div>
+                                    </div>
+                                  ) : secDef.hasIndustryFields ? (
+                                    <div className="space-y-2.5">
+                                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                        <input
+                                          type="text"
+                                          value={item.title || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                          placeholder="Industry Title"
+                                          className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                        />
+                                        <input
+                                          type="text"
+                                          value={item.metric || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'metric', e.target.value)}
+                                          placeholder="Impact Metric"
+                                          className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                        />
+                                      </div>
+                                      <div className="flex flex-wrap gap-2">
+                                        <input
+                                          type="text"
+                                          value={item.image || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'image', e.target.value)}
+                                          placeholder="/images/... or /uploads/..."
+                                          className="flex-1 min-w-[200px] bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-mono outline-none"
+                                        />
+                                        <label className="cursor-pointer px-3 py-1.5 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                          <Upload className="w-3.5 h-3.5" />
+                                          <span>{uploadingKey === `${secDef.key}-${itemIdx}` ? 'Uploading...' : 'Upload'}</span>
+                                          <input
+                                            type="file"
+                                            className="hidden"
+                                            accept="image/*,.svg"
+                                            onChange={(e) => handleDirectUpload(e, { type: 'sectionItem', key: secDef.key, itemIdx })}
+                                          />
+                                        </label>
+                                        <button
+                                          type="button"
+                                          onClick={() => setPickerTarget({ type: 'sectionItem', key: secDef.key, itemIdx })}
+                                          className="px-3 py-1.5 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                                        >
+                                          <ImageIcon className="w-3.5 h-3.5" />
+                                          <span>Library</span>
+                                        </button>
+                                      </div>
+                                      {item.image && (
+                                        <img src={item.image} alt={item.title || 'Industry'} className="h-24 rounded-lg object-cover border border-white/10" />
+                                      )}
+                                      <textarea
+                                        rows={3}
+                                        value={item.whatWeDid || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'whatWeDid', e.target.value)}
+                                        placeholder="What We Did"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                      />
+                                      <textarea
+                                        rows={3}
+                                        value={item.howItWasImpactful || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'howItWasImpactful', e.target.value)}
+                                        placeholder="How It Was Impactful"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                      />
+                                    </div>
+                                  ) : (
+                                    <>
+                                      <input
+                                        type="text"
+                                        value={item.title || ''}
+                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                        placeholder="Row Title"
+                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                      />
+                                      {!secDef.singleLineItem && (
+                                        <textarea
+                                          rows={2}
+                                          value={item.desc || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'desc', e.target.value)}
+                                          placeholder="Row Description"
+                                          className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                        />
+                                      )}
+                                    </>
                                   )}
                                 </div>
                               ))}
@@ -763,6 +923,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
           if (!pickerTarget) return;
           if (pickerTarget.type === 'hero') {
             setHeroForm((prev) => ({ ...prev, media_url: url }));
+          } else if (pickerTarget.type === 'sectionItem') {
+            updateSectionItem(pickerTarget.key, pickerTarget.itemIdx, 'image', url);
           } else {
             updateSectionField(pickerTarget.key, 'image_url', url);
           }
