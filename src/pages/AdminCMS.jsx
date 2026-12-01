@@ -40,6 +40,8 @@ import MediaLibraryPanel from '../components/admin/MediaLibraryPanel';
 import IconsManagerPanel from '../components/admin/IconsManagerPanel';
 import ContactSocialPanel from '../components/admin/ContactSocialPanel';
 import EnquiriesInboxPanel from '../components/admin/EnquiriesInboxPanel';
+import PageStudioEditor from '../components/admin/PageStudioEditor';
+import { HQX_PAGE_STUDIOS } from '../data/pageSchemas';
 
 export default function AdminCMS() {
   const {
@@ -57,9 +59,10 @@ export default function AdminCMS() {
   } = useData();
 
   const [activeTab, setActiveTab] = useState('dashboard');
+  const [studioPageSlug, setStudioPageSlug] = useState('home');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openGroups, setOpenGroups] = useState({ overview: true, content: true, tools: true });
+  const [openGroups, setOpenGroups] = useState({ overview: true, pages: true, content: true, tools: true });
   const [globalSearch, setGlobalSearch] = useState('');
   const searchInputRef = useRef(null);
 
@@ -223,10 +226,21 @@ export default function AdminCMS() {
       label: 'Overview',
       items: [
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+        { id: 'page-studio', label: 'Page Studio (All 15)', icon: Layers },
         { id: 'heroes', label: 'Hero Sections', icon: Layout },
-        { id: 'contents', label: 'Page Contents', count: pageContents.length, icon: Layers },
+        { id: 'contents', label: 'All Sections Grid', count: pageContents.length, icon: Layers },
         { id: 'icons', label: 'Page Icons', count: pageIcons.length, icon: Sparkles }
       ]
+    },
+    {
+      key: 'pages',
+      label: 'Pages Studio',
+      items: HQX_PAGE_STUDIOS.map((p) => ({
+        id: `studio:${p.slug}`,
+        label: p.label,
+        count: p.sections.length + 1,
+        icon: FileText
+      }))
     },
     {
       key: 'content',
@@ -255,7 +269,12 @@ export default function AdminCMS() {
   const currentNav = allNavItems.find((i) => i.id === activeTab) || allNavItems[0];
 
   const handleSelectTab = (id) => {
-    setActiveTab(id);
+    if (id.startsWith('studio:')) {
+      setStudioPageSlug(id.replace('studio:', ''));
+      setActiveTab('page-studio');
+    } else {
+      setActiveTab(id);
+    }
     setMobileMenuOpen(false);
   };
 
@@ -329,7 +348,9 @@ export default function AdminCMS() {
                     <div className="space-y-0.5">
                       {group.items.map((item) => {
                         const Icon = item.icon;
-                        const active = activeTab === item.id;
+                        const active = item.id.startsWith('studio:')
+                          ? activeTab === 'page-studio' && studioPageSlug === item.id.replace('studio:', '')
+                          : activeTab === item.id;
                         return (
                           <button
                             key={item.id}
@@ -518,6 +539,12 @@ export default function AdminCMS() {
         {/* MAIN CANVAS */}
         <div className="flex-1 p-5 sm:p-8 max-w-7xl w-full mx-auto">
           {activeTab === 'dashboard' && <AdminDashboardPanel onNavigate={handleSelectTab} />}
+          {activeTab === 'page-studio' && (
+            <PageStudioEditor
+              initialSlug={studioPageSlug}
+              onBack={() => setActiveTab('dashboard')}
+            />
+          )}
           {activeTab === 'heroes' && <HeroManagerPanel />}
           {activeTab === 'contents' && <PageContentsPanel />}
           {activeTab === 'media' && <MediaLibraryPanel />}

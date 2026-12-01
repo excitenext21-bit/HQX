@@ -1,0 +1,595 @@
+import React, { useState, useEffect } from 'react';
+import {
+  ChevronDown,
+  ChevronLeft,
+  Save,
+  Upload,
+  Image as ImageIcon,
+  CheckCircle2,
+  Eye,
+  EyeOff,
+  ExternalLink,
+  Layers,
+  Globe,
+  Sparkles
+} from 'lucide-react';
+import { useData, INITIAL_PAGE_HEROES, INITIAL_PAGE_CONTENTS } from '../../context/DataContext';
+import { HQX_PAGE_STUDIOS } from '../../data/pageSchemas';
+import { MediaPickerModal } from './MediaLibraryPanel';
+
+/**
+ * Otis-style per-page Section Studio Editor:
+ * - Page selector or direct page editing
+ * - Sections | SEO tabs
+ * - Collapsible accordion per section with live Visibility toggle, inline text/image/CTA fields,
+ *   direct file upload to Hostinger /uploads/, and Media Library picker.
+ */
+export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
+  const {
+    pageHeroes,
+    pageContents,
+    savePageHero,
+    savePageContent,
+    uploadMedia,
+    apiConnected
+  } = useData();
+
+  const [selectedSlug, setSelectedSlug] = useState(initialSlug);
+  const [studioTab, setStudioTab] = useState('sections'); // 'sections' | 'seo'
+  const [collapsed, setCollapsed] = useState({ hero: false });
+  const [heroForm, setHeroForm] = useState({});
+  const [sectionForms, setSectionForms] = useState({});
+  const [seoForm, setSeoForm] = useState({ meta_title: '', meta_description: '', og_image: '' });
+  const [saving, setSaving] = useState(false);
+  const [savedBanner, setSavedBanner] = useState('');
+  const [uploadingKey, setUploadingKey] = useState('');
+  const [pickerTarget, setPickerTarget] = useState(null); // { type: 'hero' } | { type: 'section', key }
+
+  useEffect(() => {
+    setSelectedSlug(initialSlug);
+  }, [initialSlug]);
+
+  const currentStudio = HQX_PAGE_STUDIOS.find((p) => p.slug === selectedSlug) || HQX_PAGE_STUDIOS[0];
+
+  // Hydrate hero + all sections for selectedSlug
+  useEffect(() => {
+    const heroData = pageHeroes[selectedSlug] || INITIAL_PAGE_HEROES[selectedSlug] || {
+      page_slug: selectedSlug,
+      page_label: currentStudio.label,
+      eyebrow: '',
+      title: '',
+      highlight: '',
+      subtitle: '',
+      cta_primary_label: '',
+      cta_primary_link: '',
+      cta_secondary_label: '',
+      cta_secondary_link: '',
+      media_url: '',
+      media_type: 'image'
+    };
+    setHeroForm(heroData);
+
+    const map = {};
+    currentStudio.sections.forEach((secDef, idx) => {
+      const existing =
+        pageContents.find((c) => c.page_slug === selectedSlug && c.section_key === secDef.key) ||
+        INITIAL_PAGE_CONTENTS.find((c) => c.page_slug === selectedSlug && c.section_key === secDef.key);
+
+      map[secDef.key] = existing || {
+        page_slug: selectedSlug,
+        section_key: secDef.key,
+        section_label: secDef.label,
+        title: '',
+        subtitle: '',
+        body_text: '',
+        image_url: '',
+        cta_label: '',
+        cta_link: '',
+        sort_order: idx + 1,
+        is_visible: true
+      };
+    });
+    setSectionForms(map);
+
+    const seoSec = pageContents.find((c) => c.page_slug === selectedSlug && c.section_key === '_seo');
+    setSeoForm({
+      meta_title: seoSec?.title || `${currentStudio.label} — HQX Global`,
+      meta_description: seoSec?.body_text || currentStudio.description,
+      og_image: seoSec?.image_url || '/images/og-preview.jpg'
+    });
+  }, [selectedSlug, pageHeroes, pageContents]);
+
+  const toggleCollapse = (key) => {
+    setCollapsed((prev) => ({ ...prev, [key]: prev[key] === false ? true : false }));
+  };
+
+  const isCollapsed = (key) => collapsed[key] !== false;
+
+  const updateSectionField = (sectionKey, field, value) => {
+    setSectionForms((prev) => ({
+      ...prev,
+      [sectionKey]: {
+        ...(prev[sectionKey] || { page_slug: selectedSlug, section_key: sectionKey }),
+        [field]: value
+      }
+    }));
+  };
+
+  const handleDirectUpload = async (e, target) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!apiConnected) {
+      alert('Connect Hostinger MySQL + PHP API first to upload files.');
+      return;
+    }
+    const key = target.type === 'hero' ? 'hero' : target.key;
+    setUploadingKey(key);
+    try {
+      const item = await uploadMedia(file, target.type === 'hero' ? 'hero' : 'general');
+      if (item?.file_url) {
+        if (target.type === 'hero') {
+          setHeroForm((prev) => ({ ...prev, media_url: item.file_url }));
+        } else {
+          updateSectionField(target.key, 'image_url', item.file_url);
+        }
+      }
+    } catch (err) {
+      alert(err.message || 'Upload failed');
+    } finally {
+      setUploadingKey('');
+      e.target.value = '';
+    }
+  };
+
+  const handleSavePage = async () => {
+    setSaving(true);
+    try {
+      await savePageHero({ ...heroForm, page_slug: selectedSlug, page_label: currentStudio.label });
+      for (const sec of Object.values(sectionForms)) {
+        await savePageContent({ ...sec, page_slug: selectedSlug });
+      }
+      await savePageContent({
+        page_slug: selectedSlug,
+        section_key: '_seo',
+        section_label: 'SEO Metadata',
+        title: seoForm.meta_title,
+        body_text: seoForm.meta_description,
+        image_url: seoForm.og_image,
+        is_visible: true,
+        sort_order: 99
+      });
+      setSavedBanner(`Saved all sections for ${currentStudio.label}!`);
+      setTimeout(() => setSavedBanner(''), 3500);
+    } catch (err) {
+      alert(err.message || 'Failed to save page changes');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* Studio Top Bar (Otis-style) */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+        <div className="flex items-start gap-3">
+          {onBack && (
+            <button
+              type="button"
+              onClick={onBack}
+              className="mt-0.5 p-2 rounded-lg bg-[#18191D] border border-white/10 text-white/70 hover:text-white hover:border-white/25 transition-colors"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+          )}
+          <div>
+            <div className="flex flex-wrap items-center gap-2">
+              <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">
+                {currentStudio.label} Studio
+              </h2>
+              <a
+                href={currentStudio.route}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[11px] font-mono bg-white/[0.06] hover:bg-white/[0.12] text-white/75 px-2.5 py-0.5 rounded-full inline-flex items-center gap-1"
+              >
+                <span>{currentStudio.route}</span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            </div>
+            <p className="text-xs text-white/50 mt-1">{currentStudio.description}</p>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2.5">
+          {savedBanner && (
+            <span className="text-xs font-mono text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-full flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5" /> {savedBanner}
+            </span>
+          )}
+          <button
+            type="button"
+            onClick={handleSavePage}
+            disabled={saving}
+            className="bg-white text-[#111214] text-xs font-semibold px-5 py-2.5 rounded-lg hover:bg-white/90 transition-colors flex items-center gap-2 shadow-sm"
+          >
+            <Save className="w-3.5 h-3.5" />
+            <span>{saving ? 'Saving Page...' : 'Save Page Changes'}</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Page Selector Pills + Sections/SEO Sub-tabs */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        {/* Left: All 15 Pages Navigator */}
+        <div className="lg:col-span-3 bg-[#18191D] border border-white/[0.08] rounded-xl p-2.5 space-y-1 h-fit">
+          <div className="px-2.5 py-2 text-[10px] font-mono uppercase text-white/40 border-b border-white/[0.06]">
+            Website Pages ({HQX_PAGE_STUDIOS.length})
+          </div>
+          {HQX_PAGE_STUDIOS.map((p) => {
+            const active = p.slug === selectedSlug;
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                onClick={() => setSelectedSlug(p.slug)}
+                className={`w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between transition-colors ${
+                  active ? 'bg-white/[0.1] text-white font-medium' : 'text-white/60 hover:bg-white/[0.04] hover:text-white'
+                }`}
+              >
+                <span className="truncate">{p.label}</span>
+                <span className="text-[10px] font-mono text-white/35">{p.sections.length + 1}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Right: Sections / SEO Studio */}
+        <div className="lg:col-span-9 space-y-4">
+          {/* Sub-Tabs */}
+          <div className="flex items-center gap-2 bg-[#18191D] border border-white/[0.08] p-1 rounded-xl w-fit">
+            <button
+              type="button"
+              onClick={() => setStudioTab('sections')}
+              className={`px-4 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
+                studioTab === 'sections' ? 'bg-white text-[#111214]' : 'text-white/60 hover:text-white'
+              }`}
+            >
+              <Layers className="w-3.5 h-3.5" />
+              <span>Page Sections ({currentStudio.sections.length + 1})</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioTab('seo')}
+              className={`px-4 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors ${
+                studioTab === 'seo' ? 'bg-white text-[#111214]' : 'text-white/60 hover:text-white'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5" />
+              <span>SEO &amp; Social Preview</span>
+            </button>
+          </div>
+
+          {studioTab === 'sections' ? (
+            <div className="space-y-3">
+              {/* ACCORDION 0: HERO SECTION */}
+              <div className="bg-[#18191D] border border-white/[0.08] rounded-xl overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() => toggleCollapse('hero')}
+                  className="w-full px-5 py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="flex items-center gap-3 text-left">
+                    <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                    <div>
+                      <div className="text-sm font-semibold text-white">0. Hero Landing Section</div>
+                      <div className="text-[11px] text-white/45">
+                        {heroForm.title || 'Main headline'} • {heroForm.media_type || 'image'}
+                      </div>
+                    </div>
+                  </div>
+                  <ChevronDown className={`w-4 h-4 text-white/50 transition-transform ${isCollapsed('hero') ? '' : 'rotate-180'}`} />
+                </button>
+
+                {!isCollapsed('hero') && (
+                  <div className="px-5 pb-5 pt-2 border-t border-white/[0.07] space-y-4 text-xs">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Eyebrow Tagline</label>
+                        <input
+                          type="text"
+                          value={heroForm.eyebrow || ''}
+                          onChange={(e) => setHeroForm({ ...heroForm, eyebrow: e.target.value })}
+                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Media Type</label>
+                        <select
+                          value={heroForm.media_type || 'image'}
+                          onChange={(e) => setHeroForm({ ...heroForm, media_type: e.target.value })}
+                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                        >
+                          <option value="image">Image</option>
+                          <option value="video">Video (MP4)</option>
+                          <option value="canvas">Interactive 3D Canvas</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Headline</label>
+                        <input
+                          type="text"
+                          value={heroForm.title || ''}
+                          onChange={(e) => setHeroForm({ ...heroForm, title: e.target.value })}
+                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Highlighted Accent</label>
+                        <input
+                          type="text"
+                          value={heroForm.highlight || ''}
+                          onChange={(e) => setHeroForm({ ...heroForm, highlight: e.target.value })}
+                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                        />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Subtitle / Description</label>
+                      <textarea
+                        rows={3}
+                        value={heroForm.subtitle || ''}
+                        onChange={(e) => setHeroForm({ ...heroForm, subtitle: e.target.value })}
+                        className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Primary CTA Label</label>
+                        <input
+                          type="text"
+                          value={heroForm.cta_primary_label || ''}
+                          onChange={(e) => setHeroForm({ ...heroForm, cta_primary_label: e.target.value })}
+                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                        />
+                      </div>
+                      <div>
+                        <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Primary CTA Link</label>
+                        <input
+                          type="text"
+                          value={heroForm.cta_primary_link || ''}
+                          onChange={(e) => setHeroForm({ ...heroForm, cta_primary_link: e.target.value })}
+                          className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Hero Media Upload + Picker + Preview */}
+                    <div>
+                      <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Background / Image</label>
+                      <div className="flex flex-wrap gap-2">
+                        <input
+                          type="text"
+                          value={heroForm.media_url || ''}
+                          onChange={(e) => setHeroForm({ ...heroForm, media_url: e.target.value })}
+                          placeholder="/images/... or /uploads/..."
+                          className="flex-1 min-w-[200px] bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                        />
+                        <label className="cursor-pointer px-3.5 py-2 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>{uploadingKey === 'hero' ? 'Uploading...' : 'Upload'}</span>
+                          <input type="file" className="hidden" accept="image/*,video/mp4,.svg" onChange={(e) => handleDirectUpload(e, { type: 'hero' })} />
+                        </label>
+                        <button
+                          type="button"
+                          onClick={() => setPickerTarget({ type: 'hero' })}
+                          className="px-3.5 py-2 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                        >
+                          <ImageIcon className="w-3.5 h-3.5" />
+                          <span>Library</span>
+                        </button>
+                      </div>
+                      {heroForm.media_url && heroForm.media_type !== 'video' && (
+                        <img src={heroForm.media_url} alt="Hero preview" className="mt-3 h-32 rounded-lg object-cover border border-white/10" />
+                      )}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* ACCORDIONS 1..N: ALL PAGE CONTENT SECTIONS */}
+              {currentStudio.sections.map((secDef) => {
+                const sec = sectionForms[secDef.key] || {};
+                const open = !isCollapsed(secDef.key);
+                const visible = sec.is_visible !== false;
+
+                return (
+                  <div key={secDef.key} className="bg-[#18191D] border border-white/[0.08] rounded-xl overflow-hidden">
+                    <div className="px-5 py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors">
+                      <button
+                        type="button"
+                        onClick={() => toggleCollapse(secDef.key)}
+                        className="flex-1 flex items-center gap-3 text-left min-w-0"
+                      >
+                        <Layers className="w-4 h-4 text-emerald-400 shrink-0" />
+                        <div className="min-w-0">
+                          <div className="text-sm font-semibold text-white truncate">{secDef.label}</div>
+                          <div className="text-[11px] text-white/45 truncate">
+                            {sec.title || 'Click to configure section'}
+                          </div>
+                        </div>
+                      </button>
+
+                      <div className="flex items-center gap-3 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => updateSectionField(secDef.key, 'is_visible', !visible)}
+                          className={`text-[10px] font-mono uppercase px-2.5 py-1 rounded-full flex items-center gap-1 border ${
+                            visible
+                              ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                              : 'bg-red-500/10 text-red-300 border-red-500/25'
+                          }`}
+                        >
+                          {visible ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                          <span>{visible ? 'Visible' : 'Hidden'}</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toggleCollapse(secDef.key)}
+                          className="p-1 text-white/50 hover:text-white"
+                        >
+                          <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} />
+                        </button>
+                      </div>
+                    </div>
+
+                    {open && (
+                      <div className="px-5 pb-5 pt-3 border-t border-white/[0.07] space-y-4 text-xs">
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Title</label>
+                            <input
+                              type="text"
+                              value={sec.title || ''}
+                              onChange={(e) => updateSectionField(secDef.key, 'title', e.target.value)}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Subtitle / Accent</label>
+                            <input
+                              type="text"
+                              value={sec.subtitle || ''}
+                              onChange={(e) => updateSectionField(secDef.key, 'subtitle', e.target.value)}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                        </div>
+
+                        <div>
+                          <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Body Copy</label>
+                          <textarea
+                            rows={3}
+                            value={sec.body_text || ''}
+                            onChange={(e) => updateSectionField(secDef.key, 'body_text', e.target.value)}
+                            className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                          />
+                        </div>
+
+                        {secDef.hasCta && (
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                              <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">CTA Button Label</label>
+                              <input
+                                type="text"
+                                value={sec.cta_label || ''}
+                                onChange={(e) => updateSectionField(secDef.key, 'cta_label', e.target.value)}
+                                className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                              />
+                            </div>
+                            <div>
+                              <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">CTA Link</label>
+                              <input
+                                type="text"
+                                value={sec.cta_link || ''}
+                                onChange={(e) => updateSectionField(secDef.key, 'cta_link', e.target.value)}
+                                className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                              />
+                            </div>
+                          </div>
+                        )}
+
+                        {secDef.hasImage && (
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Image</label>
+                            <div className="flex flex-wrap gap-2">
+                              <input
+                                type="text"
+                                value={sec.image_url || ''}
+                                onChange={(e) => updateSectionField(secDef.key, 'image_url', e.target.value)}
+                                placeholder="/images/... or /uploads/..."
+                                className="flex-1 min-w-[200px] bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                              />
+                              <label className="cursor-pointer px-3.5 py-2 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                <Upload className="w-3.5 h-3.5" />
+                                <span>{uploadingKey === secDef.key ? 'Uploading...' : 'Upload'}</span>
+                                <input type="file" className="hidden" accept="image/*,.svg" onChange={(e) => handleDirectUpload(e, { type: 'section', key: secDef.key })} />
+                              </label>
+                              <button
+                                type="button"
+                                onClick={() => setPickerTarget({ type: 'section', key: secDef.key })}
+                                className="px-3.5 py-2 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                              >
+                                <ImageIcon className="w-3.5 h-3.5" />
+                                <span>Library</span>
+                              </button>
+                            </div>
+                            {sec.image_url && (
+                              <img src={sec.image_url} alt={sec.title || secDef.label} className="mt-3 h-32 rounded-lg object-cover border border-white/10" />
+                            )}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            /* SEO TAB */
+            <div className="bg-[#18191D] border border-white/[0.08] rounded-xl p-6 space-y-4 text-xs">
+              <div>
+                <h3 className="text-sm font-semibold text-white">SEO &amp; Open Graph Metadata</h3>
+                <p className="text-[11px] text-white/45 mt-0.5">Configure search title, meta description, and social share preview for {currentStudio.label}.</p>
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Meta Title</label>
+                <input
+                  type="text"
+                  value={seoForm.meta_title}
+                  onChange={(e) => setSeoForm({ ...seoForm, meta_title: e.target.value })}
+                  className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Meta Description</label>
+                <textarea
+                  rows={3}
+                  value={seoForm.meta_description}
+                  onChange={(e) => setSeoForm({ ...seoForm, meta_description: e.target.value })}
+                  className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                />
+              </div>
+              <div>
+                <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">OG Share Image URL</label>
+                <input
+                  type="text"
+                  value={seoForm.og_image}
+                  onChange={(e) => setSeoForm({ ...seoForm, og_image: e.target.value })}
+                  className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <MediaPickerModal
+        isOpen={Boolean(pickerTarget)}
+        onClose={() => setPickerTarget(null)}
+        onSelect={(url) => {
+          if (!pickerTarget) return;
+          if (pickerTarget.type === 'hero') {
+            setHeroForm((prev) => ({ ...prev, media_url: url }));
+          } else {
+            updateSectionField(pickerTarget.key, 'image_url', url);
+          }
+        }}
+      />
+    </div>
+  );
+}

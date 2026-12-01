@@ -1016,7 +1016,7 @@ export const INITIAL_PAGE_HEROES = {
     cta_primary_link: '/contact',
     cta_secondary_label: 'Watch Keynotes',
     cta_secondary_link: '/keynotes',
-    media_url: '/manny-hero.jpg',
+    media_url: '/images/hero_showcase/founder_hero_keynote_speaking.jpg',
     media_type: 'image'
   },
   'why-hqx': {
@@ -1510,12 +1510,12 @@ export function DataProvider({ children }) {
   });
 
   const [pageHeroes, setPageHeroes] = useState(() => {
-    const saved = localStorage.getItem('hqx_page_heroes_v1');
+    const saved = localStorage.getItem('hqx_page_heroes_v2');
     return saved ? { ...INITIAL_PAGE_HEROES, ...JSON.parse(saved) } : INITIAL_PAGE_HEROES;
   });
 
   const [pageContents, setPageContents] = useState(() => {
-    const saved = localStorage.getItem('hqx_page_contents_v1');
+    const saved = localStorage.getItem('hqx_page_contents_v2');
     return saved ? JSON.parse(saved) : INITIAL_PAGE_CONTENTS;
   });
 
@@ -1627,11 +1627,11 @@ export function DataProvider({ children }) {
   }, [siteSettings]);
 
   useEffect(() => {
-    localStorage.setItem('hqx_page_heroes_v1', JSON.stringify(pageHeroes));
+    localStorage.setItem('hqx_page_heroes_v2', JSON.stringify(pageHeroes));
   }, [pageHeroes]);
 
   useEffect(() => {
-    localStorage.setItem('hqx_page_contents_v1', JSON.stringify(pageContents));
+    localStorage.setItem('hqx_page_contents_v2', JSON.stringify(pageContents));
   }, [pageContents]);
 
   useEffect(() => {

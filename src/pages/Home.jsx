@@ -133,6 +133,8 @@ export default function Home() {
 
   const homeHero = getPageHero('home');
   const credentialsSec = getPageSection('home', 'credentials_card');
+  const reasonsSec = getPageSection('home', 'reasons_header');
+  const worklifeSec = getPageSection('home', 'worklife_horizon');
 
   // Theme Icons mapping for The 10 Key Themes
   const themeIcons = {
@@ -981,18 +983,19 @@ export default function Home() {
       </section>
 
       {/* 3. 4 REASONS WHY MANNY WILL MAKE YOUR EMPLOYEE PRODUCTIVE */}
+      {reasonsSec?.is_visible !== false && (
       <section id="reasons-section" className="section-reveal py-20 sm:py-24 bg-hq-white dark:bg-[#07080B] border-b border-hq-black/10 dark:border-white/10 relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Section Header - Zero bottom margin to remove excessive vertical gap */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-8 mb-0 pb-6 border-b border-hq-black/15 dark:border-white/15">
             <div className="max-w-3xl">
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-hq-black dark:text-white leading-[1.1]">
-                4 reason why Manny will make your Employee Productive
+                {reasonsSec?.title || '4 reason why Manny will make your Employee Productive'}
               </h2>
             </div>
             <div className="lg:text-right">
               <p className="font-serif italic text-2xl md:text-3xl text-hq-black/85 dark:text-white/85 leading-tight">
-                "Hands-on. Immersive. <br className="hidden lg:inline" />Experiential. Disciplined."
+                {reasonsSec?.subtitle || '"Hands-on. Immersive. Experiential. Disciplined."'}
               </p>
             </div>
           </div>
@@ -1046,14 +1049,16 @@ export default function Home() {
               }}
               className="font-display font-semibold uppercase tracking-wider text-hq-black dark:text-white hover:text-hq-yellow transition-colors flex items-center gap-1.5"
             >
-              <span>Explore The 5-Pillar Ethos Model</span>
+              <span>{reasonsSec?.cta_label || 'Explore The 5-Pillar Ethos Model'}</span>
               <LongArrow />
             </Link>
           </div>
         </div>
       </section>
+      )}
 
       {/* 4. BALANCE WITHIN WORKLIFE (AESTHETIC ARCHED HORIZON SECTION - FIT TO SCREEN & BOTTOM ATTACHED) */}
+      {worklifeSec?.is_visible !== false && (
       <section id="worklife-section" className="section-reveal relative bg-[#000000] text-hq-white lg:min-h-[660px] lg:h-screen flex flex-col justify-between gap-6 sm:gap-8 lg:gap-0 pt-12 sm:pt-16 md:pt-20 pb-0 overflow-hidden border-b border-white/10 ">
         {/* Subtle Ambient Background Gradients */}
         <div className="absolute inset-0 pointer-events-none">
@@ -1064,10 +1069,10 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full text-center relative z-10 pt-2 sm:pt-4">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[44px] font-semibold tracking-tight text-white mb-4 sm:mb-5">
-              BALANCE WITHIN WORKLIFE
+              {worklifeSec?.title || 'BALANCE WITHIN WORKLIFE'}
             </h2>
             <p className="font-body text-xs sm:text-sm md:text-base text-white/70 max-w-3xl mx-auto font-light leading-relaxed">
-              Perpetual employee evolution is a comprehensive notion that acknowledges the interrelation between various facets of an employee's life within a corporate setting. Here are pivotal elements contributing to employee well-being:
+              {worklifeSec?.body_text || "Perpetual employee evolution is a comprehensive notion that acknowledges the interrelation between various facets of an employee's life within a corporate setting. Here are pivotal elements contributing to employee well-being:"}
             </p>
           </div>
         </div>
@@ -1184,6 +1189,7 @@ export default function Home() {
           <div className="absolute inset-x-0 bottom-0 h-[1.5px] bg-gradient-to-r from-transparent via-hq-yellow/60 to-transparent pointer-events-none"></div>
         </div>
       </section>
+      )}
 
 
       {/* 5. THE 12 KEY THEMES (FIT-TO-SCREEN WITH 2-THEME SCROLL / NEXT-PREV ARROWS) */}
