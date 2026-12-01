@@ -27,6 +27,18 @@ export default defineConfig({
   },
   server: {
     port: 3000,
-    open: false
+    open: false,
+    proxy: {
+      '/api': {
+        target: 'https://happinesssamurai.com',
+        changeOrigin: true,
+        secure: true
+      },
+      '/uploads': {
+        target: 'https://happinesssamurai.com',
+        changeOrigin: true,
+        secure: true
+      }
+    }
   }
 });

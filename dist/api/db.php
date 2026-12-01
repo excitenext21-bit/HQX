@@ -3,8 +3,17 @@
  * Shared DB Connection & Auth Helpers for HQX Admin CMS
  */
 
-$configPath = __DIR__ . '/config.php';
-$config = file_exists($configPath) ? require $configPath : null;
+$configPaths = [
+    __DIR__ . '/config.php',
+    dirname(__DIR__, 2) . '/hqx_config.php',
+];
+$config = null;
+foreach ($configPaths as $path) {
+    if (file_exists($path)) {
+        $config = require $path;
+        break;
+    }
+}
 
 $corsOrigin = is_array($config) && !empty($config['cors_origin']) ? $config['cors_origin'] : '*';
 header('Content-Type: application/json; charset=utf-8');
