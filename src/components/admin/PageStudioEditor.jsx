@@ -11,7 +11,9 @@ import {
   ExternalLink,
   Layers,
   Globe,
-  Sparkles
+  Sparkles,
+  Plus,
+  Trash2
 } from 'lucide-react';
 import { useData, INITIAL_PAGE_HEROES, INITIAL_PAGE_CONTENTS } from '../../context/DataContext';
 import { HQX_PAGE_STUDIOS } from '../../data/pageSchemas';
@@ -75,19 +77,28 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
         pageContents.find((c) => c.page_slug === selectedSlug && c.section_key === secDef.key) ||
         INITIAL_PAGE_CONTENTS.find((c) => c.page_slug === selectedSlug && c.section_key === secDef.key);
 
-      map[secDef.key] = existing || {
-        page_slug: selectedSlug,
-        section_key: secDef.key,
-        section_label: secDef.label,
-        title: '',
-        subtitle: '',
-        body_text: '',
-        image_url: '',
-        cta_label: '',
-        cta_link: '',
-        sort_order: idx + 1,
-        is_visible: true
-      };
+      map[secDef.key] = existing
+        ? {
+            ...existing,
+            extra_json: {
+              ...(existing.extra_json || {}),
+              ...(secDef.hasItems && !existing.extra_json?.items ? { items: secDef.defaultItems || [] } : {})
+            }
+          }
+        : {
+            page_slug: selectedSlug,
+            section_key: secDef.key,
+            section_label: secDef.label,
+            title: '',
+            subtitle: '',
+            body_text: '',
+            image_url: '',
+            cta_label: '',
+            cta_link: '',
+            extra_json: secDef.hasItems ? { items: secDef.defaultItems || [] } : null,
+            sort_order: idx + 1,
+            is_visible: true
+          };
     });
     setSectionForms(map);
 
@@ -113,6 +124,49 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
         [field]: value
       }
     }));
+  };
+
+  const updateSectionItem = (sectionKey, itemIdx, field, value) => {
+    setSectionForms((prev) => {
+      const sec = prev[sectionKey] || {};
+      const items = [...(sec.extra_json?.items || [])];
+      items[itemIdx] = { ...items[itemIdx], [field]: value };
+      return {
+        ...prev,
+        [sectionKey]: {
+          ...sec,
+          extra_json: { ...(sec.extra_json || {}), items }
+        }
+      };
+    });
+  };
+
+  const addSectionItem = (sectionKey) => {
+    setSectionForms((prev) => {
+      const sec = prev[sectionKey] || {};
+      const items = [...(sec.extra_json?.items || []), { title: 'New Item', desc: 'Add description here.' }];
+      return {
+        ...prev,
+        [sectionKey]: {
+          ...sec,
+          extra_json: { ...(sec.extra_json || {}), items }
+        }
+      };
+    });
+  };
+
+  const removeSectionItem = (sectionKey, itemIdx) => {
+    setSectionForms((prev) => {
+      const sec = prev[sectionKey] || {};
+      const items = (sec.extra_json?.items || []).filter((_, i) => i !== itemIdx);
+      return {
+        ...prev,
+        [sectionKey]: {
+          ...sec,
+          extra_json: { ...(sec.extra_json || {}), items }
+        }
+      };
+    });
   };
 
   const handleDirectUpload = async (e, target) => {
@@ -531,6 +585,58 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                             {sec.image_url && (
                               <img src={sec.image_url} alt={sec.title || secDef.label} className="mt-3 h-32 rounded-lg object-cover border border-white/10" />
                             )}
+                          </div>
+                        )}
+
+                        {secDef.hasItems && (
+                          <div className="pt-3 border-t border-white/[0.07] space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-[10px] uppercase text-white/55">
+                                {secDef.itemsLabel || 'Section Items'} ({(sec.extra_json?.items || []).length})
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => addSectionItem(secDef.key)}
+                                className="px-2.5 py-1 bg-white/[0.08] hover:bg-white/[0.15] text-white rounded-lg text-[11px] font-medium flex items-center gap-1"
+                              >
+                                <Plus className="w-3 h-3" />
+                                <span>Add Row</span>
+                              </button>
+                            </div>
+
+                            <div className="space-y-2.5">
+                              {(sec.extra_json?.items || []).map((item, itemIdx) => (
+                                <div key={itemIdx} className="bg-[#111214] border border-white/[0.08] rounded-xl p-3.5 space-y-2">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="font-mono text-[10px] text-amber-400 font-bold">
+                                      {String(itemIdx + 1).padStart(2, '0')}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => removeSectionItem(secDef.key, itemIdx)}
+                                      className="p-1 text-red-400 hover:bg-red-500/10 rounded"
+                                      title="Remove row"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                  <input
+                                    type="text"
+                                    value={item.title || ''}
+                                    onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                    placeholder="Row Title"
+                                    className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                  />
+                                  <textarea
+                                    rows={2}
+                                    value={item.desc || ''}
+                                    onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'desc', e.target.value)}
+                                    placeholder="Row Description"
+                                    className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                  />
+                                </div>
+                              ))}
+                            </div>
                           </div>
                         )}
                       </div>

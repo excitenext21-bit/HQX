@@ -1,3 +1,5 @@
+import { WELLBEING_INVESTMENT_PILLARS, KEY_THEMES } from '../context/DataContext';
+
 /**
  * Per-Page Section Registry for HQX Page Studio (Otis-style section-by-section editor).
  * Every individual page lists its Hero + all content sections so admins can expand,
@@ -13,9 +15,25 @@ export const HQX_PAGE_STUDIOS = [
     sections: [
       { key: 'credentials_card', label: '1. Hero Right Credentials', hasImage: false, hasCta: true },
       { key: 'nsg_showcase', label: '2. NSG Warrior Showcase', hasImage: true, hasCta: false },
-      { key: 'reasons_header', label: '3. 4 Reasons Employee Productivity', hasImage: false, hasCta: true },
+      {
+        key: 'reasons_header',
+        label: '3. 4 Reasons Employee Productivity',
+        hasImage: false,
+        hasCta: true,
+        hasItems: true,
+        itemsLabel: 'Productivity Reason Rows (01–04)',
+        defaultItems: WELLBEING_INVESTMENT_PILLARS
+      },
       { key: 'worklife_horizon', label: '4. Balance Within Worklife Horizon', hasImage: false, hasCta: true },
-      { key: 'key_themes_header', label: '5. The 12 Key Themes', hasImage: false, hasCta: false },
+      {
+        key: 'key_themes_header',
+        label: '5. The 12 Key Themes',
+        hasImage: false,
+        hasCta: false,
+        hasItems: true,
+        itemsLabel: 'Key Theme Cards (12)',
+        defaultItems: KEY_THEMES
+      },
     ]
   },
   {

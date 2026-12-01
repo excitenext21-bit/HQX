@@ -1002,7 +1002,7 @@ export default function Home() {
 
           {/* Architectural 1px Line Rows (Open, Unboxed Editorial Style - Gap Removed) */}
           <div>
-            {wellbeingPillars.map((p, idx) => (
+            {(reasonsSec?.extra_json?.items?.length ? reasonsSec.extra_json.items : wellbeingPillars).map((p, idx) => (
               <div 
                 key={idx} 
                 className="group py-6 md:py-7 border-b border-hq-black/15 dark:border-white/15 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-16 hover:bg-hq-gray/40 dark:hover:bg-white/[0.02] px-4 md:px-8 -mx-4 md:-mx-8 transition-colors duration-300"
@@ -1040,7 +1040,7 @@ export default function Home() {
 
           {/* Bottom Accent Note */}
           <div className="pt-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono text-hq-black/50 dark:text-white/50">
-            <span>Clinical & Corporate Productivity Benchmarks • Page 3 Profile Integration</span>
+            <span>{reasonsSec?.body_text || 'Clinical & Corporate Productivity Benchmarks • Page 3 Profile Integration'}</span>
             <Link 
               to="#worklife-section" 
               onClick={(e) => {
