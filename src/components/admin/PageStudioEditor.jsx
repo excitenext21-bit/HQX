@@ -747,6 +747,20 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                         placeholder="Pillar Description"
                                         className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
                                       />
+                                      {secDef.hasPracticesField && (
+                                        <div>
+                                          <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">
+                                            Actionable Enterprise Protocols (1 per line)
+                                          </label>
+                                          <textarea
+                                            rows={3}
+                                            value={item.practicesText || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'practicesText', e.target.value)}
+                                            placeholder="One protocol per line..."
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                      )}
                                       {secDef.hasItemImage && (
                                         <div className="space-y-2 pt-1">
                                           <div className="flex flex-wrap gap-2">
@@ -993,6 +1007,78 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           {item.image && (
                                             <img src={item.image} alt={item.title || 'Item'} className="h-20 rounded-lg object-cover border border-white/10" />
                                           )}
+                                        </div>
+                                      )}
+                                      {secDef.hasRoiTelemetry && (
+                                        <div className="pt-2 mt-2 border-t border-white/[0.06] space-y-2.5">
+                                          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                            <div>
+                                              <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Big HUD Stat</label>
+                                              <input
+                                                type="text"
+                                                value={item.bigStat || ''}
+                                                onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'bigStat', e.target.value)}
+                                                placeholder="365 Days"
+                                                className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 font-semibold outline-none focus:border-white/30"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Yellow Box Title</label>
+                                              <input
+                                                type="text"
+                                                value={item.kpi1Label || ''}
+                                                onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'kpi1Label', e.target.value)}
+                                                placeholder="Intrinsic Alignment"
+                                                className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white outline-none focus:border-white/30"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Yellow Box Value</label>
+                                              <input
+                                                type="text"
+                                                value={item.kpi1Val || ''}
+                                                onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'kpi1Val', e.target.value)}
+                                                placeholder="+38%"
+                                                className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 font-bold outline-none focus:border-white/30"
+                                              />
+                                            </div>
+                                          </div>
+                                          <input
+                                            type="text"
+                                            value={item.kpi1Sub || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'kpi1Sub', e.target.value)}
+                                            placeholder="Yellow Box Description"
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 outline-none focus:border-white/30"
+                                          />
+                                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                            <div>
+                                              <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Dark Box Title</label>
+                                              <input
+                                                type="text"
+                                                value={item.kpi2Label || ''}
+                                                onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'kpi2Label', e.target.value)}
+                                                placeholder="Value Adoption Rate"
+                                                className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white outline-none focus:border-white/30"
+                                              />
+                                            </div>
+                                            <div>
+                                              <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">Dark Box Value</label>
+                                              <input
+                                                type="text"
+                                                value={item.kpi2Val || ''}
+                                                onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'kpi2Val', e.target.value)}
+                                                placeholder="92%"
+                                                className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-bold outline-none focus:border-white/30"
+                                              />
+                                            </div>
+                                          </div>
+                                          <input
+                                            type="text"
+                                            value={item.kpi2Sub || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'kpi2Sub', e.target.value)}
+                                            placeholder="Dark Box Description"
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 outline-none focus:border-white/30"
+                                          />
                                         </div>
                                       )}
                                     </>

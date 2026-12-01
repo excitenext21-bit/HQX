@@ -1707,11 +1707,11 @@ export const INITIAL_PAGE_CONTENTS = [
     cta_link: '',
     extra_json: {
       items: [
-        { tag: 'Cognitive Poise, Clarity & Attentional Architecture', title: 'Mental Well-Being', desc: 'Fostering deep mental tranquility and attentional hygiene. In an attention-scarce economy, mental well-being ensures executives maintain clear decision-making capacity and cognitive stamina without overwhelm.', metric: '+34% increase in strategic clarity' },
-        { tag: 'Affective Self-Regulation & Grounded Poise', title: 'Emotional Well-Being', desc: 'Leaders project their emotional weather onto the entire enterprise. Mastering affective self-regulation neutralizes panic cascades during high-stakes volatility and constructs psychological safety.', metric: '-42% drop in leadership burnout' },
-        { tag: 'Belonging, Camaraderie & Trust Networks', title: 'Social Well-Being', desc: 'Solitary achievements are fragile. High-performing cultures cultivate genuine camaraderie where team members support each other’s blindspots without corporate politics.', metric: '+28% faster cross-functional synergy' },
-        { tag: 'Circadian Pacing, Mobility & Neuro-Nutrition', title: 'Physical Well-Being', desc: 'The brain is a biological organ. Executive decisions made under chronic sleep debt and metabolic crashes are quantitatively impaired. Physical vitality forms the bedrock of all organizational output.', metric: '-31% reduction in unplanned absenteeism' },
-        { tag: 'Financial Literacy, Stewardship & Freedom', title: 'Financial Well-Being', desc: 'Financial anxiety is a silent productivity assassin across all corporate income tiers. True financial well-being is the freedom from scarcity terror and alignment with long-term legacy.', metric: '+45% higher retention of high-potential talent' }
+        { tag: 'Cognitive Poise, Clarity & Attentional Architecture', title: 'Mental Well-Being', desc: 'Fostering deep mental tranquility and attentional hygiene. In an attention-scarce economy, mental well-being ensures executives maintain clear decision-making capacity and cognitive stamina without overwhelm.', metric: '+34% increase in strategic clarity', practicesText: '90-Minute Ultradian Deep Work rhythms without distraction\nCognitive detox and contextual communication hygiene\nMindful closure rituals to eliminate intrusive workday anxiety before sleep' },
+        { tag: 'Affective Self-Regulation & Grounded Poise', title: 'Emotional Well-Being', desc: 'Leaders project their emotional weather onto the entire enterprise. Mastering affective self-regulation neutralizes panic cascades during high-stakes volatility and constructs psychological safety.', metric: '-42% drop in leadership burnout', practicesText: 'Real-time somatic emotional labelling and nervous system calming\nRadical psychological safety protocols in team post-mortems\nConstructive feedback architecture that preserves core self-worth' },
+        { tag: 'Belonging, Camaraderie & Trust Networks', title: 'Social Well-Being', desc: 'Solitary achievements are fragile. High-performing cultures cultivate genuine camaraderie where team members support each other’s blindspots without corporate politics.', metric: '+28% faster cross-functional synergy', practicesText: 'Non-transactional connection circles that break departmental silos\nCross-generational bridge-building and empathetic listening\nShared celebratory milestones transcending individual KPIs' },
+        { tag: 'Circadian Pacing, Mobility & Neuro-Nutrition', title: 'Physical Well-Being', desc: 'The brain is a biological organ. Executive decisions made under chronic sleep debt and metabolic crashes are quantitatively impaired. Physical vitality forms the bedrock of all organizational output.', metric: '-31% reduction in unplanned absenteeism', practicesText: 'Circadian light exposure and restorative sleep hygiene protocols\nDesk-side micro-mobility resets every 45 minutes to restore blood flow\nNeuro-nutrition guidelines to eliminate afternoon cognitive drops' },
+        { tag: 'Financial Literacy, Stewardship & Freedom', title: 'Financial Well-Being', desc: 'Financial anxiety is a silent productivity assassin across all corporate income tiers. True financial well-being is the freedom from scarcity terror and alignment with long-term legacy.', metric: '+45% higher retention of high-potential talent', practicesText: 'Comprehensive corporate financial literacy and equity workshops\nDemystifying wealth psychology and strategic money management\nAligning financial goals with intrinsic purpose and family legacy' }
       ]
     },
     sort_order: 2,
@@ -1780,7 +1780,15 @@ export const INITIAL_PAGE_CONTENTS = [
     cta_label: '',
     cta_link: '',
     extra_json: {
-      items: WELLBEING_INVESTMENT_PILLARS.map((p) => ({ title: p.title, desc: p.desc }))
+      items: WELLBEING_INVESTMENT_PILLARS.map((p, idx) => {
+        const telemetryDefaults = [
+          { bigStat: '365 Days', kpi1Label: 'Intrinsic Alignment', kpi1Sub: 'Personal values translated into daily corporate execution metrics.', kpi1Val: '+38%', kpi2Label: 'Value Adoption Rate', kpi2Sub: 'Sustained cultural buy-in benchmark across executive cohorts.', kpi2Val: '92%' },
+          { bigStat: '3.2× ROI', kpi1Label: 'Productivity Lift', kpi1Sub: 'Deep-work cognitive output increase across participating teams.', kpi1Val: '109%', kpi2Label: 'Sprint Completion', kpi2Sub: 'Measured delivery consistency across global leadership sprints.', kpi2Val: '97%' },
+          { bigStat: '16 States', kpi1Label: 'Talent Retention Lift', kpi1Sub: 'Increase in retention across high-potential leadership tiers.', kpi1Val: '+45%', kpi2Label: 'Burnout Reduction', kpi2Sub: 'Measurable drop in chronic executive stress biomarkers.', kpi2Val: '-42%' },
+          { bigStat: '9 Nations', kpi1Label: 'Engagement Lift', kpi1Sub: 'Voluntary, enthusiastic participation across enterprise offsites.', kpi1Val: '+64%', kpi2Label: 'Team Synergy', kpi2Sub: 'Faster cross-functional alignment and psychological safety.', kpi2Val: '+28%' }
+        ];
+        return { title: p.title, desc: p.desc, ...(telemetryDefaults[idx] || telemetryDefaults[0]) };
+      })
     },
     sort_order: 5,
     is_visible: true

@@ -135,7 +135,10 @@ export default function WellBeingEthos() {
               name: cms.title || p.name,
               tagline: cms.tag || p.tagline,
               overview: cms.desc || p.overview,
-              impact: cms.metric || p.impact
+              impact: cms.metric || p.impact,
+              practices: cms.practicesText
+                ? cms.practicesText.split('\n').map((s) => s.trim()).filter(Boolean)
+                : p.practices
             }
           : p;
       })
@@ -168,7 +171,7 @@ export default function WellBeingEthos() {
   const investmentPillars = roiSec?.extra_json?.items?.length
     ? WELLBEING_INVESTMENT_PILLARS.map((p, idx) => {
         const cms = roiSec.extra_json.items[idx];
-        return cms ? { ...p, title: cms.title || p.title, desc: cms.desc || p.desc } : p;
+        return cms ? { ...p, ...cms, title: cms.title || p.title, desc: cms.desc || p.desc } : p;
       })
     : WELLBEING_INVESTMENT_PILLARS;
 
@@ -780,7 +783,16 @@ export default function WellBeingEthos() {
                     kpi2Val: '+28%',
                   },
                 ];
-                const metric = telemetryMap[activeInvestment] || telemetryMap[0];
+                const fallbackMetric = telemetryMap[activeInvestment] || telemetryMap[0];
+                const metric = {
+                  bigStat: activeItem.bigStat || fallbackMetric.bigStat,
+                  kpi1Label: activeItem.kpi1Label || fallbackMetric.kpi1Label,
+                  kpi1Sub: activeItem.kpi1Sub || fallbackMetric.kpi1Sub,
+                  kpi1Val: activeItem.kpi1Val || fallbackMetric.kpi1Val,
+                  kpi2Label: activeItem.kpi2Label || fallbackMetric.kpi2Label,
+                  kpi2Sub: activeItem.kpi2Sub || fallbackMetric.kpi2Sub,
+                  kpi2Val: activeItem.kpi2Val || fallbackMetric.kpi2Val,
+                };
 
                 return (
                   <div
