@@ -146,7 +146,7 @@ export default function LeadershipDeepDive() {
       desc: 'Senior leadership alignment and biological vitality immersion driving cross-functional synergy.',
       icon: Sparkles,
       image: '/images/hero_showcase/manny_founder_podium.jpg',
-      imagePos: 'object-center'
+      imagePos: 'object-top'
     },
     {
       client: 'Amal Embroidery',
@@ -154,7 +154,7 @@ export default function LeadershipDeepDive() {
       desc: 'Strategic thinking and stress-mastery culture retreat fostering cohesive operational leadership.',
       icon: Compass,
       image: '/images/hero_showcase/manny_roundtable_engagement.jpg',
-      imagePos: 'object-center'
+      imagePos: 'object-top'
     },
     {
       client: 'Amana Bank',
