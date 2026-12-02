@@ -261,18 +261,6 @@ export default function AdminCMS() {
       }))
     },
     {
-      key: 'content',
-      label: 'Content & Media',
-      items: [
-        { id: 'media', label: 'Media & Images', icon: ImageIcon },
-        { id: 'team', label: 'Team Directory', count: faculty.length, icon: Users },
-        { id: 'engagements', label: 'Engagements', count: engagements.length, icon: Globe },
-        { id: 'courses', label: 'Micro Courses', count: courses.length, icon: BookOpen },
-        { id: 'podcasts', label: 'Podcasts & Press', count: podcasts.length, icon: Radio },
-        { id: 'books', label: 'Books Library', count: books.length, icon: FileText }
-      ]
-    },
-    {
       key: 'tools',
       label: 'Tools & Settings',
       items: [
