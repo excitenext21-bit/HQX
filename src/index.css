@@ -207,25 +207,33 @@ html.dark .bg-hq-yellow:focus {
 .bg-hq-yellow .animate-marquee *,
 html.dark .bg-hq-yellow .animate-marquee,
 html.dark .bg-hq-yellow .animate-marquee * {
-  color: var(--hq-black) !important;
+  color: var(--hq-black);
 }
 
 .bg-hq-yellow .marquee-partners-dot,
 html.dark .bg-hq-yellow .marquee-partners-dot {
-  color: rgba(10, 10, 10, 0.4) !important;
+  color: rgba(10, 10, 10, 0.4);
 }
 
 /* Reversed Corporate Partner Marquee - Black background, Yellow text & logos */
 .marquee-dark,
 .marquee-dark *,
+.marquee-dark .animate-marquee,
+.marquee-dark .animate-marquee *,
+.bg-hq-yellow .marquee-dark,
+.bg-hq-yellow .marquee-dark *,
 html.dark .marquee-dark,
-html.dark .marquee-dark * {
-  color: var(--hq-yellow) !important;
+html.dark .marquee-dark *,
+html.dark .bg-hq-yellow .marquee-dark,
+html.dark .bg-hq-yellow .marquee-dark * {
+  color: #FFCC00 !important;
 }
 
 .marquee-dark .marquee-partners-dot,
-html.dark .marquee-dark .marquee-partners-dot {
-  color: rgba(255, 204, 0, 0.4) !important;
+.bg-hq-yellow .marquee-dark .marquee-partners-dot,
+html.dark .marquee-dark .marquee-partners-dot,
+html.dark .bg-hq-yellow .marquee-dark .marquee-partners-dot {
+  color: rgba(255, 204, 0, 0.45) !important;
 }
 
 /* Team Member Image Radius: 3px */
