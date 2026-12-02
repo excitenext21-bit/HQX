@@ -1441,9 +1441,15 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                     <input
                                       type="text"
-                                      value={pod.youtubeId || ''}
+                                      value={
+                                        pod.youtubeId
+                                          ? pod.youtubeId.startsWith('http')
+                                            ? pod.youtubeId
+                                            : `https://www.youtube.com/watch?v=${pod.youtubeId}`
+                                          : ''
+                                      }
                                       onChange={(e) => updatePodcast(pod.id, { youtubeId: extractYouTubeId(e.target.value) })}
-                                      placeholder="YouTube URL or Video ID (e.g. gDlgkcZNI1k)"
+                                      placeholder="https://www.youtube.com/watch?v=..."
                                       className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 font-mono text-[11px] outline-none focus:border-white/30"
                                     />
                                     <input
