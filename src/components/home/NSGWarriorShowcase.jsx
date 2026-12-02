@@ -76,7 +76,7 @@ export default function NSGWarriorShowcase() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
               <div className="absolute bottom-3 left-4 right-4 sm:bottom-4 sm:left-5 text-left pointer-events-none">
                 <span className="font-mono text-[11px] sm:text-xs text-white/80 bg-black/70 backdrop-blur-md px-3 py-1 border border-white/10">
-                  National Security Guard Head Base &bull; Manesar
+                  {sec?.cta_label || 'National Security Guard Head Base • Manesar'}
                 </span>
               </div>
             </div>
@@ -85,33 +85,47 @@ export default function NSGWarriorShowcase() {
           {/* RIGHT: Minimalist Narrative Content - Starts horizontally flush with image top line */}
           <div className="lg:col-span-6 flex flex-col space-y-5">
             <div className="space-y-4 font-body text-sm sm:text-base leading-relaxed" style={{ color: '#F3F4F6' }}>
-              <p style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
-                It was an honour to lead a four-hour mental wellness (in person) workshop for the{' '}
-                <strong style={{ color: '#FFFFFF', fontWeight: 700 }}>
-                  Elite Black Cat commandos
-                </strong>{' '}
-                of the NSG at Manesar head base (plus via online for personnel stationed across the country) alongside{' '}
-                <strong style={{ color: '#FFCC00', fontWeight: 700 }}>
-                  Maj Anil Kumar, Shaurya Chakra (Retd.)
-                </strong>.
-              </p>
+              {sec?.body_text && sec.body_text.trim().length > 0 ? (
+                sec.body_text
+                  .split(/\n\s*\n/)
+                  .map((p) => p.trim())
+                  .filter(Boolean)
+                  .map((paragraph, pIdx) => (
+                    <p key={pIdx} style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
+                      {paragraph}
+                    </p>
+                  ))
+              ) : (
+                <>
+                  <p style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
+                    It was an honour to lead a four-hour mental wellness (in person) workshop for the{' '}
+                    <strong style={{ color: '#FFFFFF', fontWeight: 700 }}>
+                      Elite Black Cat commandos
+                    </strong>{' '}
+                    of the NSG at Manesar head base (plus via online for personnel stationed across the country) alongside{' '}
+                    <strong style={{ color: '#FFCC00', fontWeight: 700 }}>
+                      Maj Anil Kumar, Shaurya Chakra (Retd.)
+                    </strong>.
+                  </p>
 
-              <p style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
-                We explored how to stay composed under pressure, recover after demanding situations, and build daily habits that support mental well-being. Through{' '}
-                <strong style={{ color: '#FFFFFF', fontWeight: 700 }}>
-                  Ikigai
-                </strong>, we reflected on the sense of purpose that sustains us in service and in life.
-              </p>
+                  <p style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
+                    We explored how to stay composed under pressure, recover after demanding situations, and build daily habits that support mental well-being. Through{' '}
+                    <strong style={{ color: '#FFFFFF', fontWeight: 700 }}>
+                      Ikigai
+                    </strong>, we reflected on the sense of purpose that sustains us in service and in life.
+                  </p>
 
-              <p style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
-                As we approach the 18th anniversary of 26/11, we remember the lives lost and honour the courage of those who answered the call. Contributing to the well-being of those who serve the nation was a privilege for all of us at HQx.
-              </p>
+                  <p style={{ color: '#F3F4F6', margin: 0, lineHeight: 1.8 }}>
+                    As we approach the 18th anniversary of 26/11, we remember the lives lost and honour the courage of those who answered the call. Contributing to the well-being of those who serve the nation was a privilege for all of us at HQx.
+                  </p>
+                </>
+              )}
             </div>
 
             {/* Salutation */}
             <div className="pt-4 border-t border-white/10 flex items-center">
               <span className="font-display font-extrabold text-2xl sm:text-3xl text-hq-yellow tracking-wider flex items-center">
-                Jai Hind. <IndiaFlag />
+                {sec?.cta_link || 'Jai Hind.'} <IndiaFlag />
               </span>
             </div>
 

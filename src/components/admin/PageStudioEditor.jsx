@@ -951,8 +951,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
 
                     {open && (
                       <div className="px-5 pb-5 pt-3 border-t border-white/[0.07] space-y-4 text-xs">
-                        {!(secDef.hasValueField || secDef.hideSectionText) && (
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        {!(secDef.hideSectionText || (secDef.hasValueField && !secDef.showSectionText)) && (
+                        <div className={secDef.hideSubtitle ? '' : 'grid grid-cols-1 sm:grid-cols-2 gap-4'}>
                           <div>
                             <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Title</label>
                             <input
@@ -962,6 +962,7 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                               className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
                             />
                           </div>
+                          {!secDef.hideSubtitle && (
                           <div>
                             <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Subtitle / Accent</label>
                             <input
@@ -971,10 +972,11 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                               className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
                             />
                           </div>
+                          )}
                         </div>
                         )}
 
-                        {!(secDef.hideBodyCopy || secDef.hasValueField || secDef.hideSectionText) && (
+                        {!(secDef.hideBodyCopy || secDef.hideSectionText || (secDef.hasValueField && !secDef.showSectionText)) && (
                           <div>
                             <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Body Copy</label>
                             <textarea
@@ -989,7 +991,7 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                         {secDef.hasCta && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                              <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">CTA Button Label</label>
+                              <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">{secDef.ctaLabelText || 'CTA Button Label'}</label>
                               <input
                                 type="text"
                                 value={sec.cta_label || ''}
@@ -998,7 +1000,7 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                               />
                             </div>
                             <div>
-                              <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">CTA Link</label>
+                              <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">{secDef.ctaLinkText || 'CTA Link'}</label>
                               <input
                                 type="text"
                                 value={sec.cta_link || ''}
@@ -1498,7 +1500,7 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                     </div>
                                   ) : (
                                     <>
-                                      <div className={secDef.hasLocationField ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : ''}>
+                                      <div className={(secDef.hasLocationField || secDef.hasSubtitleField) ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : ''}>
                                         <input
                                           type="text"
                                           value={item.title || ''}
@@ -1506,12 +1508,21 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           placeholder="Row Title"
                                           className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
                                         />
+                                        {secDef.hasSubtitleField && (
+                                          <input
+                                            type="text"
+                                            value={item.subtitle || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'subtitle', e.target.value)}
+                                            placeholder={secDef.subtitlePlaceholder || 'Subtitle'}
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                          />
+                                        )}
                                         {secDef.hasLocationField && (
                                           <input
                                             type="text"
                                             value={item.location || ''}
                                             onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'location', e.target.value)}
-                                            placeholder="Location (e.g. Mumbai)"
+                                            placeholder={secDef.locationPlaceholder || 'Location (e.g. Mumbai)'}
                                             className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
                                           />
                                         )}

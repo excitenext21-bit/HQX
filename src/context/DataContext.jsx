@@ -192,7 +192,7 @@ export const TRUSTED_BRANDS = {
   ]
 };
 
-const INITIAL_FACULTY = [
+export const INITIAL_FACULTY = [
   {
     id: 'f-meera',
     name: 'Meera Chauhan',
@@ -1211,11 +1211,12 @@ export const INITIAL_PAGE_CONTENTS = [
     section_label: 'NSG Warrior Showcase',
     title: 'The Inner Strength of a Warrior',
     subtitle: 'HQx Global × National Security Guard',
-    body_text: 'It was an honour to lead a four-hour mental wellness (in person) workshop for the Elite Black Cat commandos of the NSG at Manesar head base alongside Maj Anil Kumar, Shaurya Chakra (Retd.).',
+    body_text:
+      'It was an honour to lead a four-hour mental wellness (in person) workshop for the Elite Black Cat commandos of the NSG at Manesar head base (plus via online for personnel stationed across the country) alongside Maj Anil Kumar, Shaurya Chakra (Retd.).\n\nWe explored how to stay composed under pressure, recover after demanding situations, and build daily habits that support mental well-being. Through Ikigai, we reflected on the sense of purpose that sustains us in service and in life.\n\nAs we approach the 18th anniversary of 26/11, we remember the lives lost and honour the courage of those who answered the call. Contributing to the well-being of those who serve the nation was a privilege for all of us at HQx.',
     image_url: '/images/nsg-warrior-stage.jpg',
-    cta_label: '',
-    cta_link: '',
-    sort_order: 2,
+    cta_label: 'National Security Guard Head Base • Manesar',
+    cta_link: 'Jai Hind.',
+    sort_order: 10,
     is_visible: true
   },
   {
@@ -1224,12 +1225,142 @@ export const INITIAL_PAGE_CONTENTS = [
     section_key: 'reasons_header',
     section_label: '4 Reasons Productive Section',
     title: '4 reason why Manny will make your Employee Productive',
-    subtitle: 'Hands-on. Immersive. Experiential. Disciplined.',
-    body_text: 'Employee well-being is a strategic, hands-on, immersive, and disciplined investment that enhances intrinsic motivation, increases productivity, and elevates retention.',
+    subtitle: '"Hands-on. Immersive. Experiential. Disciplined."',
+    body_text: 'Clinical & Corporate Productivity Benchmarks • Page 3 Profile Integration',
     image_url: '',
     cta_label: 'Explore The 5-Pillar Ethos Model',
     cta_link: '#worklife-section',
     sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 301,
+    page_slug: 'home',
+    section_key: 'apex_commands_marquee',
+    section_label: '2. Apex Commands & Sectors Marquee',
+    title: "Empowering India's Apex Commands & Critical Sectors",
+    subtitle: 'Healthcare • Pharma • Defence • Governance • Central Banking • Industry Apex',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 302,
+    page_slug: 'home',
+    section_key: 'worklife_horizon',
+    section_label: '4. Balance Within Worklife Horizon',
+    title: 'BALANCE WITHIN WORKLIFE',
+    subtitle: '',
+    body_text:
+      "Perpetual employee evolution is a comprehensive notion that acknowledges the interrelation between various facets of an employee's life within a corporate setting. Here are pivotal elements contributing to employee well-being:",
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 303,
+    page_slug: 'home',
+    section_key: 'key_themes_header',
+    section_label: '5. The 12 Key Themes',
+    title: '12 Key Themes',
+    subtitle: 'Systemic Well-Being',
+    body_text:
+      'Through the seamless integration of our 12 Key Themes, we cultivate executive endurance, emotional equilibrium, and measurable enterprise thriving.',
+    image_url: '',
+    cta_label: 'Book Modular Workshop Track',
+    cta_link: 'Explore Intervention Track',
+    sort_order: 5,
+    is_visible: true
+  },
+  {
+    id: 304,
+    page_slug: 'home',
+    section_key: 'team_section',
+    section_label: '6. Our Team Scroller',
+    title: 'Our Team',
+    subtitle: '',
+    body_text:
+      'World champions, Olympic medalists, Ex-CEOs, Founders, Seasoned business leaders, and renowned wellness authorities collaborating to cultivate enterprise potential.',
+    image_url: '',
+    cta_label: 'VIEW ALL',
+    cta_link: '/team',
+    sort_order: 6,
+    is_visible: true
+  },
+  {
+    id: 305,
+    page_slug: 'home',
+    section_key: 'benefits_engagement',
+    section_label: '7. Benefits of Engagement',
+    title: 'Benefits of Engagement',
+    subtitle: 'The compounding power of immersive, experiential learning.',
+    body_text: '',
+    image_url: '',
+    cta_label: 'Explore Interventions',
+    cta_link: '#key-themes-section',
+    sort_order: 7,
+    is_visible: true
+  },
+  {
+    id: 306,
+    page_slug: 'home',
+    section_key: 'footprint_section',
+    section_label: '8. Global Footprint & 3D Globe',
+    title: 'Global Footprint',
+    subtitle: '',
+    body_text: 'Nationwide presence across 16 Indian states and international executive engagements spanning 9 countries.',
+    image_url: '',
+    cta_label: 'Explore Nationwide Summits',
+    cta_link: '/keynotes',
+    sort_order: 8,
+    is_visible: true
+  },
+  {
+    id: 307,
+    page_slug: 'home',
+    section_key: 'testimonials_collage',
+    section_label: '9. Executive Testimonials Collage',
+    title: 'TESTIMONIALS',
+    subtitle: 'Reviews',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 9,
+    is_visible: true
+  },
+  {
+    id: 308,
+    page_slug: 'home',
+    section_key: 'home_podcast_section',
+    section_label: '11. HQX Podcast Spotlight',
+    title: 'HQX Podcast',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: 'View All 10 Episodes & Channels',
+    cta_link: '/podcast',
+    sort_order: 11,
+    is_visible: true
+  },
+  {
+    id: 309,
+    page_slug: 'home',
+    section_key: 'home_books_section',
+    section_label: '12. Books on Well-Being & Happiness',
+    title: 'Books on Well-Being & Happiness',
+    subtitle: '',
+    body_text:
+      'From Happiness Samurai (2020) to Happiness Habits (2025) — practical behavioral frameworks for sustained enterprise performance and personal thriving.',
+    image_url: '',
+    cta_label: 'Explore All Books',
+    cta_link: '/books',
+    sort_order: 12,
     is_visible: true
   },
   {

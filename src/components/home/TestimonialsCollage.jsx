@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronRight } from 'lucide-react';
+import { useData } from '../../context/DataContext';
 
-const TESTIMONIALS = [
+export const TESTIMONIALS = [
   {
     id: 't-michael',
     name: 'Michael Clarke',
@@ -145,31 +146,58 @@ function PortraitVisual({ item, large = false }) {
 }
 
 export default function TestimonialsCollage() {
+  const { getPageSection } = useData();
+  const sec = getPageSection('home', 'testimonials_collage');
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
-  const total = TESTIMONIALS.length;
-  const activeItem = TESTIMONIALS[activeIndex];
+  const customItems = Array.isArray(sec?.extra_json?.items) && sec.extra_json.items.length
+    ? sec.extra_json.items.map((item, idx) => {
+        const name = item.title || `Executive ${idx + 1}`;
+        const initials = name
+          .split(' ')
+          .filter(Boolean)
+          .slice(0, 2)
+          .map((w) => w[0]?.toUpperCase() || '')
+          .join('');
+        return {
+          id: `t-custom-${idx}`,
+          name,
+          role: item.subtitle || item.location || '',
+          initials: initials || 'HQ',
+          image: item.image || '',
+          quote: item.desc || ''
+        };
+      })
+    : TESTIMONIALS;
+
+  const total = customItems.length || 1;
+  const safeIdx = activeIndex % total;
+  const activeItem = customItems[safeIdx] || customItems[0];
 
   // Next 3 upcoming portraits shown in the bottom-left thumbnail strip (matching Pinterest ref)
-  const upcomingThumbs = [1, 2, 3].map((offset) => {
-    const idx = (activeIndex + offset) % total;
-    return { idx, item: TESTIMONIALS[idx] };
-  });
+  const upcomingThumbs = [1, 2, 3]
+    .filter((offset) => offset < total)
+    .map((offset) => {
+      const idx = (safeIdx + offset) % total;
+      return { idx, item: customItems[idx] };
+    });
 
   const handleNext = () => {
     setActiveIndex((prev) => (prev + 1) % total);
   };
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || total <= 1) return;
     const timer = setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % total);
     }, 5500);
     return () => clearInterval(timer);
   }, [isPaused, total]);
 
-  const formattedCurrent = String(activeIndex + 1).padStart(2, '0');
+  if (sec && sec.is_visible === false) return null;
+
+  const formattedCurrent = String(safeIdx + 1).padStart(2, '0');
   const formattedTotal = String(total).padStart(2, '0');
 
   return (
@@ -195,7 +223,7 @@ export default function TestimonialsCollage() {
                 className="font-display text-xl sm:text-2xl lg:text-3xl font-semibold uppercase tracking-[0.14em] text-[#111111] select-none hidden lg:block pr-4 pt-6"
                 style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
               >
-                TESTIMONIALS
+                {sec?.title || 'TESTIMONIALS'}
               </div>
             </div>
 
@@ -264,7 +292,7 @@ export default function TestimonialsCollage() {
             {/* Bottom-Right Yellow Circular Next Button Aligned to Shared Baseline */}
             <div className="flex items-center justify-between lg:justify-start pt-4">
               <span className="lg:hidden font-display text-xs uppercase tracking-widest text-[#888888]">
-                Reviews
+                {sec?.subtitle || 'Reviews'}
               </span>
               <button
                 type="button"

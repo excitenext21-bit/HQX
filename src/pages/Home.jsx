@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import TestimonialsCollage from '../components/home/TestimonialsCollage';
 import NSGWarriorShowcase from '../components/home/NSGWarriorShowcase';
 import { IMPACTED_INSTITUTION_BADGES } from '../components/home/StrategicInstitutionsSection';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 import { 
   ArrowDownRight, 
   ArrowRight, 
@@ -133,12 +134,43 @@ export default function Home() {
 
   const homeHero = getPageHero('home');
   const credentialsSec = getPageSection('home', 'credentials_card');
+  const apexSec = getPageSection('home', 'apex_commands_marquee');
   const reasonsSec = getPageSection('home', 'reasons_header');
   const worklifeSec = getPageSection('home', 'worklife_horizon');
+  const keyThemesSec = getPageSection('home', 'key_themes_header');
+  const teamSec = getPageSection('home', 'team_section');
   const benefitsSec = getPageSection('home', 'benefits_engagement');
+  const footprintSec = getPageSection('home', 'footprint_section');
+  const podcastSec = getPageSection('home', 'home_podcast_section');
+  const booksSec = getPageSection('home', 'home_books_section');
+
   const benefitsList = benefitsSec?.extra_json?.items?.length
     ? benefitsSec.extra_json.items.map((i) => i.title).filter(Boolean)
     : engagementBenefits;
+
+  const resolvedApexBadges = apexSec?.extra_json?.items?.length
+    ? apexSec.extra_json.items.map((item) => ({
+        name: item.title || '',
+        subtitle: item.subtitle || '',
+        logo: item.image || ''
+      }))
+    : IMPACTED_INSTITUTION_BADGES;
+
+  const resolvedKeyThemes = keyThemesSec?.extra_json?.items?.length
+    ? keyThemesSec.extra_json.items.map((item, idx) => ({
+        id: item.id || keyThemes[idx]?.id || `kt-${idx}`,
+        title: item.title || '',
+        desc: item.desc || '',
+        iconKey: item.iconKey || ''
+      }))
+    : keyThemes;
+
+  const footprintMetrics = footprintSec?.extra_json?.items?.length
+    ? footprintSec.extra_json.items
+    : [
+        { value: '16', label: 'Indian States' },
+        { value: '9+', label: 'Global Hubs' }
+      ];
 
   // Theme Icons mapping for The 10 Key Themes
   const themeIcons = {
@@ -805,8 +837,16 @@ export default function Home() {
           {/* GIANT MONUMENTAL TYPOGRAPHY LAYER: "MANNY" & "ANCHAN" */}
           <div className="absolute inset-x-0 top-[44%] md:top-[43%] -translate-y-1/2 z-10 px-4 sm:px-10 md:px-14 lg:px-20 pointer-events-none max-w-[1550px] mx-auto animate-hero-name">
             {/* Accessible H1 for SEO */}
-            <h1 className="sr-only">Manny Anchan - The Happiness Samurai</h1>
+            <h1 className="sr-only">
+              {homeHero?.title || 'Manny Anchan'} - {homeHero?.eyebrow || 'The Happiness Samurai'}
+            </h1>
             
+            {(() => {
+              const rawTitle = (homeHero?.title || 'MANNY ANCHAN').trim();
+              const parts = rawTitle.split(/\s+/);
+              const leftWord = parts[0] || 'MANNY';
+              const rightWord = parts.length > 1 ? parts.slice(1).join(' ') : '';
+              return (
             <div className="w-full flex justify-between items-center">
               {/* MANNY */}
               <span 
@@ -821,7 +861,7 @@ export default function Home() {
                   letterSpacing: '0.015em'
                 }}
               >
-                MANNY
+                {leftWord}
               </span>
 
               {/* ANCHAN */}
@@ -837,9 +877,11 @@ export default function Home() {
                   letterSpacing: '0.015em'
                 }}
               >
-                ANCHAN
+                {rightWord}
               </span>
             </div>
+              );
+            })()}
           </div>
 
           {/* FOREGROUND FULL-SIZE MANNY ANCHAN CUTOUT */}
@@ -901,12 +943,16 @@ export default function Home() {
 
           {/* Right Column: Credentials & Secondary CTA (Onload Reveal) */}
           <div className="w-full md:w-5/12 lg:w-4/12 flex flex-col items-start md:items-end text-left md:text-right animate-hero-right">
-            <div className="font-display text-white text-base sm:text-lg font-normal mb-2">
-              {credentialsSec?.title || '25+ Years Corporate Stewardship'}
-            </div>
-            <p className="font-body text-white/70 text-xs sm:text-sm leading-relaxed mb-3.5 font-light max-w-xs">
-              {credentialsSec?.body_text || 'Harvard & Columbia alum. Former executive at GE Capital, HDFC, Barclays & ABN AMRO. Trusted across 16 states & 9 countries.'}
-            </p>
+            {credentialsSec?.is_visible !== false && (
+              <>
+                <div className="font-display text-white text-base sm:text-lg font-normal mb-2">
+                  {credentialsSec?.title || '25+ Years Corporate Stewardship'}
+                </div>
+                <p className="font-body text-white/70 text-xs sm:text-sm leading-relaxed mb-3.5 font-light max-w-xs">
+                  {credentialsSec?.body_text || 'Harvard & Columbia alum. Former executive at GE Capital, HDFC, Barclays & ABN AMRO. Trusted across 16 states & 9 countries.'}
+                </p>
+              </>
+            )}
             
             <Link 
               to={homeHero?.cta_secondary_link || '#team-section'} 
@@ -942,6 +988,7 @@ export default function Home() {
       </header>
 
       {/* 2. EMPOWERING INDIA'S APEX COMMANDS & CRITICAL SECTORS - YELLOW HEADER & YELLOW LOGOS MARQUEE */}
+      {apexSec?.is_visible !== false && (
       <section className="w-full bg-[#0A0A0A] overflow-hidden relative">
         {/* Yellow Header Bar matching Trusted Titans aesthetic */}
         <div className="w-full bg-hq-yellow text-[#0A0A0A] py-3.5 px-6 md:px-12 border-b border-hq-black/15 shadow-sm">
@@ -949,11 +996,11 @@ export default function Home() {
             <div className="flex items-center gap-2.5">
               <span className="w-2.5 h-2.5 rounded-full bg-hq-black inline-block animate-pulse" />
               <h2 className="font-display font-bold text-xs sm:text-sm uppercase tracking-widest text-[#0A0A0A]">
-                Empowering India&apos;s Apex Commands &amp; Critical Sectors
+                {apexSec?.title || "Empowering India's Apex Commands & Critical Sectors"}
               </h2>
             </div>
             <div className="text-[13px] sm:text-[15px] font-mono tracking-wider font-semibold text-[#0A0A0A]/85">
-              Healthcare &bull; Pharma &bull; Defence &bull; Governance &bull; Central Banking &bull; Industry Apex
+              {apexSec?.subtitle || 'Healthcare • Pharma • Defence • Governance • Central Banking • Industry Apex'}
             </div>
           </div>
         </div>
@@ -964,7 +1011,7 @@ export default function Home() {
           <div className="absolute right-0 top-0 bottom-0 w-20 sm:w-28 bg-gradient-to-l from-[#0A0A0A] to-transparent z-10 pointer-events-none" />
 
           <div className="animate-marquee whitespace-nowrap inline-flex gap-12 sm:gap-16 md:gap-20 items-center px-4 group-hover/marquee:[animation-play-state:paused]">
-            {[...IMPACTED_INSTITUTION_BADGES, ...IMPACTED_INSTITUTION_BADGES].map((badge, bIdx) => (
+            {[...resolvedApexBadges, ...resolvedApexBadges].map((badge, bIdx) => (
               <div 
                 key={bIdx}
                 className="inline-flex items-center gap-10 sm:gap-14 shrink-0 group cursor-pointer"
@@ -985,6 +1032,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 3. 4 REASONS WHY MANNY WILL MAKE YOUR EMPLOYEE PRODUCTIVE */}
       {reasonsSec?.is_visible !== false && (
@@ -1046,10 +1094,13 @@ export default function Home() {
           <div className="pt-10 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 text-xs font-mono text-hq-black/50 dark:text-white/50">
             <span>{reasonsSec?.body_text || 'Clinical & Corporate Productivity Benchmarks • Page 3 Profile Integration'}</span>
             <Link 
-              to="#worklife-section" 
+              to={reasonsSec?.cta_link || '#worklife-section'} 
               onClick={(e) => {
-                e.preventDefault();
-                document.getElementById('worklife-section')?.scrollIntoView({ behavior: 'smooth' });
+                const target = reasonsSec?.cta_link || '#worklife-section';
+                if (target.startsWith('#')) {
+                  e.preventDefault();
+                  document.getElementById(target.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+                }
               }}
               className="font-display font-semibold uppercase tracking-wider text-hq-black dark:text-white hover:text-hq-yellow transition-colors flex items-center gap-1.5"
             >
@@ -1149,7 +1200,10 @@ export default function Home() {
           </svg>
 
           {/* 5 Positioned Circular Nodes with Labels */}
-          {worklifePillars.map((pillar) => {
+          {worklifePillars.map((pillar, pIdx) => {
+            const customNode = worklifeSec?.extra_json?.items?.[pIdx];
+            const nodeTitle = customNode?.title || pillar.title;
+            const CustomIcon = customNode?.iconKey ? getLucideIcon(customNode.iconKey) : null;
             const isActive = activeWorklifePillar === pillar.id;
             return (
               <div
@@ -1167,7 +1221,7 @@ export default function Home() {
                       : 'text-white/90 group-hover:text-hq-yellow'
                   }`}
                 >
-                  {pillar.title}
+                  {nodeTitle}
                 </span>
 
                 {/* Circular Yellow Badge */}
@@ -1178,7 +1232,11 @@ export default function Home() {
                       : 'shadow-[0_0_20px_rgba(255,204,0,0.35)] group-hover:scale-105 group-hover:shadow-[0_0_30px_rgba(255,204,0,0.6)]'
                   }`}
                 >
-                  {renderWorklifeIcon(pillar.iconType)}
+                  {CustomIcon ? (
+                    <CustomIcon className="w-5 h-5 sm:w-7 sm:h-7 md:w-8 md:h-8 text-hq-black stroke-[1.8]" />
+                  ) : (
+                    renderWorklifeIcon(pillar.iconType)
+                  )}
 
                   {/* Subtle pulse wave on active */}
                   {isActive && (
@@ -1197,6 +1255,7 @@ export default function Home() {
 
 
       {/* 5. THE 12 KEY THEMES (FIT-TO-SCREEN WITH 2-THEME SCROLL / NEXT-PREV ARROWS) */}
+      {keyThemesSec?.is_visible !== false && (
       <section 
         id="key-themes-section" 
         ref={keyThemesSectionRef} 
@@ -1241,7 +1300,7 @@ export default function Home() {
                 <div className="">
                   <div className="flex items-baseline gap-4 sm:gap-6">
                     <span className="font-display text-[100px] sm:text-[135px] lg:text-[155px] font-black leading-[0.8] tracking-tighter text-black dark:text-white drop-shadow-sm">
-                      12
+                      {resolvedKeyThemes.length}
                     </span>
                     <div className="flex flex-col justify-end pb-3">
                       <span className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-black dark:text-white leading-none">
@@ -1251,14 +1310,14 @@ export default function Home() {
                         Themes
                       </span>
                       <span className="font-mono text-[15px] uppercase tracking-[0.2em] text-hq-black/50 dark:text-white/50 mt-2 font-semibold">
-                        Systemic Well-Being
+                        {keyThemesSec?.subtitle || 'Systemic Well-Being'}
                       </span>
                     </div>
                   </div>
 
                   {/* Description placed directly under 12 Key Theme heading */}
                   <p className="font-body text-[16px] font-[400] text-hq-black/75 dark:text-white/70 leading-relaxed mt-4 max-w-md">
-                    Through the seamless integration of our 12 Key Themes, we cultivate executive endurance, emotional equilibrium, and measurable enterprise thriving.
+                    {keyThemesSec?.body_text || 'Through the seamless integration of our 12 Key Themes, we cultivate executive endurance, emotional equilibrium, and measurable enterprise thriving.'}
                   </p>
                 </div>
 
@@ -1269,7 +1328,7 @@ export default function Home() {
                     onClick={() => openInquiryModal('Modular Workshop Track')}
                     className="inline-flex items-center gap-3 bg-hq-black text-white dark:bg-white dark:text-black dark:hover:bg-hq-yellow dark:hover:text-black font-display text-xs uppercase tracking-widest px-7 py-3.5 rounded-full hover:bg-hq-yellow hover:text-hq-black transition-all font-semibold shadow-lg group cursor-pointer"
                   >
-                    <span>Book Modular Workshop Track</span>
+                    <span>{keyThemesSec?.cta_label || 'Book Modular Workshop Track'}</span>
                     <LongArrow className="group-hover:translate-x-1" />
                   </button>
                 </div>
@@ -1278,14 +1337,27 @@ export default function Home() {
 
             {/* RIGHT COLUMN: Exactly 2 Themes rendered at the same place + Long Arrow Nav */}
             <div className="lg:col-span-7 flex flex-col justify-between">
-              
+              {(() => {
+                const maxPairIdx = Math.max(0, Math.ceil(resolvedKeyThemes.length / 2) - 1);
+                const safePairIdx = Math.min(currentPairIdx, maxPairIdx);
+                const firstTheme = resolvedKeyThemes[safePairIdx * 2];
+                const secondTheme = resolvedKeyThemes[safePairIdx * 2 + 1];
+                const renderThemeIcon = (theme) => {
+                  if (theme?.iconKey) {
+                    const IconComp = getLucideIcon(theme.iconKey);
+                    return <IconComp className="w-5 h-5 stroke-[1.8]" />;
+                  }
+                  return themeIcons[theme?.id] || <Sparkles className="w-5 h-5 stroke-[1.8]" />;
+                };
+                return (
+                  <>
               {/* Dynamic 2-Theme display container with smooth fade transition */}
               <div 
-                key={currentPairIdx} 
+                key={safePairIdx} 
                 className="space-y-4 sm:space-y-6 transition-all duration-400 ease-out"
               >
                 {/* 1st Theme of the Active Pair */}
-                {keyThemes[currentPairIdx * 2] && (
+                {firstTheme && (
                   <div className="relative py-5 sm:py-6 border-t border-hq-black/10 dark:border-white/10 group">
                     {/* Title & Numbering Header (No dot, 2rem Google Sans number) */}
                     <div className="flex items-start justify-between gap-4">
@@ -1295,34 +1367,34 @@ export default function Home() {
                           className="text-[2rem] font-bold text-hq-yellow shrink-0 leading-none"
                           style={{ fontFamily: '"Google Sans", "Product Sans", sans-serif' }}
                         >
-                          {String(currentPairIdx * 2 + 1).padStart(2, '0')}.
+                          {String(safePairIdx * 2 + 1).padStart(2, '0')}.
                         </span>
 
                         {/* Theme Name */}
                         <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-hq-black dark:text-white">
-                          {keyThemes[currentPairIdx * 2].title}
+                          {firstTheme.title}
                         </h3>
                       </div>
 
                       {/* Lucide Icon */}
                       <div className="p-2 rounded-xl text-hq-black dark:text-white bg-hq-yellow/15 scale-110 shrink-0">
-                        {themeIcons[keyThemes[currentPairIdx * 2].id] || <Sparkles className="w-5 h-5 stroke-[1.8]" />}
+                        {renderThemeIcon(firstTheme)}
                       </div>
                     </div>
 
                     {/* Open Description (16px, weight 400) */}
                     <div className="mt-3.5 max-w-2xl">
                       <p className="font-body text-[16px] font-[400] text-hq-black/75 dark:text-white/70 leading-relaxed">
-                        {keyThemes[currentPairIdx * 2].desc}
+                        {firstTheme.desc}
                       </p>
 
                       <div className="mt-3.5">
                         <button
                           type="button"
-                          onClick={() => openInquiryModal(`Intervention Track: ${keyThemes[currentPairIdx * 2]?.title || 'Key Theme'}`)}
+                          onClick={() => openInquiryModal(`Intervention Track: ${firstTheme.title || 'Key Theme'}`)}
                           className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-hq-black dark:text-white hover:text-hq-yellow transition-all group/btn cursor-pointer"
                         >
-                          <span>Explore Intervention Track</span>
+                          <span>{keyThemesSec?.cta_link || 'Explore Intervention Track'}</span>
                           <LongArrow className="text-hq-yellow group-hover/btn:translate-x-1" />
                         </button>
                       </div>
@@ -1331,7 +1403,7 @@ export default function Home() {
                 )}
 
                 {/* 2nd Theme of the Active Pair */}
-                {keyThemes[currentPairIdx * 2 + 1] && (
+                {secondTheme && (
                   <div className="relative py-5 sm:py-6 border-t border-hq-black/10 dark:border-white/10 group">
                     {/* Header (No dot, 2rem Google Sans number) */}
                     <div className="flex items-start justify-between gap-4">
@@ -1341,34 +1413,34 @@ export default function Home() {
                           className="text-[2rem] font-bold text-hq-yellow shrink-0 leading-none"
                           style={{ fontFamily: '"Google Sans", "Product Sans", sans-serif' }}
                         >
-                          {String(currentPairIdx * 2 + 2).padStart(2, '0')}.
+                          {String(safePairIdx * 2 + 2).padStart(2, '0')}.
                         </span>
 
                         {/* Theme Name */}
                         <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-hq-black/90 dark:text-white/90 group-hover:text-hq-black dark:group-hover:text-white transition-colors">
-                          {keyThemes[currentPairIdx * 2 + 1].title}
+                          {secondTheme.title}
                         </h3>
                       </div>
 
                       {/* Lucide Icon */}
                       <div className="p-2 rounded-xl text-hq-black/40 dark:text-white/40 group-hover:text-hq-black dark:group-hover:text-white group-hover:bg-hq-yellow/15 transition-all shrink-0">
-                        {themeIcons[keyThemes[currentPairIdx * 2 + 1].id] || <Sparkles className="w-5 h-5 stroke-[1.8]" />}
+                        {renderThemeIcon(secondTheme)}
                       </div>
                     </div>
 
                     {/* Open Description (16px, weight 400) */}
                     <div className="mt-3.5 max-w-2xl">
                       <p className="font-body text-[16px] font-[400] text-hq-black/75 dark:text-white/70 leading-relaxed">
-                        {keyThemes[currentPairIdx * 2 + 1].desc}
+                        {secondTheme.desc}
                       </p>
 
                       <div className="mt-3.5">
                         <button
                           type="button"
-                          onClick={() => openInquiryModal(`Intervention Track: ${keyThemes[currentPairIdx * 2 + 1]?.title || 'Key Theme'}`)}
+                          onClick={() => openInquiryModal(`Intervention Track: ${secondTheme.title || 'Key Theme'}`)}
                           className="inline-flex items-center gap-2.5 text-xs font-mono uppercase tracking-wider font-semibold text-hq-black dark:text-white hover:text-hq-yellow transition-all group/btn cursor-pointer"
                         >
-                          <span>Explore Intervention Track</span>
+                          <span>{keyThemesSec?.cta_link || 'Explore Intervention Track'}</span>
                           <LongArrow className="text-hq-yellow group-hover/btn:translate-x-1" />
                         </button>
                       </div>
@@ -1384,9 +1456,9 @@ export default function Home() {
                 <button
                   type="button"
                   onClick={() => setCurrentPairIdx(p => Math.max(p - 1, 0))}
-                  disabled={currentPairIdx === 0}
+                  disabled={safePairIdx === 0}
                   className={`inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest font-semibold transition-all group py-2  ${
-                    currentPairIdx === 0 
+                    safePairIdx === 0 
                       ? 'opacity-20 cursor-not-allowed text-hq-black/40 dark:text-white/40' 
                       : 'text-hq-black dark:text-white hover:text-hq-yellow cursor-pointer'
                   }`}
@@ -1399,18 +1471,18 @@ export default function Home() {
                 {/* Current Pair Tracker */}
                 <div className="flex items-center gap-2 font-mono text-xs ">
                   <span className="uppercase tracking-[0.2em] font-bold text-hq-yellow">
-                    {String(currentPairIdx * 2 + 1).padStart(2, '0')}&ndash;{String(currentPairIdx * 2 + 2).padStart(2, '0')}
+                    {String(safePairIdx * 2 + 1).padStart(2, '0')}&ndash;{String(Math.min(safePairIdx * 2 + 2, resolvedKeyThemes.length)).padStart(2, '0')}
                   </span>
-                  <span className="text-hq-black/40 dark:text-white/40">/ 12</span>
+                  <span className="text-hq-black/40 dark:text-white/40">/ {String(resolvedKeyThemes.length).padStart(2, '0')}</span>
                 </div>
 
                 {/* Next Button with Long Arrow Icon */}
                 <button
                   type="button"
-                  onClick={() => setCurrentPairIdx(p => Math.min(p + 1, 5))}
-                  disabled={currentPairIdx === 5}
+                  onClick={() => setCurrentPairIdx(p => Math.min(p + 1, maxPairIdx))}
+                  disabled={safePairIdx >= maxPairIdx}
                   className={`inline-flex items-center gap-3 font-mono text-xs uppercase tracking-widest font-semibold transition-all group py-2  ${
-                    currentPairIdx === 5 
+                    safePairIdx >= maxPairIdx 
                       ? 'opacity-20 cursor-not-allowed text-hq-black/40 dark:text-white/40' 
                       : 'text-hq-black dark:text-white hover:text-hq-yellow cursor-pointer'
                   }`}
@@ -1421,21 +1493,30 @@ export default function Home() {
                 </button>
 
               </div>
+                  </>
+                );
+              })()}
             </div>
 
           </div>
         </div>
       </section>
+      )}
 
       {/* 6. OUR TEAM (HORIZONTAL EDITORIAL SCROLLER) */}
+      {teamSec?.is_visible !== false && (
       <section id="team-section" className="section-reveal py-20 sm:py-24 bg-[#0A0A0A] text-hq-white border-b border-white/10 overflow-hidden relative">
         <div className="max-w-7xl mx-auto px-6 md:px-12 mb-12 flex flex-col sm:flex-row justify-between items-start sm:items-end gap-6">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-white mb-2 leading-[1.1]">
-              Our <span className="text-hq-yellow">Team</span>
+              {teamSec?.title && teamSec.title !== 'Our Team' ? (
+                teamSec.title
+              ) : (
+                <>Our <span className="text-hq-yellow">Team</span></>
+              )}
             </h2>
             <p className="font-body text-[16px] text-white/70 font-light max-w-xl">
-              World champions, Olympic medalists, Ex-CEOs, Founders, Seasoned business leaders, and renowned wellness authorities collaborating to cultivate enterprise potential.
+              {teamSec?.body_text || 'World champions, Olympic medalists, Ex-CEOs, Founders, Seasoned business leaders, and renowned wellness authorities collaborating to cultivate enterprise potential.'}
             </p>
           </div>
 
@@ -1456,10 +1537,10 @@ export default function Home() {
               <LongArrow direction="right" />
             </button>
             <Link
-              to="/team"
+              to={teamSec?.cta_link || '/team'}
               className="ml-2 font-display text-xs uppercase tracking-widest font-semibold text-white/80 hover:text-hq-yellow transition-colors underline underline-offset-4"
             >
-              VIEW ALL
+              {teamSec?.cta_label || 'VIEW ALL'}
             </Link>
           </div>
         </div>
@@ -1480,7 +1561,18 @@ export default function Home() {
             }`}
             style={{ userSelect: 'none' }}
           >
-            {homeTeamMembers.map((member) => (
+            {(teamSec?.extra_json?.items?.length
+              ? teamSec.extra_json.items.map((it, idx) => ({
+                  id: `ht-${idx}`,
+                  name: it.title || '',
+                  title: it.subtitle || '',
+                  areaExpertise: it.location || '',
+                  category: it.location || '',
+                  bio: it.desc || '',
+                  image: it.image || '/team/manny-anchan.webp'
+                }))
+              : homeTeamMembers
+            ).map((member) => (
               <div 
                 key={member.id}
                 className="flex items-center gap-5 sm:gap-6 flex-shrink-0 group cursor-pointer "
@@ -1532,6 +1624,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 6. BENEFITS & IMPORTANCE OF ENGAGEMENT (STYLED WITH ASYMMETRIC 2-COLUMN PLACEMENT & LITE BG) */}
       {benefitsSec?.is_visible !== false && (
@@ -1603,6 +1696,7 @@ export default function Home() {
       )}
 
       {/* 7. NATIONWIDE & GLOBAL FOOTPRINT (COMPLETE DARK MODE - FIT TO SCREEN WITH RIGHT-ALIGNED GLOBE) */}
+      {footprintSec?.is_visible !== false && (
       <section id="footprint-section" className="section-reveal bg-[#07080B] text-white overflow-hidden relative lg:h-screen lg:min-h-[700px] lg:max-h-[950px] flex items-center py-16 lg:py-0 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -1611,41 +1705,41 @@ export default function Home() {
             <div className="lg:col-span-5 flex flex-col items-start space-y-6">
               <div>
                 <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-white leading-[1.1]">
-                  Global <br className="hidden sm:inline" />
-                  <span className="text-hq-yellow">Footprint</span>
+                  {footprintSec?.title && footprintSec.title !== 'Global Footprint' ? (
+                    footprintSec.title
+                  ) : (
+                    <>
+                      Global <br className="hidden sm:inline" />
+                      <span className="text-hq-yellow">Footprint</span>
+                    </>
+                  )}
                 </h2>
               </div>
 
               <p className="font-body text-[16px] font-[400] text-white/70 max-w-md leading-relaxed">
-                Nationwide presence across 16 Indian states and international executive engagements spanning 9 countries.
+                {footprintSec?.body_text || 'Nationwide presence across 16 Indian states and international executive engagements spanning 9 countries.'}
               </p>
 
               {/* Key Metric Highlights */}
               <div className="grid grid-cols-2 gap-4 pt-2 w-full max-w-xs">
-                <div className="border border-white/10 rounded-2xl p-4 bg-white/[0.02]">
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white mb-0.5">
-                    16
+                {footprintMetrics.slice(0, 2).map((metric, mIdx) => (
+                  <div key={mIdx} className="border border-white/10 rounded-2xl p-4 bg-white/[0.02]">
+                    <div className="font-display text-2xl sm:text-3xl font-bold text-white mb-0.5">
+                      {metric.value}
+                    </div>
+                    <div className="font-mono text-[15px] uppercase tracking-wider text-hq-yellow font-medium">
+                      {metric.label}
+                    </div>
                   </div>
-                  <div className="font-mono text-[15px] uppercase tracking-wider text-hq-yellow font-medium">
-                    Indian States
-                  </div>
-                </div>
-                <div className="border border-white/10 rounded-2xl p-4 bg-white/[0.02]">
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white mb-0.5">
-                    9+
-                  </div>
-                  <div className="font-mono text-[15px] uppercase tracking-wider text-hq-yellow font-medium">
-                    Global Hubs
-                  </div>
-                </div>
+                ))}
               </div>
 
               <div className="pt-2">
                 <Link
-                  to="/keynotes"
+                  to={footprintSec?.cta_link || '/keynotes'}
                   className="inline-flex items-center gap-3 text-xs font-mono uppercase tracking-widest font-semibold text-white hover:text-hq-yellow transition-colors group"
                 >
-                  <span>Explore Nationwide Summits</span>
+                  <span>{footprintSec?.cta_label || 'Explore Nationwide Summits'}</span>
                   <LongArrow className="text-hq-yellow group-hover:translate-x-1" />
                 </Link>
               </div>
@@ -1661,6 +1755,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
 
       {/* Executive Testimonials Bento Collage */}
@@ -1670,6 +1765,7 @@ export default function Home() {
       <NSGWarriorShowcase />
 
       {/* 8. HQX PODCAST (LITE BG & CONTRACTED LAYOUT - SPOTLIGHT VIDEO ON LEFT & THUMBNAILS ON RIGHT) */}
+      {podcastSec?.is_visible !== false && (
       <section id="podcast" className="section-reveal py-20 sm:py-24 bg-[#FAF7F2] dark:bg-[#0D0E12] text-hq-black dark:text-white transition-colors">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           
@@ -1677,14 +1773,18 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-10 gap-6">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[46px] tracking-tight font-bold text-hq-black dark:text-white leading-[1.1]">
-                HQX <span className="text-hq-yellow">Podcast</span>
+                {podcastSec?.title && podcastSec.title !== 'HQX Podcast' ? (
+                  podcastSec.title
+                ) : (
+                  <>HQX <span className="text-hq-yellow">Podcast</span></>
+                )}
               </h2>
             </div>
             <Link 
-              to="/podcast" 
+              to={podcastSec?.cta_link || '/podcast'} 
               className="inline-flex items-center gap-2.5 text-xs font-display tracking-widest uppercase text-hq-black dark:text-white hover:text-hq-yellow dark:hover:text-hq-yellow font-semibold group"
             >
-              <span>View All 10 Episodes & Channels</span>
+              <span>{podcastSec?.cta_label || 'View All 10 Episodes & Channels'}</span>
               <LongArrow className="text-hq-yellow group-hover:translate-x-1" />
             </Link>
           </div>
@@ -1823,8 +1923,10 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 9. AUTHORSHIP ROADMAP (FROM PAGE 17 OF PROFILE) */}
+      {booksSec?.is_visible !== false && (
       <section id="books" className="section-reveal py-20 sm:py-24 bg-[#0A0A0A] text-white border-b border-white/10 relative overflow-hidden">
         {/* Subtle Ambient Background Glows */}
         <div className="absolute inset-0 pointer-events-none">
@@ -1836,19 +1938,23 @@ export default function Home() {
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 pb-6 border-b border-white/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[46px] font-bold tracking-tight text-white leading-[1.1]">
-                Books on <span className="text-hq-yellow">Well-Being & Happiness</span>
+                {booksSec?.title && booksSec.title !== 'Books on Well-Being & Happiness' ? (
+                  booksSec.title
+                ) : (
+                  <>Books on <span className="text-hq-yellow">Well-Being & Happiness</span></>
+                )}
               </h2>
               <p className="font-body text-sm sm:text-base text-white/70 font-light max-w-xl mt-2">
-                From Happiness Samurai (2020) to Happiness Habits (2025) — practical behavioral frameworks for sustained enterprise performance and personal thriving.
+                {booksSec?.body_text || 'From Happiness Samurai (2020) to Happiness Habits (2025) — practical behavioral frameworks for sustained enterprise performance and personal thriving.'}
               </p>
             </div>
 
             <div className="flex items-center gap-4 shrink-0">
               <Link 
-                to="/books" 
+                to={booksSec?.cta_link || '/books'} 
                 className="inline-flex items-center gap-2 font-display text-xs uppercase tracking-widest font-semibold text-white/80 hover:text-hq-yellow transition-colors group/nav"
               >
-                <span>Explore All Books</span>
+                <span>{booksSec?.cta_label || 'Explore All Books'}</span>
                 <LongArrow className="group-hover/nav:translate-x-1" />
               </Link>
             </div>
@@ -1919,6 +2025,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      )}
 
 
       {/* TEAM MEMBER BIOGRAPHY MODAL */}

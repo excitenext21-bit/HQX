@@ -1,4 +1,21 @@
-import { WELLBEING_INVESTMENT_PILLARS, KEY_THEMES, ENGAGEMENT_BENEFITS, FOUNDER_PROFILE } from '../context/DataContext';
+import { WELLBEING_INVESTMENT_PILLARS, KEY_THEMES, ENGAGEMENT_BENEFITS, FOUNDER_PROFILE, INITIAL_FACULTY } from '../context/DataContext';
+import { IMPACTED_INSTITUTION_BADGES } from '../components/home/StrategicInstitutionsSection';
+import { TESTIMONIALS } from '../components/home/TestimonialsCollage';
+
+const KEY_THEME_DEFAULT_ICONS = [
+  'Compass',
+  'Moon',
+  'Activity',
+  'Target',
+  'HeartHandshake',
+  'Sun',
+  'Flame',
+  'Award',
+  'Users',
+  'TrendingUp',
+  'Zap',
+  'Shield'
+];
 
 /**
  * Per-Page Section Registry for HQX Page Studio (Otis-style section-by-section editor).
@@ -11,10 +28,28 @@ export const HQX_PAGE_STUDIOS = [
     slug: 'home',
     label: 'Home Page',
     route: '/',
-    description: 'Hero cutout, Apex Commands marquee, 4 Reasons, Balance Horizon, Our Team, Benefits, 12 Key Themes, and NSG Warrior Showcase.',
+    description: 'Full Home Page studio: Hero, Apex Commands marquee, 4 Reasons, Balance Horizon, 12 Key Themes, Our Team, Benefits, Global Footprint, Testimonials, NSG Showcase, Podcast & Books.',
     sections: [
-      { key: 'credentials_card', label: '1. Hero Right Credentials', hasImage: false, hasCta: true },
-      { key: 'nsg_showcase', label: '2. NSG Warrior Showcase', hasImage: true, hasCta: false },
+      { key: 'credentials_card', label: '1. Hero Right Credentials', hasImage: false, hasCta: false, hideSubtitle: true },
+      {
+        key: 'apex_commands_marquee',
+        label: '2. Apex Commands & Sectors Marquee',
+        hasImage: false,
+        hasCta: false,
+        hideBodyCopy: true,
+        hasItems: true,
+        hasItemImage: true,
+        hasSubtitleField: true,
+        subtitlePlaceholder: 'Sector / Subtitle',
+        singleLineItem: true,
+        itemsLabel: 'Marquee Institution Logos',
+        defaultItems: IMPACTED_INSTITUTION_BADGES.map((b) => ({
+          title: b.name,
+          subtitle: b.subtitle,
+          image: b.logo,
+          desc: ''
+        }))
+      },
       {
         key: 'reasons_header',
         label: '3. 4 Reasons Employee Productivity',
@@ -24,25 +59,127 @@ export const HQX_PAGE_STUDIOS = [
         itemsLabel: 'Productivity Reason Rows (01–04)',
         defaultItems: WELLBEING_INVESTMENT_PILLARS
       },
-      { key: 'worklife_horizon', label: '4. Balance Within Worklife Horizon', hasImage: false, hasCta: true },
+      {
+        key: 'worklife_horizon',
+        label: '4. Balance Within Worklife Horizon',
+        hasImage: false,
+        hasCta: false,
+        hideSubtitle: true,
+        hasItems: true,
+        hasLucideIconPicker: true,
+        singleLineItem: true,
+        itemsLabel: '5 Worklife Horizon Nodes (Labels & Icons)',
+        defaultItems: [
+          { title: 'Well-being', iconKey: 'HeartPulse', desc: '' },
+          { title: 'Spirituality', iconKey: 'Sparkles', desc: '' },
+          { title: 'Mindfulness', iconKey: 'Compass', desc: '' },
+          { title: 'Discipline', iconKey: 'Brain', desc: '' },
+          { title: 'Flexibility', iconKey: 'Dumbbell', desc: '' }
+        ]
+      },
       {
         key: 'key_themes_header',
         label: '5. The 12 Key Themes',
         hasImage: false,
-        hasCta: false,
+        hasCta: true,
+        ctaLabelText: 'Main CTA Button Label',
+        ctaLinkText: 'Per-Card Action Link Label',
         hasItems: true,
+        hasLucideIconPicker: true,
         itemsLabel: 'Key Theme Cards (12)',
-        defaultItems: KEY_THEMES
+        defaultItems: KEY_THEMES.map((t, idx) => ({
+          ...t,
+          iconKey: KEY_THEME_DEFAULT_ICONS[idx % KEY_THEME_DEFAULT_ICONS.length]
+        }))
+      },
+      {
+        key: 'team_section',
+        label: '6. Our Team Scroller',
+        hasImage: false,
+        hasCta: true,
+        hideSubtitle: true,
+        hasItems: true,
+        hasItemImage: true,
+        hasSubtitleField: true,
+        subtitlePlaceholder: 'Designation / Role',
+        hasLocationField: true,
+        locationPlaceholder: 'Area of Expertise',
+        itemsLabel: 'Home Team Cards (Horizontal Scroller)',
+        defaultItems: INITIAL_FACULTY.map((m) => ({
+          title: m.name,
+          subtitle: m.title,
+          location: m.areaExpertise || m.category || '',
+          desc: m.bio || '',
+          image: m.image || ''
+        }))
       },
       {
         key: 'benefits_engagement',
-        label: '6. Benefits of Engagement',
+        label: '7. Benefits of Engagement',
         hasImage: false,
         hasCta: true,
+        hideBodyCopy: true,
         hasItems: true,
         singleLineItem: true,
         itemsLabel: 'Engagement Benefits List (10)',
         defaultItems: ENGAGEMENT_BENEFITS.map((b) => ({ title: b, desc: '' }))
+      },
+      {
+        key: 'footprint_section',
+        label: '8. Global Footprint & 3D Globe',
+        hasImage: false,
+        hasCta: true,
+        showSectionText: true,
+        hideSubtitle: true,
+        hasItems: true,
+        hasValueField: true,
+        disableAddRow: true,
+        itemsLabel: 'Footprint Key Metrics (2 Cards)',
+        defaultItems: [
+          { value: '16', label: 'Indian States' },
+          { value: '9+', label: 'Global Hubs' }
+        ]
+      },
+      {
+        key: 'testimonials_collage',
+        label: '9. Executive Testimonials Collage',
+        hasImage: false,
+        hasCta: false,
+        hideBodyCopy: true,
+        hasItems: true,
+        hasItemImage: true,
+        hasSubtitleField: true,
+        subtitlePlaceholder: 'Executive Role & Company',
+        itemsLabel: 'Executive Testimonial Portraits & Quotes',
+        defaultItems: TESTIMONIALS.map((t) => ({
+          title: t.name,
+          subtitle: t.role,
+          desc: t.quote,
+          image: t.image
+        }))
+      },
+      {
+        key: 'nsg_showcase',
+        label: '10. NSG Warrior Showcase',
+        hasImage: true,
+        hasCta: true,
+        ctaLabelText: 'Image Badge Caption',
+        ctaLinkText: 'Salutation Text'
+      },
+      {
+        key: 'home_podcast_section',
+        label: '11. HQX Podcast Spotlight',
+        hasImage: false,
+        hasCta: true,
+        hideBodyCopy: true,
+        hideSubtitle: true
+      },
+      {
+        key: 'home_books_section',
+        label: '12. Books on Well-Being & Happiness',
+        hasImage: false,
+        hasCta: true,
+        hideSubtitle: true
       },
     ]
   },
