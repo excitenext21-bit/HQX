@@ -318,10 +318,22 @@ export default function WhyHQX() {
     };
   });
 
-  const heroWords = (whyHero?.title || 'Think . Feel . Perform')
-    .split('.')
-    .map((w) => w.trim())
-    .filter(Boolean);
+  const rawHeroTitle = (whyHero?.title || 'Think . Feel . Perform').trim();
+  const hasHeroDots = rawHeroTitle.includes('.');
+  const heroWords = (() => {
+    if (hasHeroDots) {
+      return rawHeroTitle.split('.').map((w) => w.trim()).filter(Boolean);
+    }
+    const words = rawHeroTitle.split(/\s+/).filter(Boolean);
+    if (words.length < 3) return words;
+    const c1 = Math.ceil(words.length / 3);
+    const c2 = Math.ceil((words.length - c1) / 2);
+    return [
+      words.slice(0, c1).join(' '),
+      words.slice(c1, c1 + c2).join(' '),
+      words.slice(c1 + c2).join(' ')
+    ];
+  })();
 
   const heroStats = heroStatsSec?.extra_json?.items?.length
     ? heroStatsSec.extra_json.items
@@ -483,12 +495,14 @@ export default function WhyHQX() {
                     {heroWords[0]}
                   </span>
 
-                  <span 
-                    style={getDotStyle(1)}
-                    className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
-                  >
-                    .
-                  </span>
+                  {hasHeroDots ? (
+                    <span
+                      style={getDotStyle(1)}
+                      className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
+                    >
+                      .
+                    </span>
+                  ) : ' '}
 
                   <span 
                     style={{ ...getStepStyle(1), fontFamily: '"Geist", Arial, sans-serif' }}
@@ -497,12 +511,14 @@ export default function WhyHQX() {
                     {heroWords[1]}
                   </span>
 
-                  <span 
-                    style={getDotStyle(2)}
-                    className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
-                  >
-                    .
-                  </span>
+                  {hasHeroDots ? (
+                    <span
+                      style={getDotStyle(2)}
+                      className="mx-2 sm:mx-2.5 transition-all duration-500 inline-block"
+                    >
+                      .
+                    </span>
+                  ) : ' '}
 
                   <span 
                     style={{ ...getStepStyle(2), fontFamily: '"Geist", Arial, sans-serif' }}
@@ -590,9 +606,6 @@ export default function WhyHQX() {
           {/* Section Header: Dual-Tone Title & Top Narrative (Exact Same As The Experts Behind Your Care Design) */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-6 lg:pb-8 border-b border-black/10">
             <div>
-              <span className="text-[15px] font-mono uppercase tracking-[0.22em] text-[#A37B1E] dark:text-hq-yellow font-bold block mb-1">
-                {statsOverviewSec?.cta_label || 'Statistics'}
-              </span>
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[34px] font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.1]">
                 {statsOverviewSec?.title || 'Turning Challenges'} <br />
                 <span className="text-[#666666] dark:text-white/60 font-light">{statsOverviewSec?.subtitle || 'into Global Success'}</span>
