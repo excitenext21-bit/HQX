@@ -350,26 +350,50 @@ export const HQX_PAGE_STUDIOS = [
           {
             title: 'Physical & Mental Wellness',
             image: '/profile_assets/page_4_img_1_305.jpeg',
+            problemSummary: 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.',
+            tagsText: 'Executive Audit, Somatic Friction, EBITDA Drag',
             problemsText: 'Lack of Mobility and desk-bound physical stagnation\nLack of recreational spaces and recovery zones in modern offices\nChallenges in habit formation & maintaining health routines\nEmotional unawareness & mood swings under deadline pressure\nBehaviour management and behavioural imbalances\nInadequate sleep & circadian rhythm disruption\nAcute work stress, chronic cortisol spikes, and executive burnout',
-            interventionsText: 'Eating Right: Neuro-nutrition guidelines for sustained cognitive energy\nStress Management: Somatic down-regulation and vagal nerve activation\nRegulating Emotions: Mindful emotional awareness and affective labeling\nAnger Management: Conflict defusing protocols in high-stakes boards\nFitness & Daily Movement: Desk-side mobility resets every 45 minutes'
+            solutionTitle: 'Validated HQX Architecture',
+            interventionsText: 'Eating Right: Neuro-nutrition guidelines for sustained cognitive energy\nStress Management: Somatic down-regulation and vagal nerve activation\nRegulating Emotions: Mindful emotional awareness and affective labeling\nAnger Management: Conflict defusing protocols in high-stakes boards\nFitness & Daily Movement: Desk-side mobility resets every 45 minutes',
+            protocolNote: 'HQX Behavioral Protocol • Empirically Calibrated',
+            ctaLabel: 'Solution',
+            ctaLink: '/well-being-ethos'
           },
           {
             title: 'Career & Executive Direction',
             image: '/profile_assets/page_7_img_3_521.jpeg',
+            problemSummary: 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.',
+            tagsText: 'Executive Audit, Somatic Friction, EBITDA Drag',
             problemsText: 'Lack of clarity regarding executive trajectory and next milestones\nFear of failure, catastrophic thinking, and risk aversion in leadership\nInability to make sound, grounded decisions under intense market pressure\nWeak work ethic, procrastination, and dopamine-distraction cycles\nUnrealistic professional expectations vs actual capability benchmarks\nMisalignment with management vision and organizational mission',
-            interventionsText: 'Decision Making Frameworks: Inverting problems and second-order thinking\nSelf Direction & Focus: Deep work rituals and cognitive firewall architecture\nGoal Formulation: 90-day actionable OKRs tied to quarterly KPIs\nProblem Solving: Cross-functional post-mortems and root-cause mapping\nWork Ethics & Accountability: High-trust peer review mechanisms'
+            solutionTitle: 'Validated HQX Architecture',
+            interventionsText: 'Decision Making Frameworks: Inverting problems and second-order thinking\nSelf Direction & Focus: Deep work rituals and cognitive firewall architecture\nGoal Formulation: 90-day actionable OKRs tied to quarterly KPIs\nProblem Solving: Cross-functional post-mortems and root-cause mapping\nWork Ethics & Accountability: High-trust peer review mechanisms',
+            protocolNote: 'HQX Behavioral Protocol • Empirically Calibrated',
+            ctaLabel: 'Solution',
+            ctaLink: '/well-being-ethos'
           },
           {
             title: 'Relationships & Social Cohesion',
             image: '/profile_assets/page_6_img_1_419.jpeg',
+            problemSummary: 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.',
+            tagsText: 'Executive Audit, Somatic Friction, EBITDA Drag',
             problemsText: 'Lack of meaningful connections and superficial workplace networks\nPreference for extreme isolation (Post-Covid psychological retreat)\nLack of shared social responsibility within organizations\nPeer comparison, toxic workplace envy, and status games\nSocietal expectations, unconscious biases, and cultural friction',
-            interventionsText: 'Reflective practices that re-center communal trust\nAdvanced communication & active listening frameworks\nValues-driven collaborative leadership\nBuilding emotional intelligence (EQ) across cross-functional units'
+            solutionTitle: 'Validated HQX Architecture',
+            interventionsText: 'Reflective practices that re-center communal trust\nAdvanced communication & active listening frameworks\nValues-driven collaborative leadership\nBuilding emotional intelligence (EQ) across cross-functional units',
+            protocolNote: 'HQX Behavioral Protocol • Empirically Calibrated',
+            ctaLabel: 'Solution',
+            ctaLink: '/well-being-ethos'
           },
           {
             title: 'Sense of Self & Purpose',
             image: '/profile_assets/page_8_img_3_618.jpeg',
+            problemSummary: 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.',
+            tagsText: 'Executive Audit, Somatic Friction, EBITDA Drag',
             problemsText: 'Fear of ignorance & imposter syndrome in fast-moving industries\nLack of self-awareness, identity crisis, and blurred life vision\nTrapped in societal validation loops over authentic fulfillment',
-            interventionsText: 'Self SWOT Analysis: Objective auditing of strengths and blindspots\nPurpose Setting via IKIGAI: Merging passion, mission, vocation, and profession\nMindful Leadership Foundations for grounded executive presence\nCompound Habit Building & Journaling for continuous self-evolution\nAligning Individual Soul Goals vs. Superficial Societal Validation'
+            solutionTitle: 'Validated HQX Architecture',
+            interventionsText: 'Self SWOT Analysis: Objective auditing of strengths and blindspots\nPurpose Setting via IKIGAI: Merging passion, mission, vocation, and profession\nMindful Leadership Foundations for grounded executive presence\nCompound Habit Building & Journaling for continuous self-evolution\nAligning Individual Soul Goals vs. Superficial Societal Validation',
+            protocolNote: 'HQX Behavioral Protocol • Empirically Calibrated',
+            ctaLabel: 'Solution',
+            ctaLink: '/well-being-ethos'
           }
         ]
       }

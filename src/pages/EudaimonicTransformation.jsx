@@ -232,12 +232,21 @@ export default function EudaimonicTransformation() {
         const parsedInterventions = item.interventionsText
           ? item.interventionsText.split('\n').map((s) => s.trim()).filter(Boolean)
           : matrixDomains[k].interventions;
+        const parsedTags = item.tagsText
+          ? item.tagsText.split(',').map((s) => s.trim()).filter(Boolean)
+          : ['Executive Audit', 'Somatic Friction', 'EBITDA Drag'];
         matrixDomains[k] = {
           ...matrixDomains[k],
           label: item.title || matrixDomains[k].label,
           image: item.image || matrixDomains[k].image,
+          problemSummary: item.problemSummary || 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.',
+          tags: parsedTags,
           problems: parsedProblems,
-          interventions: parsedInterventions
+          solutionTitle: item.solutionTitle || 'Validated HQX Architecture',
+          interventions: parsedInterventions,
+          protocolNote: item.protocolNote || 'HQX Behavioral Protocol • Empirically Calibrated',
+          ctaLabel: item.ctaLabel || 'Solution',
+          ctaLink: item.ctaLink || '/well-being-ethos'
         };
       }
     });
@@ -734,25 +743,21 @@ export default function EudaimonicTransformation() {
                   </h4>
 
                   <p className="font-body text-xs sm:text-sm text-neutral-600 font-normal leading-relaxed mb-6">
-                    Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.
+                    {currentDomain.problemSummary || 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.'}
                   </p>
 
                   {/* Attribute Tags (Matching Reference v2.8.5, Open source, database) */}
                   <div className="flex flex-wrap gap-2 mb-6">
-                    <span className="px-3 py-1 rounded-full bg-white text-xs font-mono text-black/70 border border-black/5 shadow-2xs">
-                      Executive Audit
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-white text-xs font-mono text-black/70 border border-black/5 shadow-2xs">
-                      Somatic Friction
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-white text-xs font-mono text-black/70 border border-black/5 shadow-2xs">
-                      EBITDA Drag
-                    </span>
+                    {(currentDomain.tags || ['Executive Audit', 'Somatic Friction', 'EBITDA Drag']).map((tag, tIdx) => (
+                      <span key={tIdx} className="px-3 py-1 rounded-full bg-white text-xs font-mono text-black/70 border border-black/5 shadow-2xs">
+                        {tag}
+                      </span>
+                    ))}
                   </div>
 
                   {/* List of Audited Friction Items */}
                   <div className="space-y-2">
-                    {currentDomain.problems.slice(1, 4).map((prob, idx) => (
+                    {currentDomain.problems.slice(1).map((prob, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-[15px] text-neutral-700">
                         <span className="w-1.5 h-1.5 rounded-full bg-red-500/70 mt-1.5 shrink-0" />
                         <span className="font-normal leading-relaxed">{prob}</span>
@@ -766,7 +771,7 @@ export default function EudaimonicTransformation() {
               <div className="bg-[#18191B] text-white rounded-2xl sm:rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-xl border border-white/10">
                 <div>
                   <h4 className="font-display text-lg sm:text-xl md:text-2xl font-bold text-white mb-3">
-                    Validated HQX Architecture
+                    {currentDomain.solutionTitle || 'Validated HQX Architecture'}
                   </h4>
 
                   <p className="font-body text-xs sm:text-sm text-white/80 font-light leading-relaxed mb-6">
@@ -775,7 +780,7 @@ export default function EudaimonicTransformation() {
 
                   {/* Secondary Interventions */}
                   <div className="space-y-2.5 mb-6">
-                    {currentDomain.interventions.slice(1, 4).map((sol, idx) => (
+                    {currentDomain.interventions.slice(1).map((sol, idx) => (
                       <div key={idx} className="flex items-start gap-2.5 text-xs sm:text-[15px] text-white/90">
                         <CheckCircle2 className="w-4 h-4 text-hq-yellow mt-0.5 shrink-0" />
                         <span className="font-light leading-relaxed">{sol}</span>
@@ -784,17 +789,17 @@ export default function EudaimonicTransformation() {
                   </div>
 
                   <div className="text-white/40 text-xs font-mono">
-                    HQX Behavioral Protocol • Empirically Calibrated
+                    {currentDomain.protocolNote || 'HQX Behavioral Protocol • Empirically Calibrated'}
                   </div>
                 </div>
 
                 {/* Right Card Footer: Solution Button in Normal Case */}
                 <div className="flex justify-end pt-6 border-t border-white/10 mt-6">
                   <Link
-                    to="/well-being-ethos"
+                    to={currentDomain.ctaLink || '/well-being-ethos'}
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white text-black font-semibold text-sm hover:bg-hq-yellow hover:text-black transition-all shadow-sm"
                   >
-                    <span>Solution</span>
+                    <span>{currentDomain.ctaLabel || 'Solution'}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
