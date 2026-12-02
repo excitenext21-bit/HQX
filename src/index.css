@@ -203,16 +203,17 @@ html.dark .bg-hq-yellow:focus {
 }
 
 /* Corporate Partner Marquee - Default: Yellow background, Black text & logos */
-.bg-hq-yellow .animate-marquee,
-.bg-hq-yellow .animate-marquee *,
-html.dark .bg-hq-yellow .animate-marquee,
-html.dark .bg-hq-yellow .animate-marquee * {
-  color: var(--hq-black);
+.bg-hq-yellow > .animate-marquee,
+.bg-hq-yellow:not(.marquee-dark) .animate-marquee,
+.bg-hq-yellow:not(.marquee-dark) .animate-marquee *,
+html.dark .bg-hq-yellow:not(.marquee-dark) .animate-marquee,
+html.dark .bg-hq-yellow:not(.marquee-dark) .animate-marquee * {
+  color: var(--hq-black) !important;
 }
 
-.bg-hq-yellow .marquee-partners-dot,
-html.dark .bg-hq-yellow .marquee-partners-dot {
-  color: rgba(10, 10, 10, 0.4);
+.bg-hq-yellow:not(.marquee-dark) .marquee-partners-dot,
+html.dark .bg-hq-yellow:not(.marquee-dark) .marquee-partners-dot {
+  color: rgba(10, 10, 10, 0.4) !important;
 }
 
 /* Reversed Corporate Partner Marquee - Black background, Yellow text & logos */
@@ -220,19 +221,17 @@ html.dark .bg-hq-yellow .marquee-partners-dot {
 .marquee-dark *,
 .marquee-dark .animate-marquee,
 .marquee-dark .animate-marquee *,
-.bg-hq-yellow .marquee-dark,
-.bg-hq-yellow .marquee-dark *,
 html.dark .marquee-dark,
 html.dark .marquee-dark *,
-html.dark .bg-hq-yellow .marquee-dark,
-html.dark .bg-hq-yellow .marquee-dark * {
+html.dark .marquee-dark .animate-marquee,
+html.dark .marquee-dark .animate-marquee * {
   color: #FFCC00 !important;
 }
 
 .marquee-dark .marquee-partners-dot,
-.bg-hq-yellow .marquee-dark .marquee-partners-dot,
+.marquee-dark .animate-marquee .marquee-partners-dot,
 html.dark .marquee-dark .marquee-partners-dot,
-html.dark .bg-hq-yellow .marquee-dark .marquee-partners-dot {
+html.dark .marquee-dark .animate-marquee .marquee-partners-dot {
   color: rgba(255, 204, 0, 0.45) !important;
 }
 
@@ -598,9 +597,18 @@ main .bg-hq-yellow :is(p, h1, h2, h3, h4, h5, h6, span, strong, b, a, li):not(.t
 
 /* Explicit high-contrast rules for dark marquee track inside yellow sections or footer */
 .marquee-dark,
-.marquee-dark span,
-.marquee-dark svg {
-  color: var(--hq-yellow) !important;
+.marquee-dark .marquee-partners-track,
+.marquee-dark .marquee-partners-track span,
+.marquee-dark .marquee-partners-track svg,
+.bg-hq-yellow .marquee-dark .marquee-partners-track,
+.bg-hq-yellow .marquee-dark .marquee-partners-track span,
+.bg-hq-yellow .marquee-dark .marquee-partners-track svg {
+  color: #FFCC00 !important;
+}
+
+.marquee-dark .marquee-partners-track .marquee-partners-dot,
+.bg-hq-yellow .marquee-dark .marquee-partners-track .marquee-partners-dot {
+  color: rgba(255, 204, 0, 0.45) !important;
 }
 
 /* Guarantee high-contrast text on dark buttons even inside yellow or light containers */
