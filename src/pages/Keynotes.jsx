@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Sparkles, Mic2, ShieldCheck, Coins, Zap, Users, Target, MessageSquare, Heart, Sun, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import ConferenceStage3D from '../components/keynotes/ConferenceStage3D';
 import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 
 export default function Keynotes() {
   const { getPageHero, getPageSection } = useData();
@@ -50,6 +51,7 @@ export default function Keynotes() {
         const fb = defaultTopics[idx] || defaultTopics[0];
         return {
           ...fb,
+          icon: getLucideIcon(item.iconKey, fb.icon),
           title: item.title || fb.title,
           desc: item.desc || fb.desc,
           duration: item.duration || fb.duration,
@@ -79,7 +81,7 @@ export default function Keynotes() {
 
   const fridayPillars = fridaySec?.extra_json?.items?.length
     ? fridaySec.extra_json.items.map((item, idx) => ({
-        icon: defaultFridayPillars[idx % defaultFridayPillars.length].icon,
+        icon: getLucideIcon(item.iconKey, defaultFridayPillars[idx % defaultFridayPillars.length].icon),
         title: item.title || defaultFridayPillars[idx % defaultFridayPillars.length].title,
         desc: item.desc || defaultFridayPillars[idx % defaultFridayPillars.length].desc
       }))

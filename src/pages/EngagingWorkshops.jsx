@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Clock, Users, ArrowRight, Heart, Lightbulb, Target, Zap, BookOpen } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 
 export default function EngagingWorkshops() {
   const { getPageHero, getPageSection } = useData();
@@ -526,7 +527,7 @@ export default function EngagingWorkshops() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 sm:py-14 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-white/10">
             {benefitItems.slice(0, 3).map((b, idx) => {
-              const IconComp = [Target, Heart, Zap][idx] || Sparkles;
+              const IconComp = getLucideIcon(b.iconKey, [Target, Heart, Zap][idx] || Sparkles);
               const padCls = idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8';
               return (
                 <div key={idx} className={`text-left ${padCls} flex items-start gap-4 group`}>
@@ -594,7 +595,7 @@ export default function EngagingWorkshops() {
             {/* Left Column: 2 Stacked Cards */}
             <div className="lg:col-span-4 flex flex-col gap-5">
               {bentoCards.slice(0, 2).map((card, idx) => {
-                const IconComp = idx === 0 ? Heart : Zap;
+                const IconComp = getLucideIcon(card.iconKey, idx === 0 ? Heart : Zap);
                 return (
                   <div key={idx} className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
                     <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
@@ -648,7 +649,7 @@ export default function EngagingWorkshops() {
             {/* Right Column: 2 Stacked Cards */}
             <div className="lg:col-span-4 flex flex-col gap-5">
               {bentoCards.slice(2, 4).map((card, idx) => {
-                const IconComp = idx === 0 ? Target : Users;
+                const IconComp = getLucideIcon(card.iconKey, idx === 0 ? Target : Users);
                 return (
                   <div key={idx} className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
                     <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">

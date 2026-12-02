@@ -591,12 +591,8 @@ main .bg-hq-yellow :is(p, h1, h2, h3, h4, h5, h6, span, strong, b, a, li):not(.t
 /* Explicit high-contrast rules for dark marquee track inside yellow sections or footer */
 .marquee-dark,
 .marquee-dark span,
-.marquee-dark svg,
-.marquee-partners-track,
-.marquee-partners-track span,
-.marquee-partners-track svg {
+.marquee-dark svg {
   color: var(--hq-yellow) !important;
-  fill: currentColor !important;
 }
 
 /* Guarantee high-contrast text on dark buttons even inside yellow or light containers */

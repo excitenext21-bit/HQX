@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 import {
   Crown,
   GitMerge,
@@ -207,6 +208,7 @@ export default function EudaimonicTransformation() {
       if (k && pillars[k]) {
         pillars[k] = {
           ...pillars[k],
+          icon: getLucideIcon(item.iconKey, pillars[k].icon),
           title: item.title || pillars[k].title,
           subtitle: item.tag || pillars[k].subtitle,
           teaser: item.teaser || pillars[k].teaser,
@@ -237,6 +239,7 @@ export default function EudaimonicTransformation() {
           : ['Executive Audit', 'Somatic Friction', 'EBITDA Drag'];
         matrixDomains[k] = {
           ...matrixDomains[k],
+          icon: getLucideIcon(item.iconKey, matrixDomains[k].icon),
           label: item.title || matrixDomains[k].label,
           image: item.image || matrixDomains[k].image,
           problemSummary: item.problemSummary || 'Chronic cognitive friction and unstructured recovery patterns trigger sustained cortisol elevations, destabilizing middle management and depleting executive decision velocity.',

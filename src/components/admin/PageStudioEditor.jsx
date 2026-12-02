@@ -14,36 +14,14 @@ import {
   Sparkles,
   Plus,
   Trash2,
-  Calendar,
-  Users,
-  MapPin,
-  Clock,
-  Compass,
-  ShieldCheck,
-  Award,
-  Heart,
-  Zap,
-  Target
+  Search,
+  X
 } from 'lucide-react';
 import { useData, INITIAL_PAGE_HEROES, INITIAL_PAGE_CONTENTS } from '../../context/DataContext';
 import { HQX_PAGE_STUDIOS } from '../../data/pageSchemas';
 import { BENEFIT_ICON_OPTIONS, renderBenefitIllustration } from '../../data/benefitIllustrations';
+import { LUCIDE_ICON_LIBRARY, getLucideIcon } from '../../data/lucideIconLibrary';
 import { MediaPickerModal } from './MediaLibraryPanel';
-
-const LUCIDE_ICON_OPTIONS = [
-  { key: 'Calendar', label: 'Calendar', Icon: Calendar },
-  { key: 'Users', label: 'Cohort / Users', Icon: Users },
-  { key: 'MapPin', label: 'Location', Icon: MapPin },
-  { key: 'Clock', label: 'Duration', Icon: Clock },
-  { key: 'Target', label: 'Target', Icon: Target },
-  { key: 'Compass', label: 'Compass', Icon: Compass },
-  { key: 'ShieldCheck', label: 'Shield', Icon: ShieldCheck },
-  { key: 'Globe', label: 'Global', Icon: Globe },
-  { key: 'Award', label: 'Award', Icon: Award },
-  { key: 'Zap', label: 'Energy', Icon: Zap },
-  { key: 'Heart', label: 'Well-Being', Icon: Heart },
-  { key: 'Sparkles', label: 'Sparkles', Icon: Sparkles }
-];
 
 /**
  * Otis-style per-page Section Studio Editor:
@@ -78,6 +56,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
   const [savedBanner, setSavedBanner] = useState('');
   const [uploadingKey, setUploadingKey] = useState('');
   const [pickerTarget, setPickerTarget] = useState(null); // { type: 'hero' } | { type: 'section', key }
+  const [iconPickerTarget, setIconPickerTarget] = useState(null); // { mode: 'benefit' | 'lucide', key, itemIdx, currentKey }
+  const [iconSearch, setIconSearch] = useState('');
 
   useEffect(() => {
     setSelectedSlug(initialSlug);
@@ -728,6 +708,61 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                       <Trash2 className="w-3.5 h-3.5" />
                                     </button>
                                   </div>
+                                  {secDef.hasBenefitIconPicker && (() => {
+                                    const activeKey = item.iconKey || BENEFIT_ICON_OPTIONS[itemIdx % 6].key;
+                                    const activeLabel = BENEFIT_ICON_OPTIONS.find((o) => o.key === activeKey)?.label || activeKey;
+                                    return (
+                                      <div className="flex items-center justify-between gap-3 bg-[#18191D]/70 border border-white/[0.06] rounded-lg px-3 py-2">
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                          <div className="w-10 h-8 rounded bg-white flex items-center justify-center shrink-0 p-0.5">
+                                            {renderBenefitIllustration(activeKey, 'w-9 h-7')}
+                                          </div>
+                                          <div className="min-w-0">
+                                            <div className="font-mono text-[9px] uppercase text-white/40">Isometric Icon</div>
+                                            <div className="text-[11px] text-white/85 font-medium truncate">{activeLabel}</div>
+                                          </div>
+                                        </div>
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setIconSearch('');
+                                            setIconPickerTarget({ mode: 'benefit', key: secDef.key, itemIdx, currentKey: activeKey });
+                                          }}
+                                          className="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-amber-400 hover:text-[#111214] text-white text-[11px] font-medium transition-colors shrink-0"
+                                        >
+                                          Select Icon
+                                        </button>
+                                      </div>
+                                    );
+                                  })()}
+                                  {secDef.hasLucideIconPicker && (() => {
+                                    const activeKey = item.iconKey || secDef.defaultIcons?.[itemIdx % (secDef.defaultIcons?.length || 1)] || 'Sparkles';
+                                    const ActiveIcon = getLucideIcon(activeKey);
+                                    const activeLabel = LUCIDE_ICON_LIBRARY.find((o) => o.key === activeKey)?.label || activeKey;
+                                    return (
+                                      <div className="flex items-center justify-between gap-3 bg-[#18191D]/70 border border-white/[0.06] rounded-lg px-3 py-2">
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                          <div className="w-8 h-8 rounded-lg bg-amber-400/15 border border-amber-400/30 text-amber-300 flex items-center justify-center shrink-0">
+                                            <ActiveIcon className="w-4 h-4 stroke-[1.6]" />
+                                          </div>
+                                          <div className="min-w-0">
+                                            <div className="font-mono text-[9px] uppercase text-white/40">Point Icon</div>
+                                            <div className="text-[11px] text-white/85 font-medium truncate">{activeLabel}</div>
+                                          </div>
+                                        </div>
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setIconSearch('');
+                                            setIconPickerTarget({ mode: 'lucide', key: secDef.key, itemIdx, currentKey: activeKey });
+                                          }}
+                                          className="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-amber-400 hover:text-[#111214] text-white text-[11px] font-medium transition-colors shrink-0"
+                                        >
+                                          Select Icon
+                                        </button>
+                                      </div>
+                                    );
+                                  })()}
                                   {secDef.hasValueField ? (
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                                       <input
@@ -1202,65 +1237,6 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           )}
                                         </div>
                                       )}
-                                      {secDef.hasBenefitIconPicker && (
-                                        <div className="pt-2 space-y-1.5">
-                                          <label className="block font-mono text-[9px] uppercase text-white/45">
-                                            HQX Isometric Illustration
-                                          </label>
-                                          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                                            {BENEFIT_ICON_OPTIONS.map((opt) => {
-                                              const selected = (item.iconKey || BENEFIT_ICON_OPTIONS[itemIdx % 6].key) === opt.key;
-                                              return (
-                                                <button
-                                                  key={opt.key}
-                                                  type="button"
-                                                  onClick={() => updateSectionItem(secDef.key, itemIdx, 'iconKey', opt.key)}
-                                                  title={opt.label}
-                                                  className={`p-2 rounded-lg border flex flex-col items-center gap-1 transition-all ${
-                                                    selected
-                                                      ? 'bg-white border-amber-400 ring-2 ring-amber-400/60'
-                                                      : 'bg-white/90 border-white/15 opacity-75 hover:opacity-100'
-                                                  }`}
-                                                >
-                                                  {renderBenefitIllustration(opt.key, 'w-11 h-9')}
-                                                  <span className="text-[9px] font-medium text-[#111214] truncate w-full text-center">
-                                                    {opt.label}
-                                                  </span>
-                                                </button>
-                                              );
-                                            })}
-                                          </div>
-                                        </div>
-                                      )}
-                                      {secDef.hasLucideIconPicker && (
-                                        <div className="pt-2 space-y-1.5">
-                                          <label className="block font-mono text-[9px] uppercase text-white/45">
-                                            Select Icon
-                                          </label>
-                                          <div className="flex flex-wrap gap-1.5">
-                                            {LUCIDE_ICON_OPTIONS.map((opt) => {
-                                              const OptIcon = opt.Icon;
-                                              const selected = (item.iconKey || LUCIDE_ICON_OPTIONS[itemIdx % 3].key) === opt.key;
-                                              return (
-                                                <button
-                                                  key={opt.key}
-                                                  type="button"
-                                                  onClick={() => updateSectionItem(secDef.key, itemIdx, 'iconKey', opt.key)}
-                                                  title={opt.label}
-                                                  className={`px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 text-[10px] transition-all ${
-                                                    selected
-                                                      ? 'bg-amber-400 text-[#111214] border-amber-300 font-semibold'
-                                                      : 'bg-[#18191D] text-white/75 border-white/10 hover:border-white/30'
-                                                  }`}
-                                                >
-                                                  <OptIcon className="w-3.5 h-3.5 stroke-[1.6]" />
-                                                  <span>{opt.label}</span>
-                                                </button>
-                                              );
-                                            })}
-                                          </div>
-                                        </div>
-                                      )}
                                       {secDef.hasRoiTelemetry && (
                                         <div className="pt-2 mt-2 border-t border-white/[0.06] space-y-2.5">
                                           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1398,6 +1374,109 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
           }
         }}
       />
+
+      {/* Icon Library Modal Box (auto-closes on selection) */}
+      {iconPickerTarget && (
+        <div
+          className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          onClick={() => setIconPickerTarget(null)}
+        >
+          <div
+            className="w-full max-w-xl bg-[#18191D] border border-white/15 rounded-2xl shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
+              <div>
+                <h4 className="text-sm font-semibold text-white">
+                  {iconPickerTarget.mode === 'benefit' ? 'HQX Isometric Icon Library' : 'Icon Library'}
+                </h4>
+                <p className="text-[11px] text-white/45">Click an icon to apply it and close</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIconPickerTarget(null)}
+                className="p-1.5 rounded-lg text-white/50 hover:text-white hover:bg-white/10"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {iconPickerTarget.mode === 'lucide' && (
+              <div className="px-5 pt-3">
+                <div className="relative">
+                  <Search className="w-3.5 h-3.5 text-white/40 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={iconSearch}
+                    onChange={(e) => setIconSearch(e.target.value)}
+                    placeholder="Search icons..."
+                    autoFocus
+                    className="w-full bg-[#111214] border border-white/10 rounded-lg pl-8 pr-3 py-2 text-xs text-white outline-none focus:border-amber-400/50"
+                  />
+                </div>
+              </div>
+            )}
+
+            <div className="p-5 max-h-[60vh] overflow-y-auto">
+              {iconPickerTarget.mode === 'benefit' ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {BENEFIT_ICON_OPTIONS.map((opt) => {
+                    const isSelected = iconPickerTarget.currentKey === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => {
+                          updateSectionItem(iconPickerTarget.key, iconPickerTarget.itemIdx, 'iconKey', opt.key);
+                          setIconPickerTarget(null);
+                        }}
+                        className={`p-3 rounded-xl border flex flex-col items-center gap-2 transition-all ${
+                          isSelected
+                            ? 'bg-white border-amber-400 ring-2 ring-amber-400/70'
+                            : 'bg-white/95 border-white/20 hover:scale-[1.02]'
+                        }`}
+                      >
+                        {renderBenefitIllustration(opt.key, 'w-16 h-14')}
+                        <span className="text-[11px] font-semibold text-[#111214] text-center">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div className="grid grid-cols-3 sm:grid-cols-5 gap-2.5">
+                  {LUCIDE_ICON_LIBRARY.filter(
+                    (opt) =>
+                      !iconSearch.trim() ||
+                      opt.label.toLowerCase().includes(iconSearch.toLowerCase()) ||
+                      opt.key.toLowerCase().includes(iconSearch.toLowerCase())
+                  ).map((opt) => {
+                    const OptIcon = opt.Icon;
+                    const isSelected = iconPickerTarget.currentKey === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => {
+                          updateSectionItem(iconPickerTarget.key, iconPickerTarget.itemIdx, 'iconKey', opt.key);
+                          setIconPickerTarget(null);
+                        }}
+                        className={`p-3 rounded-xl border flex flex-col items-center gap-2 transition-all ${
+                          isSelected
+                            ? 'bg-amber-400 text-[#111214] border-amber-300 font-semibold'
+                            : 'bg-[#111214] text-white/80 border-white/10 hover:border-amber-400/50 hover:text-white'
+                        }`}
+                      >
+                        <OptIcon className="w-5 h-5 stroke-[1.6]" />
+                        <span className="text-[10px] truncate w-full text-center">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Save Button (persists bottom-right throughout the Admin Page Studio) */}
       <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">

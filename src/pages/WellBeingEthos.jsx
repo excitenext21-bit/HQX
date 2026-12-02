@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 import { 
   Brain, 
   Heart, 
@@ -132,6 +133,7 @@ export default function WellBeingEthos() {
         return cms
           ? {
               ...p,
+              icon: getLucideIcon(cms.iconKey, p.icon),
               name: cms.title || p.name,
               tagline: cms.tag || p.tagline,
               overview: cms.desc || p.overview,
@@ -545,7 +547,7 @@ export default function WellBeingEthos() {
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 sm:py-14 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-white/10">
             {engagementOutcomes.slice(0, 3).map((out, idx) => {
-              const IconComp = [Target, Zap, Users][idx] || Sparkles;
+              const IconComp = getLucideIcon(out.iconKey, [Target, Zap, Users][idx] || Sparkles);
               const padCls = idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8';
               return (
                 <div key={idx} className={`text-left ${padCls} flex items-start gap-4 group`}>

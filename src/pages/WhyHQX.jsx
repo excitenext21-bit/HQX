@@ -22,6 +22,7 @@ import {
   RotateCcw
 } from 'lucide-react';
 import { STATES_COVERED, GLOBAL_FOOTPRINT_COUNTRIES, useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
 import GlobalFootprintMapSection from '../components/common/GlobalFootprintMapSection';
 
@@ -625,7 +626,7 @@ export default function WhyHQX() {
             {supportiveSec?.is_visible !== false && (
             <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2">
               {supportiveFeatures.slice(0, 4).map((feat, idx) => {
-                const IconComp = [Brain, Award, Calendar, RotateCcw][idx] || Sparkles;
+                const IconComp = getLucideIcon(feat.iconKey, [Brain, Award, Calendar, RotateCcw][idx] || Sparkles);
                 const borderClasses = [
                   'p-5 sm:p-6 lg:p-7 sm:border-r sm:border-b border-black/10',
                   'p-5 sm:p-6 lg:p-7 sm:border-b border-black/10 border-t sm:border-t-0',

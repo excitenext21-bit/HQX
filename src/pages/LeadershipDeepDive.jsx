@@ -20,6 +20,7 @@ import {
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
 import { useData } from '../context/DataContext';
 import { renderBenefitIllustration } from '../data/benefitIllustrations';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 
 export default function LeadershipDeepDive() {
   const { getPageHero, getPageSection } = useData();
@@ -187,6 +188,7 @@ export default function LeadershipDeepDive() {
         const fb = defaultClientEngagements[idx % defaultClientEngagements.length];
         return {
           ...fb,
+          icon: getLucideIcon(item.iconKey, fb.icon),
           client: item.title || fb.client,
           location: item.location || fb.location,
           desc: item.desc || fb.desc,
