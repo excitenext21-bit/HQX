@@ -1,7 +1,26 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useData } from '../../context/DataContext';
 
 const SITE_URL = 'https://happinesssamurai.com';
+
+const ROUTE_TO_SLUG = {
+  '/': 'home',
+  '/about-us': 'about-us',
+  '/founder': 'founder',
+  '/why-hqx': 'why-hqx',
+  '/eudaimonic-transformation': 'eudaimonic-transformation',
+  '/well-being-ethos': 'well-being-ethos',
+  '/leadership-deep-dive': 'leadership-deep-dive',
+  '/engaging-workshops': 'engaging-workshops',
+  '/keynotes': 'keynotes',
+  '/micro-courses': 'micro-courses',
+  '/happyu-app': 'happyu-app',
+  '/team': 'team',
+  '/podcast': 'podcast',
+  '/books': 'books',
+  '/contact': 'contact'
+};
 
 const ROUTE_META = {
   '/': {
@@ -81,27 +100,68 @@ const ROUTE_META = {
   }
 };
 
+function toAbsoluteUrl(urlOrPath) {
+  if (!urlOrPath) return `${SITE_URL}/images/og-preview.jpg`;
+  if (/^https?:\/\//i.test(urlOrPath)) return urlOrPath;
+  return `${SITE_URL}${urlOrPath.startsWith('/') ? '' : '/'}${urlOrPath}`;
+}
+
 export default function RouteSEO() {
   const { pathname } = useLocation();
+  const { getPageSection } = useData();
 
   useEffect(() => {
     const normalized = pathname === '/about' ? '/about-us' : pathname;
-    const meta = ROUTE_META[normalized] || ROUTE_META['/'];
-    document.title = meta.title;
+    const isAdmin = normalized.startsWith('/admin');
+    const slug = ROUTE_TO_SLUG[normalized] || 'home';
+    const fallbackMeta = ROUTE_META[normalized] || ROUTE_META['/'];
+    const seoSec = !isAdmin ? getPageSection(slug, '_seo') : null;
+    const seoExtra = seoSec?.extra_json || {};
 
-    const setMeta = (selector, attr, value) => {
-      let el = document.querySelector(selector);
-      if (el) {
-        el.setAttribute(attr, value);
+    const title = isAdmin
+      ? 'HQX Admin CMS | Happiness Quotient Global'
+      : seoSec?.title || fallbackMeta.title;
+    const description = seoSec?.body_text || fallbackMeta.description;
+    const keywords =
+      seoSec?.subtitle ||
+      'Manny Anchan, HQX, Happiness Samurai, Happiness Quotient Global, Corporate Well-Being, Eudaimonic Transformation, Executive Coaching';
+    const robots = isAdmin ? 'noindex, nofollow' : seoSec?.cta_link || 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
+    const canonicalUrl = seoSec?.cta_label || `${SITE_URL}${normalized}`;
+    const ogTitle = seoExtra.og_title || title;
+    const ogDescription = seoExtra.og_description || description;
+    const ogImage = toAbsoluteUrl(seoSec?.image_url || '/images/og-preview.jpg');
+    const twitterCard = seoExtra.twitter_card || 'summary_large_image';
+    const twitterHandle = seoExtra.twitter_handle || '@MannyAnchan';
+
+    document.title = title;
+
+    const upsertMeta = (attrName, attrValue, content) => {
+      let el = document.querySelector(`meta[${attrName}="${attrValue}"]`);
+      if (!el) {
+        el = document.createElement('meta');
+        el.setAttribute(attrName, attrValue);
+        document.head.appendChild(el);
       }
+      el.setAttribute('content', content);
     };
 
-    setMeta('meta[name="description"]', 'content', meta.description);
-    setMeta('meta[property="og:title"]', 'content', meta.title);
-    setMeta('meta[property="og:description"]', 'content', meta.description);
-    setMeta('meta[property="og:url"]', 'content', `${SITE_URL}${normalized}`);
-    setMeta('meta[name="twitter:title"]', 'content', meta.title);
-    setMeta('meta[name="twitter:description"]', 'content', meta.description);
+    upsertMeta('name', 'description', description);
+    upsertMeta('name', 'keywords', keywords);
+    upsertMeta('name', 'robots', robots);
+
+    upsertMeta('property', 'og:title', ogTitle);
+    upsertMeta('property', 'og:description', ogDescription);
+    upsertMeta('property', 'og:type', 'website');
+    upsertMeta('property', 'og:url', canonicalUrl);
+    upsertMeta('property', 'og:site_name', 'Happiness Quotient Global');
+    upsertMeta('property', 'og:image', ogImage);
+    upsertMeta('property', 'og:image:secure_url', ogImage);
+
+    upsertMeta('name', 'twitter:card', twitterCard);
+    upsertMeta('name', 'twitter:site', twitterHandle);
+    upsertMeta('name', 'twitter:title', ogTitle);
+    upsertMeta('name', 'twitter:description', ogDescription);
+    upsertMeta('name', 'twitter:image', ogImage);
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -109,9 +169,34 @@ export default function RouteSEO() {
       canonical.setAttribute('rel', 'canonical');
       document.head.appendChild(canonical);
     }
-    canonical.setAttribute('href', `${SITE_URL}${normalized}`);
-  }, [pathname]);
+    canonical.setAttribute('href', canonicalUrl);
+
+    if (!isAdmin) {
+      let jsonLdEl = document.getElementById('route-jsonld');
+      if (!jsonLdEl) {
+        jsonLdEl = document.createElement('script');
+        jsonLdEl.id = 'route-jsonld';
+        jsonLdEl.type = 'application/ld+json';
+        document.head.appendChild(jsonLdEl);
+      }
+      jsonLdEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebPage',
+        name: title,
+        description,
+        url: canonicalUrl,
+        primaryImageOfPage: {
+          '@type': 'ImageObject',
+          url: ogImage
+        },
+        isPartOf: {
+          '@type': 'WebSite',
+          name: 'HQX — Happiness Quotient Global',
+          url: SITE_URL
+        }
+      });
+    }
+  }, [pathname, getPageSection]);
 
   return null;
 }
-

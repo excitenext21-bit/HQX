@@ -56,7 +56,7 @@ export const HQX_PAGE_STUDIOS = [
       { key: 'about_hero_stats', label: '2. Hero Docked Stats Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasValueField: true, itemsLabel: 'Docked Stats' },
       { key: 'dedicated_chapters', label: '3. Dedicated Chapters of HQX (3 Rows)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, hasItemImage: true, itemsLabel: 'Interactive Chapters' },
       { key: 'corporate_engagements', label: '4. Corporate Field Engagements & Conclaves', hasImage: false, hasCta: false, hasItems: true, hasLocationField: true, hasItemImage: true, itemsLabel: 'Client Conclaves' },
-      { key: 'global_footprint', label: '5. Global Footprint Counter Banner', hasImage: false, hasCta: false, hideBodyCopy: true },
+      { key: 'global_footprint', label: '5. Global Footprint Counter Banner', hasImage: false, hasCta: false, hideBodyCopy: true, hideSectionText: true },
       { key: 'celebrity_endorsement', label: '6. Celebrity Endorsement & Defining Book Banner', hasImage: true, hasCta: true, hasItems: true, hasItemImage: true, itemsLabel: 'Stacked Mini Book Cards' },
     ]
   },

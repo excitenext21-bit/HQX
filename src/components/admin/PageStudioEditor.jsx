@@ -136,10 +136,18 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
     setSectionForms(map);
 
     const seoSec = pageContents.find((c) => c.page_slug === selectedSlug && c.section_key === '_seo');
+    const seoExtra = seoSec?.extra_json || {};
     setSeoForm({
       meta_title: seoSec?.title || `${currentStudio.label} — HQX Global`,
       meta_description: seoSec?.body_text || currentStudio.description,
-      og_image: seoSec?.image_url || '/images/og-preview.jpg'
+      og_image: seoSec?.image_url || '/images/og-preview.jpg',
+      keywords: seoSec?.subtitle || 'Manny Anchan, HQX, Happiness Samurai, Corporate Well-Being, Eudaimonic Transformation',
+      canonical_url: seoSec?.cta_label || '',
+      robots: seoSec?.cta_link || 'index, follow',
+      og_title: seoExtra.og_title || '',
+      og_description: seoExtra.og_description || '',
+      twitter_card: seoExtra.twitter_card || 'summary_large_image',
+      twitter_handle: seoExtra.twitter_handle || '@MannyAnchan'
     });
 
     if (selectedSlug === 'founder') {
@@ -243,6 +251,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
           updateBook(target.bookId, { cover: item.file_url });
         } else if (target.type === 'facultyImage') {
           updateFaculty(target.memberId, { image: item.file_url });
+        } else if (target.type === 'seoOgImage') {
+          setSeoForm((prev) => ({ ...prev, og_image: item.file_url }));
         } else if (target.type === 'sectionItem') {
           updateSectionItem(target.key, target.itemIdx, 'image', item.file_url);
         } else {
@@ -283,10 +293,19 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
       await savePageContent({
         page_slug: selectedSlug,
         section_key: '_seo',
-        section_label: 'SEO Metadata',
-        title: seoForm.meta_title,
-        body_text: seoForm.meta_description,
-        image_url: seoForm.og_image,
+        section_label: 'SEO & Social Metadata',
+        title: seoForm.meta_title || '',
+        subtitle: seoForm.keywords || '',
+        body_text: seoForm.meta_description || '',
+        image_url: seoForm.og_image || '/images/og-preview.jpg',
+        cta_label: seoForm.canonical_url || '',
+        cta_link: seoForm.robots || 'index, follow',
+        extra_json: {
+          og_title: seoForm.og_title || '',
+          og_description: seoForm.og_description || '',
+          twitter_card: seoForm.twitter_card || 'summary_large_image',
+          twitter_handle: seoForm.twitter_handle || '@MannyAnchan'
+        },
         is_visible: true,
         sort_order: 99
       });
@@ -591,17 +610,17 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                             onClick={() =>
                               setHeroForm((prev) => ({
                                 ...prev,
-                                media_type: prev.media_type === 'hidden' ? 'image' : 'hidden'
+                                cta_secondary_label: prev.cta_secondary_label === 'hidden' ? '' : 'hidden'
                               }))
                             }
                             className={`text-[10px] font-mono uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5 border ${
-                              heroForm.media_type !== 'hidden'
+                              heroForm.cta_secondary_label !== 'hidden'
                                 ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
                                 : 'bg-red-500/10 text-red-300 border-red-500/25'
                             }`}
                           >
-                            {heroForm.media_type !== 'hidden' ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-                            <span>{heroForm.media_type !== 'hidden' ? 'Visible' : 'Hidden'}</span>
+                            {heroForm.cta_secondary_label !== 'hidden' ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                            <span>{heroForm.cta_secondary_label !== 'hidden' ? 'Visible' : 'Hidden'}</span>
                           </button>
                         </div>
 
@@ -932,6 +951,7 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
 
                     {open && (
                       <div className="px-5 pb-5 pt-3 border-t border-white/[0.07] space-y-4 text-xs">
+                        {!(secDef.hasValueField || secDef.hideSectionText) && (
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Title</label>
@@ -952,8 +972,9 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                             />
                           </div>
                         </div>
+                        )}
 
-                        {!secDef.hideBodyCopy && (
+                        {!(secDef.hideBodyCopy || secDef.hasValueField || secDef.hideSectionText) && (
                           <div>
                             <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Body Copy</label>
                             <textarea
@@ -1025,7 +1046,7 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                               <span className="font-mono text-[10px] uppercase text-white/55">
                                 {secDef.itemsLabel || 'Section Items'} ({(sec.extra_json?.items || []).length})
                               </span>
-                              {!secDef.disableAddRow && (
+                              {!(secDef.disableAddRow || secDef.hasValueField) && (
                                 <button
                                   type="button"
                                   onClick={() => addSectionItem(secDef.key)}
@@ -1044,14 +1065,16 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                     <span className="font-mono text-[10px] text-amber-400 font-bold">
                                       {String(itemIdx + 1).padStart(2, '0')}
                                     </span>
-                                    <button
-                                      type="button"
-                                      onClick={() => removeSectionItem(secDef.key, itemIdx)}
-                                      className="p-1 text-red-400 hover:bg-red-500/10 rounded"
-                                      title="Remove row"
-                                    >
-                                      <Trash2 className="w-3.5 h-3.5" />
-                                    </button>
+                                    {!(secDef.disableAddRow || secDef.hasValueField) && (
+                                      <button
+                                        type="button"
+                                        onClick={() => removeSectionItem(secDef.key, itemIdx)}
+                                        className="p-1 text-red-400 hover:bg-red-500/10 rounded"
+                                        title="Remove row"
+                                      >
+                                        <Trash2 className="w-3.5 h-3.5" />
+                                      </button>
+                                    )}
                                   </div>
                                   {secDef.hasBenefitIconPicker && (() => {
                                     const activeKey = item.iconKey || BENEFIT_ICON_OPTIONS[itemIdx % 6].key;
@@ -1846,38 +1869,193 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
               })}
             </div>
           ) : (
-            /* SEO TAB */
-            <div className="bg-[#18191D] border border-white/[0.08] rounded-xl p-6 space-y-4 text-xs">
-              <div>
-                <h3 className="text-sm font-semibold text-white">SEO &amp; Open Graph Metadata</h3>
-                <p className="text-[11px] text-white/45 mt-0.5">Configure search title, meta description, and social share preview for {currentStudio.label}.</p>
+            /* SEO & SOCIAL PREVIEW (SMM) TAB */
+            <div className="space-y-6 text-xs">
+              <div className="bg-[#18191D] border border-white/[0.08] rounded-xl p-6 space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-white">Search Engine Optimization (SEO)</h3>
+                  <p className="text-[11px] text-white/45 mt-0.5">
+                    Configure Google search title, meta description, keywords, canonical URL, and indexing rules for {currentStudio.label}.
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="font-mono text-[10px] uppercase text-white/50">Meta Title (Recommended 50–60 chars)</label>
+                    <span className={`font-mono text-[10px] ${(seoForm.meta_title || '').length > 65 ? 'text-amber-400' : 'text-white/40'}`}>
+                      {(seoForm.meta_title || '').length} chars
+                    </span>
+                  </div>
+                  <input
+                    type="text"
+                    value={seoForm.meta_title || ''}
+                    onChange={(e) => setSeoForm({ ...seoForm, meta_title: e.target.value })}
+                    className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                  />
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="font-mono text-[10px] uppercase text-white/50">Meta Description (Recommended 140–160 chars)</label>
+                    <span className={`font-mono text-[10px] ${(seoForm.meta_description || '').length > 165 ? 'text-amber-400' : 'text-white/40'}`}>
+                      {(seoForm.meta_description || '').length} chars
+                    </span>
+                  </div>
+                  <textarea
+                    rows={3}
+                    value={seoForm.meta_description || ''}
+                    onChange={(e) => setSeoForm({ ...seoForm, meta_description: e.target.value })}
+                    className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Focus Keywords (comma-separated)</label>
+                  <input
+                    type="text"
+                    value={seoForm.keywords || ''}
+                    onChange={(e) => setSeoForm({ ...seoForm, keywords: e.target.value })}
+                    placeholder="Manny Anchan, HQX, Corporate Well-Being, Eudaimonic Transformation"
+                    className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Search Engine Crawlability (Robots)</label>
+                    <select
+                      value={seoForm.robots || 'index, follow'}
+                      onChange={(e) => setSeoForm({ ...seoForm, robots: e.target.value })}
+                      className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                    >
+                      <option value="index, follow">index, follow (Allow Crawling &amp; Indexing)</option>
+                      <option value="noindex, follow">noindex, follow (Hide from Search, Follow Links)</option>
+                      <option value="noindex, nofollow">noindex, nofollow (Block Crawling)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Canonical URL (Optional Override)</label>
+                    <input
+                      type="text"
+                      value={seoForm.canonical_url || ''}
+                      onChange={(e) => setSeoForm({ ...seoForm, canonical_url: e.target.value })}
+                      placeholder={`https://happinesssamurai.com${currentStudio.route}`}
+                      className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none focus:border-white/30"
+                    />
+                  </div>
+                </div>
               </div>
-              <div>
-                <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Meta Title</label>
-                <input
-                  type="text"
-                  value={seoForm.meta_title}
-                  onChange={(e) => setSeoForm({ ...seoForm, meta_title: e.target.value })}
-                  className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Meta Description</label>
-                <textarea
-                  rows={3}
-                  value={seoForm.meta_description}
-                  onChange={(e) => setSeoForm({ ...seoForm, meta_description: e.target.value })}
-                  className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
-                />
-              </div>
-              <div>
-                <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">OG Share Image URL</label>
-                <input
-                  type="text"
-                  value={seoForm.og_image}
-                  onChange={(e) => setSeoForm({ ...seoForm, og_image: e.target.value })}
-                  className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
-                />
+
+              <div className="bg-[#18191D] border border-white/[0.08] rounded-xl p-6 space-y-4">
+                <div>
+                  <h3 className="text-sm font-semibold text-white">Social Media Marketing (Open Graph &amp; X / Twitter)</h3>
+                  <p className="text-[11px] text-white/45 mt-0.5">
+                    Customize how this page appears when shared on LinkedIn, WhatsApp, Facebook, and X (Twitter).
+                  </p>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Social Share Title (Defaults to Meta Title)</label>
+                    <input
+                      type="text"
+                      value={seoForm.og_title || ''}
+                      onChange={(e) => setSeoForm({ ...seoForm, og_title: e.target.value })}
+                      placeholder={seoForm.meta_title || ''}
+                      className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                    />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <div>
+                      <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">X / Twitter Card</label>
+                      <select
+                        value={seoForm.twitter_card || 'summary_large_image'}
+                        onChange={(e) => setSeoForm({ ...seoForm, twitter_card: e.target.value })}
+                        className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none"
+                      >
+                        <option value="summary_large_image">Large Image Card</option>
+                        <option value="summary">Compact Summary</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">X Handle</label>
+                      <input
+                        type="text"
+                        value={seoForm.twitter_handle || '@MannyAnchan'}
+                        onChange={(e) => setSeoForm({ ...seoForm, twitter_handle: e.target.value })}
+                        className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Social Share Description (Defaults to Meta Description)</label>
+                  <textarea
+                    rows={2}
+                    value={seoForm.og_description || ''}
+                    onChange={(e) => setSeoForm({ ...seoForm, og_description: e.target.value })}
+                    placeholder={seoForm.meta_description || ''}
+                    className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                  />
+                </div>
+
+                <div>
+                  <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">OG / Social Share Image (Recommended 1200×630)</label>
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      type="text"
+                      value={seoForm.og_image || ''}
+                      onChange={(e) => setSeoForm({ ...seoForm, og_image: e.target.value })}
+                      placeholder="/images/og-preview.jpg"
+                      className="flex-1 min-w-[200px] bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white font-mono outline-none"
+                    />
+                    <label className="cursor-pointer px-3.5 py-2 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                      <Upload className="w-3.5 h-3.5" />
+                      <span>{uploadingKey === 'seoOgImage' ? 'Uploading...' : 'Upload'}</span>
+                      <input type="file" className="hidden" accept="image/*" onChange={(e) => handleDirectUpload(e, { type: 'seoOgImage' })} />
+                    </label>
+                    <button
+                      type="button"
+                      onClick={() => setPickerTarget({ type: 'seoOgImage' })}
+                      className="px-3.5 py-2 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                    >
+                      <ImageIcon className="w-3.5 h-3.5" />
+                      <span>Library</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* Live Previews */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 pt-3 border-t border-white/[0.07]">
+                  <div className="bg-[#111214] border border-white/10 rounded-xl p-4 space-y-1.5">
+                    <div className="font-mono text-[9px] uppercase text-amber-400">Google Search Preview</div>
+                    <div className="text-[11px] text-emerald-400 truncate">
+                      {seoForm.canonical_url || `https://happinesssamurai.com${currentStudio.route}`}
+                    </div>
+                    <div className="text-sm font-medium text-blue-400 truncate">
+                      {seoForm.meta_title || `${currentStudio.label} — HQX Global`}
+                    </div>
+                    <div className="text-[11px] text-white/60 line-clamp-2 leading-relaxed">
+                      {seoForm.meta_description || currentStudio.description}
+                    </div>
+                  </div>
+
+                  <div className="bg-[#111214] border border-white/10 rounded-xl overflow-hidden flex items-stretch">
+                    {seoForm.og_image && (
+                      <img src={seoForm.og_image} alt="OG Preview" className="w-28 object-cover shrink-0 border-r border-white/10" />
+                    )}
+                    <div className="p-3 min-w-0 flex flex-col justify-center">
+                      <div className="font-mono text-[9px] uppercase text-white/40 mb-1">Social Share Card</div>
+                      <div className="text-xs font-semibold text-white truncate">
+                        {seoForm.og_title || seoForm.meta_title || currentStudio.label}
+                      </div>
+                      <div className="text-[11px] text-white/55 line-clamp-2 mt-0.5">
+                        {seoForm.og_description || seoForm.meta_description || currentStudio.description}
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           )}
@@ -1894,6 +2072,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
             updateBook(pickerTarget.bookId, { cover: url });
           } else if (pickerTarget.type === 'facultyImage') {
             updateFaculty(pickerTarget.memberId, { image: url });
+          } else if (pickerTarget.type === 'seoOgImage') {
+            setSeoForm((prev) => ({ ...prev, og_image: url }));
           } else if (pickerTarget.type === 'sectionItem') {
             updateSectionItem(pickerTarget.key, pickerTarget.itemIdx, 'image', url);
           } else {

@@ -21,7 +21,7 @@ export default function Team() {
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
       {/* Interactive Multi-Column Auto-Advancing Hero Slider */}
-      {teamHero?.media_type !== 'hidden' && (
+      {teamHero?.cta_secondary_label !== 'hidden' && (
         <TeamHeroSlider faculty={faculty} onSelectMember={setSelectedMember} />
       )}
 

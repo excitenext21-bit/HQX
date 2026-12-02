@@ -35,9 +35,7 @@ import {
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import AdminDashboardPanel from '../components/admin/AdminDashboardPanel';
-import HeroManagerPanel from '../components/admin/HeroManagerPanel';
 import MediaLibraryPanel from '../components/admin/MediaLibraryPanel';
-import IconsManagerPanel from '../components/admin/IconsManagerPanel';
 import ContactSocialPanel from '../components/admin/ContactSocialPanel';
 import EnquiriesInboxPanel from '../components/admin/EnquiriesInboxPanel';
 import GlobalBannersPanel from '../components/admin/GlobalBannersPanel';
@@ -537,9 +535,7 @@ export default function AdminCMS() {
               onBack={() => setActiveTab('dashboard')}
             />
           )}
-          {activeTab === 'heroes' && <HeroManagerPanel />}
           {activeTab === 'media' && <MediaLibraryPanel />}
-          {activeTab === 'icons' && <IconsManagerPanel />}
           {activeTab === 'settings' && <ContactSocialPanel />}
           {activeTab === 'global-banners' && <GlobalBannersPanel />}
           {activeTab === 'inquiries' && <EnquiriesInboxPanel />}
