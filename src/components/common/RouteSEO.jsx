@@ -111,7 +111,8 @@ export default function RouteSEO() {
   const { getPageSection } = useData();
 
   useEffect(() => {
-    const normalized = pathname === '/about' ? '/about-us' : pathname;
+    const cleanPath = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+    const normalized = cleanPath === '/about' ? '/about-us' : cleanPath;
     const isAdmin = normalized.startsWith('/admin');
     const slug = ROUTE_TO_SLUG[normalized] || 'home';
     const fallbackMeta = ROUTE_META[normalized] || ROUTE_META['/'];
