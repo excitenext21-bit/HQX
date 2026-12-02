@@ -2480,13 +2480,13 @@ export const INITIAL_PAGE_CONTENTS = [
     cta_link: '',
     extra_json: {
       items: [
-        { publication: 'Mid-Day', title: 'Mid-Day Article', desc: "Manny Anchan, best selling author unveils his new book Happiness Samurai featuring Bollywood Superstar John Abraham's beautiful and heartfelt candid foreword.", image: '/images/media/press_1.jpg' },
-        { publication: 'Influencive', title: 'Influencive Article', desc: 'Manny Anchan the author, entrepreneur and TEDx speaker from India who is inspiring impressionable minds with his recent TEDx talk, known as the Happiness Maverick of India.', image: '/images/media/press_2.jpg' },
-        { publication: 'Fox Interviewer', title: 'Fox Interviewer Article', desc: "Profiling Manny Anchan's global corporate leadership methodology and international well-being roadmaps.", image: '/images/media/press_3.jpg' },
-        { publication: 'Net News Ledger', title: 'Net News Ledger Article', desc: 'Global perspective on purpose-driven leadership and eudaimonic transformation.', image: '/images/media/press_4.jpg' },
-        { publication: 'US Times Now', title: 'US Times Now Article', desc: 'Best selling author and Happiness Maverick Manny Anchan speaking at TEDx about his journey.', image: '/images/media/press_1.jpg' },
-        { publication: 'PressReader', title: 'PressReader Global Feature', desc: 'Feature on enterprise employee engagement, mental health, and functional well-being across Asia.', image: '/images/media/press_2.jpg' },
-        { publication: 'News Track Live', title: 'News Track Live Article', desc: 'In-depth coverage of the 100-day Ikigai program and nationwide wellness footprint.', image: '/images/media/press_3.jpg' }
+        { publication: 'Mid-Day', title: 'Mid-Day Article', desc: "Manny Anchan, best selling author unveils his new book Happiness Samurai featuring Bollywood Superstar John Abraham's beautiful and heartfelt candid foreword.", image: '/images/celebrity/john_abraham_manny_book_color.jpg' },
+        { publication: 'Influencive', title: 'Influencive Article', desc: 'Manny Anchan the author, entrepreneur and TEDx speaker from India who is inspiring impressionable minds with his recent TEDx talk, known as the Happiness Maverick of India.', image: '/images/hero_showcase/manny_tedx_navrachana.jpg' },
+        { publication: 'Fox Interviewer', title: 'Fox Interviewer Article', desc: "Profiling Manny Anchan's global corporate leadership methodology and international well-being roadmaps.", image: '/images/hero_showcase/manny_ageas_keynote_stage.jpg' },
+        { publication: 'Net News Ledger', title: 'Net News Ledger Article', desc: 'Global perspective on purpose-driven leadership and eudaimonic transformation.', image: '/images/hero_showcase/manny_amana_keynote.jpg' },
+        { publication: 'US Times Now', title: 'US Times Now Article', desc: 'Best selling author and Happiness Maverick Manny Anchan speaking at TEDx about his journey.', image: '/images/hero_showcase/founder_hero_keynote_speaking.jpg' },
+        { publication: 'PressReader', title: 'PressReader Global Feature', desc: 'Feature on enterprise employee engagement, mental health, and functional well-being across Asia.', image: '/images/hero_showcase/manny_roundtable_engagement.jpg' },
+        { publication: 'News Track Live', title: 'News Track Live Article', desc: 'In-depth coverage of the 100-day Ikigai program and nationwide wellness footprint.', image: '/images/linkedin/au-bank-awards.jpg' }
       ]
     },
     sort_order: 2,
