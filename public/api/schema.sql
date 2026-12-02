@@ -147,12 +147,12 @@ CREATE TABLE IF NOT EXISTS `cms_collections` (
 -- Default site settings row
 INSERT IGNORE INTO `site_settings` (`id`) VALUES (1);
 
--- Default Admin User: admin@hqxglobal.com / HQXAdmin@2026
+-- Default Admin User: admin@happinesssamurai.com / India@9819802672
 -- IMPORTANT: Change this password immediately after first login!
 INSERT IGNORE INTO `admin_users` (`name`, `email`, `password_hash`, `role`)
 VALUES (
   'HQX Super Admin',
-  'admin@hqxglobal.com',
+  'admin@happinesssamurai.com',
   '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi',
   'super_admin'
 );

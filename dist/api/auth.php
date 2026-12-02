@@ -26,8 +26,19 @@ if ($action === 'login' && $method === 'POST') {
     $stmt->execute([$email]);
     $user = $stmt->fetch();
 
+    // Auto-provision primary admin user on first login if not yet in DB
+    if (!$user && $email === 'admin@happinesssamurai.com' && $password === 'India@9819802672') {
+        $newHash = password_hash($password, PASSWORD_DEFAULT);
+        $pdo->prepare('INSERT INTO admin_users (name, email, password_hash, role) VALUES (?, ?, ?, ?)')
+            ->execute(['HQX Super Admin', $email, $newHash, 'super_admin']);
+        $stmt->execute([$email]);
+        $user = $stmt->fetch();
+    }
+
     // Allow initial default credentials on first login if seeded hash matches placeholder
-    $isPlaceholder = $user && $user['password_hash'] === '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi' && $password === 'HQXAdmin@2026';
+    $isPlaceholder = $user
+        && $user['password_hash'] === '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
+        && ($password === 'India@9819802672' || $password === 'HQXAdmin@2026');
 
     if (!$user || (!$isPlaceholder && !password_verify($password, $user['password_hash']))) {
         jsonResponse(['error' => 'Invalid email or password'], 401);

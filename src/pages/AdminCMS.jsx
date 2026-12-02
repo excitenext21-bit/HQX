@@ -98,7 +98,7 @@ export default function AdminCMS() {
   const searchInputRef = useRef(null);
 
   // Auth state
-  const [loginEmail, setLoginEmail] = useState('admin@hqxglobal.com');
+  const [loginEmail, setLoginEmail] = useState('admin@happinesssamurai.com');
   const [loginPassword, setLoginPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [loggingIn, setLoggingIn] = useState(false);
@@ -457,7 +457,7 @@ export default function AdminCMS() {
             {!sidebarCollapsed && (
               <div className="min-w-0">
                 <div className="text-xs font-medium text-white truncate">{adminUser?.name || 'HQX Super Admin'}</div>
-                <div className="text-[10px] font-mono text-white/45 truncate">{adminUser?.email || 'admin@hqxglobal.com'}</div>
+                <div className="text-[10px] font-mono text-white/45 truncate">{adminUser?.email || 'admin@happinesssamurai.com'}</div>
               </div>
             )}
           </div>

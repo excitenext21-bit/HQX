@@ -166,7 +166,14 @@ export default function Contact() {
                 : [
                     { title: phone, desc: 'Manny Anchan Executive Office', iconKey: 'Phone' },
                     { title: email, desc: 'Response within 24 business hours', iconKey: 'Mail' },
-                    { title: 'HAPPINESS QUOTIENT GLOBAL PRIVATE LIMITED', desc: siteSettings?.office_address || '203/B, Koteshwar Palace, Jeeva Mahale Marg, Andheri East, Mumbai, Maharashtra', iconKey: 'MapPin' }
+                    {
+                      title: 'STUDIO',
+                      desc:
+                        siteSettings?.office_address && siteSettings.office_address !== 'Mumbai, India • Global Advisory'
+                          ? siteSettings.office_address
+                          : 'HQx Studio, Floor 2, A 9/10\n77 Bandra Beach View Building\nAbove Society Stores, Next to\nChimbai Police Chowky\nBandra West, Mumbai 400050, India',
+                      iconKey: 'MapPin'
+                    }
                   ]
               ).map((channel, idx) => {
                 const ChannelIcon = getLucideIcon(channel.iconKey, idx === 0 ? Phone : idx === 1 ? Mail : MapPin);
@@ -179,7 +186,7 @@ export default function Contact() {
                       <div className="font-display text-base font-bold text-hq-black">
                         {channel.title}
                       </div>
-                      <div className="text-xs text-hq-black/65 font-light mt-0.5 leading-relaxed">
+                      <div className="text-xs text-hq-black/65 font-light mt-0.5 leading-relaxed whitespace-pre-line">
                         {channel.desc}
                       </div>
                     </div>

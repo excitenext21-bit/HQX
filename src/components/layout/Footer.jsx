@@ -65,6 +65,16 @@ export default function Footer() {
               <span className="inline-block w-4 h-[2px] bg-hq-black/80" aria-hidden="true" />
               <span>{siteSettings?.footer_author || 'Manny Anchan'}</span>
             </p>
+            <div className="mt-5 pt-4 border-t border-hq-black/15">
+              <div className="font-mono text-[10px] font-bold uppercase tracking-widest text-hq-black mb-1">
+                STUDIO
+              </div>
+              <p className="font-body text-xs sm:text-[13px] text-hq-black/80 leading-relaxed whitespace-pre-line font-medium">
+                {siteSettings?.office_address && siteSettings.office_address !== 'Mumbai, India • Global Advisory'
+                  ? siteSettings.office_address
+                  : 'HQx Studio, Floor 2, A 9/10\n77 Bandra Beach View Building\nAbove Society Stores, Next to\nChimbai Police Chowky\nBandra West, Mumbai 400050, India'}
+              </p>
+            </div>
           </div>
 
           {/* Right: Stacked Label + 2-Column Compact Links with Arrow */}

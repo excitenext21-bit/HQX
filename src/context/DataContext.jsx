@@ -964,7 +964,8 @@ const INITIAL_INQUIRIES = [
 export const INITIAL_SITE_SETTINGS = {
   contact_phone: '+91 97001 00800',
   contact_email: 'connect@hqxglobal.com',
-  office_address: 'Mumbai, India • Global Advisory',
+  office_address:
+    'HQx Studio, Floor 2, A 9/10\n77 Bandra Beach View Building\nAbove Society Stores, Next to\nChimbai Police Chowky\nBandra West, Mumbai 400050, India',
   whatsapp_number: '+919700100800',
   website_url: 'https://hqxglobal.com',
   social_x: 'https://x.com/MannyAnchan',
