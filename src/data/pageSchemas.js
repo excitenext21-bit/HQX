@@ -280,7 +280,6 @@ export const HQX_PAGE_STUDIOS = [
         hasImage: false,
         hasCta: false,
         hasItems: true,
-        hasItemImage: true,
         hasPillarFields: true,
         hasBreakdownField: true,
         itemsLabel: 'Flourishing Pillars (5)',
