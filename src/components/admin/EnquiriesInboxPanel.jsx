@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Search, Download, Trash2, RefreshCw, MessageSquare } from 'lucide-react';
+import { Search, Download, Trash2, RefreshCw, MessageSquare, ChevronDown } from 'lucide-react';
 import { useData } from '../../context/DataContext';
 
 const STATUS_OPTIONS = ['All', 'Pending', 'In Progress', 'Contacted', 'Resolved', 'Archived'];
@@ -19,6 +19,11 @@ export default function EnquiriesInboxPanel() {
   const [search, setSearch] = useState('');
   const [editingNotesId, setEditingNotesId] = useState(null);
   const [notesDraft, setNotesDraft] = useState('');
+  const [expandedIds, setExpandedIds] = useState({});
+
+  const toggleEnquiry = (id) => {
+    setExpandedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   useEffect(() => {
     if (apiConnected && authToken) {
@@ -73,7 +78,27 @@ export default function EnquiriesInboxPanel() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {filtered.length > 0 && (() => {
+            const allExpanded = filtered.every((inq) => Boolean(expandedIds[inq.id]));
+            return (
+              <button
+                type="button"
+                onClick={() => {
+                  const next = {};
+                  if (!allExpanded) {
+                    filtered.forEach((inq) => {
+                      next[inq.id] = true;
+                    });
+                  }
+                  setExpandedIds(next);
+                }}
+                className="px-3.5 py-2 bg-[#18191D] border border-white/10 rounded-lg text-xs font-mono text-white/80 hover:bg-white/[0.08] transition-colors"
+              >
+                {allExpanded ? 'Collapse All' : 'Expand All'}
+              </button>
+            );
+          })()}
           {apiConnected && authToken && (
             <button
               type="button"
@@ -127,9 +152,24 @@ export default function EnquiriesInboxPanel() {
             No enquiries match your current filter.
           </div>
         ) : (
-          filtered.map((inq) => (
-            <div key={inq.id} className="bg-[#18191D] border border-white/[0.08] rounded-xl p-5 space-y-4">
-              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-white/[0.07]">
+          filtered.map((inq) => {
+            const isOpen = Boolean(expandedIds[inq.id]);
+            return (
+            <div key={inq.id} className="bg-[#18191D] border border-white/[0.08] rounded-xl overflow-hidden transition-colors">
+              <div
+                role="button"
+                tabIndex={0}
+                onClick={() => toggleEnquiry(inq.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    toggleEnquiry(inq.id);
+                  }
+                }}
+                className={`p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3 cursor-pointer hover:bg-white/[0.02] transition-colors ${
+                  isOpen ? 'pb-4 border-b border-white/[0.07]' : ''
+                }`}
+              >
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-semibold text-white">{inq.name}</h3>
@@ -139,6 +179,11 @@ export default function EnquiriesInboxPanel() {
                     {inq.designation && (
                       <span className="text-[11px] text-white/50">({inq.designation})</span>
                     )}
+                    {!isOpen && inq.program && (
+                      <span className="text-[11px] font-mono text-amber-300/90 bg-amber-400/10 border border-amber-400/20 px-2 py-0.5 rounded">
+                        {inq.program}
+                      </span>
+                    )}
                   </div>
                   <div className="text-[11px] font-mono text-white/50 mt-1 flex flex-wrap gap-3">
                     <span>Email: {inq.email}</span>
@@ -147,7 +192,7 @@ export default function EnquiriesInboxPanel() {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
                   <select
                     value={inq.status || 'Pending'}
                     onChange={(e) => updateInquiryStatus(inq.id, e.target.value)}
@@ -177,58 +222,71 @@ export default function EnquiriesInboxPanel() {
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => toggleEnquiry(inq.id)}
+                    aria-label={isOpen ? 'Collapse enquiry details' : 'Expand enquiry details'}
+                    className="p-2 text-white/60 hover:text-white hover:bg-white/[0.06] rounded-lg transition-colors"
+                  >
+                    <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180 text-amber-300' : ''}`} />
+                  </button>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-[#111214]/80 border border-white/[0.06] p-3.5 rounded-lg text-white/80">
-                <div><span className="font-mono text-[10px] uppercase text-white/40 block">Program</span>{inq.program || 'General'}</div>
-                <div><span className="font-mono text-[10px] uppercase text-white/40 block">Cohort Size</span>{inq.headcount || '—'}</div>
-                <div><span className="font-mono text-[10px] uppercase text-white/40 block">Preferred Date</span>{inq.preferredDate || '—'}</div>
-              </div>
-
-              {inq.message && (
-                <p className="text-xs text-white/75 leading-relaxed bg-[#111214]/50 p-3.5 rounded-lg border border-white/[0.05]">
-                  {inq.message}
-                </p>
-              )}
-
-              <div className="pt-1">
-                {editingNotesId === inq.id ? (
-                  <div className="flex gap-2">
-                    <input
-                      type="text"
-                      value={notesDraft}
-                      onChange={(e) => setNotesDraft(e.target.value)}
-                      placeholder="Add internal follow-up notes..."
-                      className="flex-1 bg-[#111214] border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-white/30"
-                    />
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updateInquiryNotes(inq.id, notesDraft);
-                        setEditingNotesId(null);
-                      }}
-                      className="px-3 py-1.5 bg-white text-[#111214] rounded-lg text-xs font-semibold"
-                    >
-                      Save Note
-                    </button>
+              {isOpen && (
+                <div className="p-5 pt-4 space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs bg-[#111214]/80 border border-white/[0.06] p-3.5 rounded-lg text-white/80">
+                    <div><span className="font-mono text-[10px] uppercase text-white/40 block">Program</span>{inq.program || 'General'}</div>
+                    <div><span className="font-mono text-[10px] uppercase text-white/40 block">Cohort Size</span>{inq.headcount || '—'}</div>
+                    <div><span className="font-mono text-[10px] uppercase text-white/40 block">Preferred Date</span>{inq.preferredDate || '—'}</div>
                   </div>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setEditingNotesId(inq.id);
-                      setNotesDraft(inq.admin_notes || '');
-                    }}
-                    className="text-[11px] font-mono text-white/50 hover:text-white flex items-center gap-1.5"
-                  >
-                    <MessageSquare className="w-3.5 h-3.5" />
-                    <span>{inq.admin_notes ? `Note: ${inq.admin_notes}` : 'Add internal follow-up note'}</span>
-                  </button>
-                )}
-              </div>
+
+                  {inq.message && (
+                    <p className="text-xs text-white/75 leading-relaxed bg-[#111214]/50 p-3.5 rounded-lg border border-white/[0.05]">
+                      {inq.message}
+                    </p>
+                  )}
+
+                  <div className="pt-1">
+                    {editingNotesId === inq.id ? (
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={notesDraft}
+                          onChange={(e) => setNotesDraft(e.target.value)}
+                          placeholder="Add internal follow-up notes..."
+                          className="flex-1 bg-[#111214] border border-white/15 rounded-lg px-3 py-1.5 text-xs text-white outline-none focus:border-white/30"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            updateInquiryNotes(inq.id, notesDraft);
+                            setEditingNotesId(null);
+                          }}
+                          className="px-3 py-1.5 bg-white text-[#111214] rounded-lg text-xs font-semibold"
+                        >
+                          Save Note
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setEditingNotesId(inq.id);
+                          setNotesDraft(inq.admin_notes || '');
+                        }}
+                        className="text-[11px] font-mono text-white/50 hover:text-white flex items-center gap-1.5"
+                      >
+                        <MessageSquare className="w-3.5 h-3.5" />
+                        <span>{inq.admin_notes ? `Note: ${inq.admin_notes}` : 'Add internal follow-up note'}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
-          ))
+            );
+          })
         )}
       </div>
     </div>
