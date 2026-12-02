@@ -42,7 +42,11 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
     podcasts,
     addPodcast,
     updatePodcast,
-    deletePodcast
+    deletePodcast,
+    books,
+    addBook,
+    updateBook,
+    deleteBook
   } = useData();
 
   const extractYouTubeId = (val) => {
@@ -218,6 +222,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
     const key =
       target.type === 'hero'
         ? 'hero'
+        : target.type === 'bookCover'
+        ? `book-${target.bookId}`
         : target.type === 'sectionItem'
         ? `${target.key}-${target.itemIdx}`
         : target.key;
@@ -227,6 +233,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
       if (item?.file_url) {
         if (target.type === 'hero') {
           setHeroForm((prev) => ({ ...prev, media_url: item.file_url }));
+        } else if (target.type === 'bookCover') {
+          updateBook(target.bookId, { cover: item.file_url });
         } else if (target.type === 'sectionItem') {
           updateSectionItem(target.key, target.itemIdx, 'image', item.file_url);
         } else {
@@ -359,6 +367,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                       <div className="text-[11px] text-white/45">
                         {selectedSlug === 'founder'
                           ? `${heroForm.eyebrow || 'FOUNDER'} • Editorial Quote & 4 Docked Stats`
+                          : selectedSlug === 'books'
+                          ? `${heroForm.eyebrow || 'PUBLISHED BOOKS'} • Interactive Book Showcase (${(books || []).length} Books)`
                           : `${heroForm.title || 'Main headline'} • ${heroForm.media_type || 'image'}`}
                       </div>
                     </div>
@@ -394,6 +404,169 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                             placeholder="“THIS IS HOW THE GOOD COMPANIES FIND THE GOOD COMPANY.”"
                             className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
                           />
+                        </div>
+                      </>
+                    ) : selectedSlug === 'books' ? (
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Eyebrow Tagline (Left)</label>
+                            <input
+                              type="text"
+                              value={heroForm.eyebrow || ''}
+                              onChange={(e) => setHeroForm({ ...heroForm, eyebrow: e.target.value })}
+                              placeholder="PUBLISHED BOOKS"
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Read Book CTA Label</label>
+                            <input
+                              type="text"
+                              value={heroForm.cta_primary_label || ''}
+                              onChange={(e) => setHeroForm({ ...heroForm, cta_primary_label: e.target.value })}
+                              placeholder="READ BOOK"
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Bottom Shelf Heading</label>
+                            <input
+                              type="text"
+                              value={heroForm.highlight || ''}
+                              onChange={(e) => setHeroForm({ ...heroForm, highlight: e.target.value })}
+                              placeholder="MORE BOOKS BY MANNY ANCHAN"
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                        </div>
+
+                        <div className="pt-3 border-t border-white/[0.07] space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-[10px] uppercase text-white/55">
+                              Hero Book Showcase &amp; Published Books ({(books || []).length})
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                addBook({
+                                  title: 'New Book Title',
+                                  subtitle: 'Book Subtitle',
+                                  year: '2026',
+                                  cover: '/images/books/happiness_habits.jpg',
+                                  description: 'Book synopsis...',
+                                  quote: 'Featured endorsement quote...',
+                                  pdfUrl: ''
+                                })
+                              }
+                              className="px-2.5 py-1 bg-white/[0.08] hover:bg-white/[0.15] text-white rounded-lg text-[11px] font-medium flex items-center gap-1"
+                            >
+                              <Plus className="w-3 h-3" />
+                              <span>Add Book</span>
+                            </button>
+                          </div>
+
+                          <div className="space-y-3">
+                            {(books || []).map((bk, bIdx) => (
+                              <div key={bk.id || bIdx} className="bg-[#111214] border border-white/[0.08] rounded-xl p-3.5 space-y-2.5">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-[10px] text-amber-400 font-bold">
+                                    BOOK {String(bIdx + 1).padStart(2, '0')} • {bk.year || '—'}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      if (window.confirm(`Delete "${bk.title}"?`)) deleteBook(bk.id);
+                                    }}
+                                    className="p-1 text-red-400 hover:bg-red-500/10 rounded"
+                                    title="Delete book"
+                                  >
+                                    <Trash2 className="w-3.5 h-3.5" />
+                                  </button>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                  <input
+                                    type="text"
+                                    value={bk.title || ''}
+                                    onChange={(e) => updateBook(bk.id, { title: e.target.value })}
+                                    placeholder="Book Title"
+                                    className="sm:col-span-2 bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={bk.year || ''}
+                                    onChange={(e) => updateBook(bk.id, { year: e.target.value })}
+                                    placeholder="Year (e.g. 2025)"
+                                    className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 font-mono outline-none focus:border-white/30"
+                                  />
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                  <input
+                                    type="text"
+                                    value={bk.subtitle || ''}
+                                    onChange={(e) => updateBook(bk.id, { subtitle: e.target.value })}
+                                    placeholder="Subtitle / Tagline"
+                                    className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/90 outline-none focus:border-white/30"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={bk.pdfUrl || bk.purchaseUrl || ''}
+                                    onChange={(e) => updateBook(bk.id, { pdfUrl: e.target.value, purchaseUrl: e.target.value })}
+                                    placeholder="Read Book / Purchase URL"
+                                    className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 font-mono text-[11px] outline-none focus:border-white/30"
+                                  />
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  {bk.cover && (
+                                    <img src={bk.cover} alt={bk.title || 'Book'} className="h-14 w-10 rounded object-cover border border-white/15 shrink-0" />
+                                  )}
+                                  <input
+                                    type="text"
+                                    value={bk.cover || ''}
+                                    onChange={(e) => updateBook(bk.id, { cover: e.target.value })}
+                                    placeholder="/images/books/..."
+                                    className="flex-1 min-w-[180px] bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-mono text-[11px] outline-none"
+                                  />
+                                  <label className="cursor-pointer px-3 py-1.5 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                    <Upload className="w-3.5 h-3.5" />
+                                    <span>{uploadingKey === `book-${bk.id}` ? 'Uploading...' : 'Upload'}</span>
+                                    <input
+                                      type="file"
+                                      className="hidden"
+                                      accept="image/*,.svg"
+                                      onChange={(e) => handleDirectUpload(e, { type: 'bookCover', bookId: bk.id })}
+                                    />
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPickerTarget({ type: 'bookCover', bookId: bk.id })}
+                                    className="px-3 py-1.5 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                                  >
+                                    <ImageIcon className="w-3.5 h-3.5" />
+                                    <span>Library</span>
+                                  </button>
+                                </div>
+
+                                <textarea
+                                  rows={2}
+                                  value={bk.description || ''}
+                                  onChange={(e) => updateBook(bk.id, { description: e.target.value })}
+                                  placeholder="Synopsis Description"
+                                  className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                />
+                                <input
+                                  type="text"
+                                  value={bk.quote || ''}
+                                  onChange={(e) => updateBook(bk.id, { quote: e.target.value })}
+                                  placeholder="Italic Quote"
+                                  className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-200/85 italic outline-none focus:border-white/30"
+                                />
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </>
                     ) : (
@@ -1557,6 +1730,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
           if (!pickerTarget) return;
           if (pickerTarget.type === 'hero') {
             setHeroForm((prev) => ({ ...prev, media_url: url }));
+          } else if (pickerTarget.type === 'bookCover') {
+            updateBook(pickerTarget.bookId, { cover: url });
           } else if (pickerTarget.type === 'sectionItem') {
             updateSectionItem(pickerTarget.key, pickerTarget.itemIdx, 'image', url);
           } else {
