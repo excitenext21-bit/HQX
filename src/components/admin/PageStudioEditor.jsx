@@ -602,15 +602,17 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                           </div>
                         </div>
 
-                        <div>
-                          <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Body Copy</label>
-                          <textarea
-                            rows={3}
-                            value={sec.body_text || ''}
-                            onChange={(e) => updateSectionField(secDef.key, 'body_text', e.target.value)}
-                            className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
-                          />
-                        </div>
+                        {!secDef.hideBodyCopy && (
+                          <div>
+                            <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Section Body Copy</label>
+                            <textarea
+                              rows={3}
+                              value={sec.body_text || ''}
+                              onChange={(e) => updateSectionField(secDef.key, 'body_text', e.target.value)}
+                              className="w-full bg-[#111214] border border-white/10 rounded-lg p-2.5 text-white outline-none focus:border-white/30"
+                            />
+                          </div>
+                        )}
 
                         {secDef.hasCta && (
                           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -672,14 +674,16 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                               <span className="font-mono text-[10px] uppercase text-white/55">
                                 {secDef.itemsLabel || 'Section Items'} ({(sec.extra_json?.items || []).length})
                               </span>
-                              <button
-                                type="button"
-                                onClick={() => addSectionItem(secDef.key)}
-                                className="px-2.5 py-1 bg-white/[0.08] hover:bg-white/[0.15] text-white rounded-lg text-[11px] font-medium flex items-center gap-1"
-                              >
-                                <Plus className="w-3 h-3" />
-                                <span>Add Row</span>
-                              </button>
+                              {!secDef.disableAddRow && (
+                                <button
+                                  type="button"
+                                  onClick={() => addSectionItem(secDef.key)}
+                                  className="px-2.5 py-1 bg-white/[0.08] hover:bg-white/[0.15] text-white rounded-lg text-[11px] font-medium flex items-center gap-1"
+                                >
+                                  <Plus className="w-3 h-3" />
+                                  <span>Add Row</span>
+                                </button>
+                              )}
                             </div>
 
                             <div className="space-y-2.5">

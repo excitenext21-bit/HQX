@@ -438,6 +438,8 @@ export const HQX_PAGE_STUDIOS = [
         label: '3. Engagement Outcomes Strip (3 Items)',
         hasImage: false,
         hasCta: false,
+        hideBodyCopy: true,
+        disableAddRow: true,
         hasItems: true,
         itemsLabel: 'Outcome Pillars (3)',
         defaultItems: [
