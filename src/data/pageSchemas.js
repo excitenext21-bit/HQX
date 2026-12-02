@@ -793,8 +793,8 @@ export const HQX_PAGE_STUDIOS = [
     sections: [
       { key: 'happyu_hero_stats', label: '1. Hero Docked Stats Strip (3)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasValueField: true, itemsLabel: 'Docked Stats' },
       { key: 'app_features', label: '2. Features Included & Key Advantages (6)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Feature Cards' },
-      { key: 'app_benefits', label: '3. Key Benefits of Using HappyU (6)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Benefit Cards' },
-      { key: 'app_download_cta', label: '4. Bottom Download & Enterprise Banner', hasImage: true, hasCta: true },
+      { key: 'app_benefits', label: '3. Key Benefits of Using HappyU (6)', hasImage: false, hasCta: false, hasItems: true, hasHappyu3dPicker: true, itemsLabel: 'Benefit Cards' },
+      { key: 'app_download_cta', label: '4. Bottom Download & Enterprise Banner', hasImage: false, hasCta: false },
     ]
   },
   {

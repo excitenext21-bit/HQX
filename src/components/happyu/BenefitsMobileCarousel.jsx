@@ -1,6 +1,20 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+export const HAPPYU_3D_VECTOR_OPTIONS = [
+  { key: 'heart', index: 0, label: '3D Gold Heart & Vitality' },
+  { key: 'lotus', index: 1, label: '3D Calm Lotus & Breath' },
+  { key: 'lens', index: 2, label: '3D Optical Focus Lens' },
+  { key: 'shield', index: 3, label: '3D Protective Mind Shield' },
+  { key: 'pillars', index: 4, label: '3D Ascending Habit Pillars' },
+  { key: 'constellation', index: 5, label: '3D Connected Constellation' }
+];
+
+export function getHappyu3dIndex(iconKey, fallbackIdx = 0) {
+  const found = HAPPYU_3D_VECTOR_OPTIONS.find((o) => o.key === iconKey);
+  return found ? found.index : fallbackIdx % 6;
+}
+
 /**
  * Six bespoke monochrome 3D-sculpted SVG artworks directly themed to each HappyU benefit:
  * 0: Well-Being Enhancement -> 3D Sculpted Heart & Vitality Core
@@ -10,7 +24,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
  * 4: Positive Habit Architecture -> 3D Sculpted Ascending Habit Streak Pillars
  * 5: Inspiring Community Connection -> 3D Sculpted Connected Nodes Constellation
  */
-function SculptedArtwork({ index, active }) {
+export function SculptedArtwork({ index, active }) {
   return (
     <div
       style={{
@@ -433,7 +447,7 @@ function MorphingBenefitSlot({
                   isActive ? 'opacity-100' : 'opacity-0'
                 }`}
               />
-              <SculptedArtwork index={realIdx} active={isActive} />
+              <SculptedArtwork index={getHappyu3dIndex(benefit.iconKey, realIdx)} active={isActive} />
             </div>
 
             {/* Benefit Title, Clear Readable Description & Bottom Dock */}
@@ -491,7 +505,7 @@ function MorphingBenefitSlot({
         }`}
       >
         <div className="w-8 h-8 rounded-full bg-white/[0.05] border border-white/15 text-white/60 group-hover:border-hq-yellow/50 group-hover:text-hq-yellow flex items-center justify-center shrink-0 transition-colors">
-          <MiniGlyph index={realIdx} />
+          <MiniGlyph index={getHappyu3dIndex(benefit.iconKey, realIdx)} />
         </div>
         <div className="min-w-0 flex-1">
           <div className="font-display text-sm sm:text-base font-semibold text-white/95 group-hover:text-white leading-snug transition-colors">
@@ -503,7 +517,7 @@ function MorphingBenefitSlot({
   );
 }
 
-export default function BenefitsMobileCarousel({ benefits }) {
+export default function BenefitsMobileCarousel({ benefits, title, subtitle, bodyText }) {
   const [activeSlot, setActiveSlot] = useState(1);
   const [isPaused, setIsPaused] = useState(false);
   const [isTrackDragging, setIsTrackDragging] = useState(false);
@@ -563,14 +577,14 @@ export default function BenefitsMobileCarousel({ benefits }) {
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 mb-6 pb-5 border-b border-white/10">
           <div>
             <h2 className="font-display text-2xl sm:text-3xl lg:text-[42px] font-semibold tracking-tight text-white leading-[1.08]">
-              Benefits of Using <br />
-              <span className="text-white/45 font-light">the HappyU App</span>
+              {title || 'Benefits of Using'} <br />
+              <span className="text-white/45 font-light">{subtitle || 'the HappyU App'}</span>
             </h2>
           </div>
 
           <div className="flex items-end gap-6">
             <p className="font-body text-sm sm:text-base text-white/60 max-w-md font-light leading-relaxed lg:pb-1">
-              Hover or tap any module below to morph it into a draggable 3D HappyU mobile view and explore each daily benefit.
+              {bodyText || 'Hover or tap any module below to morph it into a draggable 3D HappyU mobile view and explore each daily benefit.'}
             </p>
             <div className="hidden sm:flex items-center gap-2 shrink-0 pb-1">
               <button

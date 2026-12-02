@@ -2406,20 +2406,20 @@ export const INITIAL_PAGE_CONTENTS = [
     page_slug: 'happyu-app',
     section_key: 'app_benefits',
     section_label: 'Key Benefits of Using HappyU (6)',
-    title: 'Key Benefits of',
-    subtitle: 'Using HappyU',
-    body_text: 'Designed for high-performing professionals and enterprise teams seeking sustainable clarity, balance, and daily vitality.',
+    title: 'Benefits of Using',
+    subtitle: 'the HappyU App',
+    body_text: 'Hover or tap any module below to morph it into a draggable 3D HappyU mobile view and explore each daily benefit.',
     image_url: '',
     cta_label: '',
     cta_link: '',
     extra_json: {
       items: [
-        { title: 'Well-Being Enhancement', desc: 'Systematically boosts everyday happiness, emotional regulation, and cognitive stamina through 5-minute daily rituals.', iconKey: 'Sparkles' },
-        { title: 'Reduced Stress & Burnout', desc: 'Down-regulates cortisol and workplace anxiety using science-backed breathwork, somatic resets, and guided stillness.', iconKey: 'Shield' },
-        { title: 'Sustained Focus & Clarity', desc: 'Replaces decision fatigue and mental clutter with intentional morning priming and structured end-of-day decompression.', iconKey: 'Target' },
-        { title: 'Proactive Mental Health Support', desc: 'Provides immediate, stigma-free access to self-guided mental wellness tools, emotional check-ins, and expert audio protocols.', iconKey: 'Brain' },
-        { title: 'Positive Habit Architecture', desc: 'Builds durable neural pathways for gratitude, optimism, and resilience via behavioral streaks and gentle micro-nudges.', iconKey: 'TrendingUp' },
-        { title: 'Inspiring Community Connection', desc: 'Connects professionals and teams with a supportive global network practicing eudaimonic well-being together.', iconKey: 'Users' }
+        { title: 'Well-Being Enhancement', desc: 'Systematically boosts everyday happiness, emotional regulation, and cognitive stamina through 5-minute daily rituals.', iconKey: 'heart' },
+        { title: 'Reduced Stress & Burnout', desc: 'Down-regulates cortisol and workplace anxiety using science-backed breathwork, somatic resets, and guided stillness.', iconKey: 'lotus' },
+        { title: 'Sustained Focus & Clarity', desc: 'Replaces decision fatigue and mental clutter with intentional morning priming and structured end-of-day decompression.', iconKey: 'lens' },
+        { title: 'Proactive Mental Health Support', desc: 'Provides immediate, stigma-free access to self-guided mental wellness tools, emotional check-ins, and expert audio protocols.', iconKey: 'shield' },
+        { title: 'Positive Habit Architecture', desc: 'Builds durable neural pathways for gratitude, optimism, and resilience via behavioral streaks and gentle micro-nudges.', iconKey: 'pillars' },
+        { title: 'Inspiring Community Connection', desc: 'Connects professionals and teams with a supportive global network practicing eudaimonic well-being together.', iconKey: 'constellation' }
       ]
     },
     sort_order: 3,
@@ -2433,7 +2433,7 @@ export const INITIAL_PAGE_CONTENTS = [
     title: 'Download HappyU or',
     subtitle: 'Deploy Across Your Enterprise',
     body_text: 'Start your personal 5-minute daily practice on iOS or Android, or equip your entire workforce with private-first corporate licenses and pulse analytics.',
-    image_url: '/images/hero_showcase/manny_stage_standing.png',
+    image_url: '',
     cta_label: 'Request Enterprise Demo',
     cta_link: '/contact',
     sort_order: 4,

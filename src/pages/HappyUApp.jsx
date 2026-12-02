@@ -264,7 +264,8 @@ export default function HappyUApp() {
     ? benefitsSec.extra_json.items.map((item, idx) => ({
         num: String(idx + 1).padStart(2, '0'),
         title: item.title,
-        desc: item.desc
+        desc: item.desc,
+        iconKey: item.iconKey
       }))
     : defaultAppBenefits;
 
@@ -929,7 +930,12 @@ export default function HappyUApp() {
 
       {/* Section 3: Key Benefits of Using HappyU (Dark Monochrome Scrolling Cards + Morph-to-Mobile Screen) */}
       {benefitsSec?.is_visible !== false && (
-        <BenefitsMobileCarousel benefits={appBenefits} />
+        <BenefitsMobileCarousel
+          benefits={appBenefits}
+          title={benefitsSec?.title}
+          subtitle={benefitsSec?.subtitle}
+          bodyText={benefitsSec?.body_text}
+        />
       )}
 
       {/* Bottom Download & Enterprise Licensing CTA (Reference Rounded Yellow Banner + Bottom-Docked iPhone Mockup) */}

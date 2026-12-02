@@ -21,6 +21,7 @@ import { useData, INITIAL_PAGE_HEROES, INITIAL_PAGE_CONTENTS } from '../../conte
 import { HQX_PAGE_STUDIOS } from '../../data/pageSchemas';
 import { BENEFIT_ICON_OPTIONS, renderBenefitIllustration } from '../../data/benefitIllustrations';
 import { LUCIDE_ICON_LIBRARY, getLucideIcon } from '../../data/lucideIconLibrary';
+import { HAPPYU_3D_VECTOR_OPTIONS, getHappyu3dIndex, SculptedArtwork } from '../happyu/BenefitsMobileCarousel';
 import { MediaPickerModal } from './MediaLibraryPanel';
 
 /**
@@ -735,6 +736,35 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                       </div>
                                     );
                                   })()}
+                                  {secDef.hasHappyu3dPicker && (() => {
+                                    const activeIdx = getHappyu3dIndex(item.iconKey, itemIdx);
+                                    const activeOpt = HAPPYU_3D_VECTOR_OPTIONS[activeIdx] || HAPPYU_3D_VECTOR_OPTIONS[0];
+                                    return (
+                                      <div className="flex items-center justify-between gap-3 bg-[#18191D]/70 border border-white/[0.06] rounded-lg px-3 py-2">
+                                        <div className="flex items-center gap-2.5 min-w-0">
+                                          <div className="w-10 h-10 rounded-lg bg-[#0A0A0A] border border-white/10 flex items-center justify-center shrink-0 overflow-hidden">
+                                            <div className="scale-[0.24] origin-center pointer-events-none">
+                                              <SculptedArtwork index={activeIdx} active={true} />
+                                            </div>
+                                          </div>
+                                          <div className="min-w-0">
+                                            <div className="font-mono text-[9px] uppercase text-white/40">3D Vector Icon</div>
+                                            <div className="text-[11px] text-white/85 font-medium truncate">{activeOpt.label}</div>
+                                          </div>
+                                        </div>
+                                        <button
+                                          type="button"
+                                          onClick={() => {
+                                            setIconSearch('');
+                                            setIconPickerTarget({ mode: 'happyu3d', key: secDef.key, itemIdx, currentKey: activeOpt.key });
+                                          }}
+                                          className="px-3 py-1.5 rounded-lg bg-white/[0.08] hover:bg-amber-400 hover:text-[#111214] text-white text-[11px] font-medium transition-colors shrink-0"
+                                        >
+                                          Select 3D Vector
+                                        </button>
+                                      </div>
+                                    );
+                                  })()}
                                   {secDef.hasLucideIconPicker && (() => {
                                     const activeKey = item.iconKey || secDef.defaultIcons?.[itemIdx % (secDef.defaultIcons?.length || 1)] || 'Sparkles';
                                     const ActiveIcon = getLucideIcon(activeKey);
@@ -1422,7 +1452,11 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
             <div className="px-5 py-4 border-b border-white/[0.08] flex items-center justify-between gap-3">
               <div>
                 <h4 className="text-sm font-semibold text-white">
-                  {iconPickerTarget.mode === 'benefit' ? 'HQX Isometric Icon Library' : 'Icon Library'}
+                  {iconPickerTarget.mode === 'benefit'
+                    ? 'HQX Isometric Icon Library'
+                    : iconPickerTarget.mode === 'happyu3d'
+                    ? '3D Vector Icon Library'
+                    : 'Icon Library'}
                 </h4>
                 <p className="text-[11px] text-white/45">Click an icon to apply it and close</p>
               </div>
@@ -1452,7 +1486,35 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
             )}
 
             <div className="p-5 max-h-[60vh] overflow-y-auto">
-              {iconPickerTarget.mode === 'benefit' ? (
+              {iconPickerTarget.mode === 'happyu3d' ? (
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                  {HAPPYU_3D_VECTOR_OPTIONS.map((opt) => {
+                    const isSelected = iconPickerTarget.currentKey === opt.key;
+                    return (
+                      <button
+                        key={opt.key}
+                        type="button"
+                        onClick={() => {
+                          updateSectionItem(iconPickerTarget.key, iconPickerTarget.itemIdx, 'iconKey', opt.key);
+                          setIconPickerTarget(null);
+                        }}
+                        className={`p-3 rounded-xl border flex flex-col items-center gap-2 transition-all bg-[#0A0A0A] ${
+                          isSelected
+                            ? 'border-amber-400 ring-2 ring-amber-400/70'
+                            : 'border-white/15 hover:border-white/40 hover:scale-[1.02]'
+                        }`}
+                      >
+                        <div className="w-16 h-16 flex items-center justify-center overflow-hidden">
+                          <div className="scale-[0.38] origin-center pointer-events-none">
+                            <SculptedArtwork index={opt.index} active={true} />
+                          </div>
+                        </div>
+                        <span className="text-[11px] font-semibold text-white text-center">{opt.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              ) : iconPickerTarget.mode === 'benefit' ? (
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
                   {BENEFIT_ICON_OPTIONS.map((opt) => {
                     const isSelected = iconPickerTarget.currentKey === opt.key;
