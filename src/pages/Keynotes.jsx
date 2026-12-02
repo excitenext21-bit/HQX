@@ -5,9 +5,13 @@ import ConferenceStage3D from '../components/keynotes/ConferenceStage3D';
 import { useData } from '../context/DataContext';
 
 export default function Keynotes() {
-  const { getPageSection } = useData();
+  const { getPageHero, getPageSection } = useData();
+  const keynotesHero = getPageHero('keynotes');
+  const heroStatsSec = getPageSection('keynotes', 'keynotes_hero_stats');
   const fridaySec = getPageSection('keynotes', 'friday_talks');
+  const quoteBannerSec = getPageSection('keynotes', 'keynotes_quote_banner');
   const tracksSec = getPageSection('keynotes', 'keynote_tracks');
+  const eventsSec = getPageSection('keynotes', 'engage_inspire_events');
   const [selectedEventIdx, setSelectedEventIdx] = useState(0);
   const [activeEventFilter, setActiveEventFilter] = useState('All');
   const defaultTopics = [
@@ -42,14 +46,46 @@ export default function Keynotes() {
   ];
 
   const topics = tracksSec?.extra_json?.items?.length
-    ? tracksSec.extra_json.items.map((item, idx) => ({
-        ...(defaultTopics[idx] || defaultTopics[0]),
-        title: item.title || defaultTopics[idx]?.title,
-        desc: item.desc || defaultTopics[idx]?.desc,
-      }))
+    ? tracksSec.extra_json.items.map((item, idx) => {
+        const fb = defaultTopics[idx] || defaultTopics[0];
+        return {
+          ...fb,
+          title: item.title || fb.title,
+          desc: item.desc || fb.desc,
+          duration: item.duration || fb.duration,
+          audience: item.audience || fb.audience,
+          image: item.image || ''
+        };
+      })
     : defaultTopics;
 
-  const engageEvents = [
+  const heroStats = heroStatsSec?.extra_json?.items?.length
+    ? heroStatsSec.extra_json.items
+    : [
+        { value: '04', title: 'Signature Keynote Frameworks' },
+        { value: '9 NATIONS', title: '& 16 Indian States' },
+        { value: '100,000+', title: 'Leaders & Executives Inspired' },
+        { value: '4x TEDx', title: 'Speaker & Friday Talks' }
+      ];
+
+  const defaultFridayPillars = [
+    { icon: Zap, title: 'Improve Operational Efficiency', desc: 'Streamline cross-functional execution by replacing chronic cognitive fatigue with structured energy management and clarity.' },
+    { icon: Users, title: 'Improve Team Cohesion', desc: 'Break departmental silos through shared townhall dialogue, candid storytelling, and collective purpose alignment.' },
+    { icon: Target, title: 'Improving Productivity', desc: 'Deliver actionable neuroscience micro-habits that elevate daily focus, flow states, and sustainable output.' },
+    { icon: MessageSquare, title: 'Open Executive Communication', desc: 'Create a transparent end-of-week forum where leadership vision connects directly with frontline realities.' },
+    { icon: Heart, title: 'Holistic Emotional Resilience', desc: 'Equip teams with practical frameworks to navigate market volatility and workplace pressure with calm composure.' },
+    { icon: Sun, title: 'High-Restoration Weekends', desc: 'Help employees close the workweek intentionally so they return on Monday recharged, focused, and inspired.' }
+  ];
+
+  const fridayPillars = fridaySec?.extra_json?.items?.length
+    ? fridaySec.extra_json.items.map((item, idx) => ({
+        icon: defaultFridayPillars[idx % defaultFridayPillars.length].icon,
+        title: item.title || defaultFridayPillars[idx % defaultFridayPillars.length].title,
+        desc: item.desc || defaultFridayPillars[idx % defaultFridayPillars.length].desc
+      }))
+    : defaultFridayPillars;
+
+  const defaultEngageEvents = [
     {
       city: 'Colombo, Sri Lanka',
       title: 'HNB Bank Senior Leadership Workshop',
@@ -172,6 +208,20 @@ export default function Keynotes() {
     }
   ];
 
+  const engageEvents = eventsSec?.extra_json?.items?.length
+    ? eventsSec.extra_json.items.map((item, idx) => {
+        const fb = defaultEngageEvents[idx % defaultEngageEvents.length];
+        return {
+          city: item.city || fb.city,
+          title: item.title || fb.title,
+          category: item.category || fb.category,
+          group: item.group || fb.group,
+          detail: item.desc || fb.detail,
+          image: item.image || fb.image
+        };
+      })
+    : defaultEngageEvents;
+
   const filteredEngageEvents =
     activeEventFilter === 'All'
       ? engageEvents
@@ -190,7 +240,7 @@ export default function Keynotes() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              KEYNOTES &amp; TALKS
+              {keynotesHero?.eyebrow || 'KEYNOTES & TALKS'}
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25" />
           </div>
@@ -203,28 +253,28 @@ export default function Keynotes() {
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
               className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-light tracking-tight text-[#0A0A0A] leading-[1.15] mb-3.5"
             >
-              Insightful Keynotes &amp;{' '}
+              {keynotesHero?.title || 'Insightful Keynotes &'}{' '}
               <span
                 style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                 className="text-[#0A0A0A] font-bold"
               >
-                Friday Talks
+                {keynotesHero?.highlight || 'Friday Talks'}
               </span>
             </h1>
 
             <p className="font-body text-xs sm:text-sm md:text-base text-[#0A0A0A]/80 font-light leading-relaxed max-w-xl mx-auto mb-6">
-              Productive teams &amp; human cohesion, resilience &amp; vitality driving clarity, and purpose-led corporate execution across 9 nations and 16 Indian states.
+              {keynotesHero?.subtitle || 'Productive teams & human cohesion, resilience & vitality driving clarity, and purpose-led corporate execution across 9 nations and 16 Indian states.'}
             </p>
 
             <div className="flex items-center justify-center pointer-events-auto">
               <Link
-                to="/contact"
+                to={keynotesHero?.cta_primary_link || '/contact'}
                 className="group relative inline-flex items-center justify-between gap-7 py-2.5 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-[#0A0A0A] hover:text-black transition-colors duration-300 uppercase"
               >
                 {/* Top border line */}
                 <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-[#0A0A0A]/55 group-hover:bg-[#0A0A0A] transition-all duration-300 ease-out pointer-events-none" />
 
-                <span className="relative z-10 font-semibold tracking-widest">CHECK SPEAKING CALENDAR</span>
+                <span className="relative z-10 font-semibold tracking-widest">{keynotesHero?.cta_primary_label || 'CHECK SPEAKING CALENDAR'}</span>
 
                 <svg
                   className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0"
@@ -246,30 +296,21 @@ export default function Keynotes() {
         {/* DOCKED STATS & REPUTATION STRIP (MATCHING ABOUT US & WORKSHOPS HERO) */}
         <div className="relative lg:absolute lg:bottom-0 inset-x-0 w-full bg-[#0A0A0A]/95 text-white/80 py-3 sm:py-3.5 px-6 border-t border-white/10 overflow-hidden z-20 hero-docked-strip">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">04</span>
-              <span className="text-white/75">Signature Keynote Frameworks</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">9 NATIONS</span>
-              <span className="text-white/75">&amp; 16 Indian States</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">100,000+</span>
-              <span className="text-white/75">Leaders &amp; Executives Inspired</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">4x TEDx</span>
-              <span className="text-white/75">Speaker &amp; Friday Talks</span>
-            </div>
+            {heroStats.map((stat, idx) => (
+              <React.Fragment key={idx}>
+                {idx > 0 && <span className="text-white/20 hidden md:inline">&bull;</span>}
+                <div className="flex items-center gap-2">
+                  <span className="text-hq-yellow font-bold">{stat.value}</span>
+                  <span className="text-white/75">{stat.title || stat.label}</span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Friday Talks Spotlight (Profile Page 15 — Fit to Screen + Dynamic Living Photo) */}
+      {fridaySec?.is_visible !== false && (
       <section className="lg:h-[100svh] lg:min-h-[580px] lg:max-h-[860px] lg:flex lg:flex-col lg:justify-center py-8 sm:py-10 px-6 md:px-12 bg-hq-white text-hq-black border-b border-hq-black/10">
         <div className="max-w-7xl mx-auto w-full">
           {/* Header Row: Dual-Tone Title & Top Narrative */}
@@ -310,38 +351,7 @@ export default function Keynotes() {
 
             {/* Right 2-Column Icon Pillars Grid */}
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
-              {[
-                {
-                  icon: Zap,
-                  title: 'Improve Operational Efficiency',
-                  desc: 'Streamline cross-functional execution by replacing chronic cognitive fatigue with structured energy management and clarity.'
-                },
-                {
-                  icon: Users,
-                  title: 'Improve Team Cohesion',
-                  desc: 'Break departmental silos through shared townhall dialogue, candid storytelling, and collective purpose alignment.'
-                },
-                {
-                  icon: Target,
-                  title: 'Improving Productivity',
-                  desc: 'Deliver actionable neuroscience micro-habits that elevate daily focus, flow states, and sustainable output.'
-                },
-                {
-                  icon: MessageSquare,
-                  title: 'Open Executive Communication',
-                  desc: 'Create a transparent end-of-week forum where leadership vision connects directly with frontline realities.'
-                },
-                {
-                  icon: Heart,
-                  title: 'Holistic Emotional Resilience',
-                  desc: 'Equip teams with practical frameworks to navigate market volatility and workplace pressure with calm composure.'
-                },
-                {
-                  icon: Sun,
-                  title: 'High-Restoration Weekends',
-                  desc: 'Help employees close the workweek intentionally so they return on Monday recharged, focused, and inspired.'
-                }
-              ].map((item, idx) => {
+              {fridayPillars.map((item, idx) => {
                 const ItemIcon = item.icon;
                 return (
                   <div key={idx} className="group flex items-start gap-3.5 cursor-default">
@@ -361,8 +371,10 @@ export default function Keynotes() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Meet the Speaker — Full-Width 50% Height HQX Yellow Banner with Manny Clipped Inside Quote Mark */}
+      {quoteBannerSec?.is_visible !== false && (
       <section className="w-full min-h-[360px] sm:min-h-[400px] lg:h-[50svh] lg:min-h-[380px] lg:max-h-[480px] bg-hq-yellow text-[#0A0A0A] border-b border-hq-black/15 overflow-hidden relative">
         <div className="max-w-7xl mx-auto h-full px-6 md:px-12 py-6 sm:py-8 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-12 lg:gap-16">
           {/* Left: Manny Anchan B&W Portrait Clipped Inside Giant Closing-Quote Silhouette */}
@@ -381,7 +393,7 @@ export default function Keynotes() {
               <g clipPath="url(#mannyQuoteClip)">
                 <rect x="0" y="0" width="360" height="420" fill="#070709" />
                 <image
-                  href="/images/hero_showcase/manny_founder_podium.jpg"
+                  href={quoteBannerSec?.image_url || '/images/hero_showcase/manny_founder_podium.jpg'}
                   x="-36"
                   y="0"
                   width="432"
@@ -396,39 +408,50 @@ export default function Keynotes() {
 
           {/* Right: Crisp Dual-Tone Editorial Quote & Attribution Directly on HQX Yellow */}
           <div className="max-w-2xl text-center sm:text-left">
-            <p
-              style={{ fontFamily: '"Prata", serif' }}
-              className="font-prata font-normal text-2xl sm:text-3xl lg:text-[38px] leading-[1.18] tracking-tight mb-5"
-            >
-              <span className="text-[#0A0A0A]/45">Choose hard now for</span>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]">an easy life later</span>{' '}
-              <span className="text-[#0A0A0A]/45">&mdash; or</span>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]/45">choose easy now for</span>{' '}
-              <br className="hidden sm:block" />
-              <span className="text-[#0A0A0A]">a hard life later</span>
-            </p>
+            {quoteBannerSec?.body_text ? (
+              <p
+                style={{ fontFamily: '"Prata", serif' }}
+                className="font-prata font-normal text-2xl sm:text-3xl lg:text-[38px] leading-[1.18] tracking-tight mb-5 text-[#0A0A0A]"
+              >
+                {quoteBannerSec.body_text}
+              </p>
+            ) : (
+              <p
+                style={{ fontFamily: '"Prata", serif' }}
+                className="font-prata font-normal text-2xl sm:text-3xl lg:text-[38px] leading-[1.18] tracking-tight mb-5"
+              >
+                <span className="text-[#0A0A0A]/45">Choose hard now for</span>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]">an easy life later</span>{' '}
+                <span className="text-[#0A0A0A]/45">&mdash; or</span>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]/45">choose easy now for</span>{' '}
+                <br className="hidden sm:block" />
+                <span className="text-[#0A0A0A]">a hard life later</span>
+              </p>
+            )}
             <div className="font-display text-xs sm:text-sm font-bold uppercase tracking-[0.22em] text-[#0A0A0A]">
-              &mdash; Manny Anchan
+              &mdash; {quoteBannerSec?.title || 'Manny Anchan'}
             </div>
           </div>
         </div>
       </section>
+      )}
 
       {/* Signature Keynote Catalog (Fit-to-Screen Swiss Poster Cards in HQX Theme Colors) */}
+      {tracksSec?.is_visible !== false && (
       <section className="lg:h-[100svh] lg:min-h-[580px] lg:max-h-[860px] lg:flex lg:flex-col lg:justify-center py-8 sm:py-10 px-6 md:px-12 bg-hq-white text-hq-black border-b border-hq-black/10">
         <div className="max-w-7xl mx-auto w-full">
           {/* Header Row: Dual-Tone Title & Top Narrative */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-4 mb-6 sm:mb-8 pb-4 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#0A0A0A] leading-[1.08]">
-                Corporate Keynote <br />
-                <span className="text-[#666666] font-light">Repertoire</span>
+                {tracksSec?.title || 'Corporate Keynote'} <br />
+                <span className="text-[#666666] font-light">{tracksSec?.subtitle || 'Repertoire'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              High-impact corporate keynotes and interactive townhall sessions tailored for global conventions, board retreats, and enterprise leadership summits.
+              {tracksSec?.body_text || 'High-impact corporate keynotes and interactive townhall sessions tailored for global conventions, board retreats, and enterprise leadership summits.'}
             </p>
           </div>
 
@@ -453,7 +476,7 @@ export default function Keynotes() {
                   }`}
                 >
                   <img
-                    src={cardPhotos[idx % cardPhotos.length]}
+                    src={t.image || cardPhotos[idx % cardPhotos.length]}
                     alt={t.title}
                     loading="lazy"
                     decoding="async"
@@ -500,8 +523,10 @@ export default function Keynotes() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Engage and Inspire: Split Enlarged Spotlight + Auto-Scrolling Thumbnail Discovery Panel (Fit to Screen) */}
+      {eventsSec?.is_visible !== false && (
       <section className="lg:h-[100svh] lg:min-h-[600px] lg:max-h-[860px] lg:flex lg:flex-col lg:justify-center py-8 sm:py-10 px-6 md:px-12 bg-[#F4F1EC] text-hq-black">
         <div className="max-w-7xl mx-auto w-full">
           <div className="bg-white rounded-[32px] overflow-hidden shadow-[0_28px_70px_rgba(0,0,0,0.12)] border border-black/10 grid grid-cols-1 lg:grid-cols-12 lg:h-[calc(100svh-5rem)] lg:max-h-[700px]">
@@ -524,7 +549,7 @@ export default function Keynotes() {
               {/* Top Label */}
               <div className="relative z-10 flex items-center justify-between">
                 <span className="font-display text-xs uppercase tracking-[0.22em] text-hq-yellow font-bold">
-                  Engage &amp; Inspire
+                  {eventsSec?.title || 'Engage & Inspire'}
                 </span>
                 <span className="text-[15px] font-mono uppercase tracking-wider px-3 py-1 rounded-full bg-white/15 backdrop-blur-md text-white border border-white/20">
                   {activeEvent.category}
@@ -544,13 +569,13 @@ export default function Keynotes() {
                   {activeEvent.detail}
                 </p>
                 <Link
-                  to="/contact"
+                  to={eventsSec?.cta_link || '/contact'}
                   className="group relative inline-flex items-center justify-between gap-7 py-2.5 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                 >
                   {/* Top border line */}
                   <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                  <span className="relative z-10 font-semibold tracking-widest">INQUIRE ABOUT SIMILAR SESSION</span>
+                  <span className="relative z-10 font-semibold tracking-widest">{eventsSec?.cta_label || 'INQUIRE ABOUT SIMILAR SESSION'}</span>
 
                   <svg
                     className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0"
@@ -726,6 +751,7 @@ export default function Keynotes() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

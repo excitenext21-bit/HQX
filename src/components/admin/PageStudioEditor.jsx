@@ -1040,13 +1040,99 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                     </div>
                                   ) : (
                                     <>
-                                      <input
-                                        type="text"
-                                        value={item.title || ''}
-                                        onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
-                                        placeholder="Row Title"
-                                        className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
-                                      />
+                                      <div className={secDef.hasLocationField ? 'grid grid-cols-1 sm:grid-cols-2 gap-2.5' : ''}>
+                                        <input
+                                          type="text"
+                                          value={item.title || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'title', e.target.value)}
+                                          placeholder="Row Title"
+                                          className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                        />
+                                        {secDef.hasLocationField && (
+                                          <input
+                                            type="text"
+                                            value={item.location || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'location', e.target.value)}
+                                            placeholder="Location (e.g. Mumbai)"
+                                            className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                          />
+                                        )}
+                                      </div>
+                                      {secDef.hasWorkshopFields && (
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                          <input
+                                            type="text"
+                                            value={item.expertName || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'expertName', e.target.value)}
+                                            placeholder="Expert Name"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.expertRole || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'expertRole', e.target.value)}
+                                            placeholder="Expert Role"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.duration || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'duration', e.target.value)}
+                                            placeholder="Duration (e.g. Full Day)"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.target || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'target', e.target.value)}
+                                            placeholder="Target Audience"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                      )}
+                                      {secDef.hasKeynoteTrackFields && (
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                          <input
+                                            type="text"
+                                            value={item.duration || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'duration', e.target.value)}
+                                            placeholder="Duration (e.g. 60 - 90 Minutes)"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.audience || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'audience', e.target.value)}
+                                            placeholder="Target Audience"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                      )}
+                                      {secDef.hasEventFields && (
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                          <input
+                                            type="text"
+                                            value={item.city || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'city', e.target.value)}
+                                            placeholder="City / Venue"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.category || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'category', e.target.value)}
+                                            placeholder="Category Badge"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.group || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'group', e.target.value)}
+                                            placeholder="Filter Group (Townhall/TEDx/Media/Literature)"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                      )}
                                       {!secDef.singleLineItem && (
                                         <textarea
                                           rows={2}

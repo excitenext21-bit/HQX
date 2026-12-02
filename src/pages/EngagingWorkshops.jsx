@@ -5,12 +5,17 @@ import { Sparkles, Clock, Users, ArrowRight, Heart, Lightbulb, Target, Zap, Book
 import { useData } from '../context/DataContext';
 
 export default function EngagingWorkshops() {
-  const { getPageSection } = useData();
+  const { getPageHero, getPageSection } = useData();
+  const workshopsHero = getPageHero('engaging-workshops');
+  const heroStatsSec = getPageSection('engaging-workshops', 'workshops_hero_stats');
+  const catalogSec = getPageSection('engaging-workshops', 'workshops_catalog');
+  const benefitsSec = getPageSection('engaging-workshops', 'workshop_benefits');
   const roundtableSec = getPageSection('engaging-workshops', 'roundtable_immersion');
+  const bentoSec = getPageSection('engaging-workshops', 'workshop_bento_cards');
   const [isLightOn, setIsLightOn] = useState(true);
   const [hoveredWorkshop, setHoveredWorkshop] = useState(0);
 
-  const workshops = [
+  const defaultWorkshops = [
     {
       id: 'w1',
       title: 'Strategic Thinking & Performance Optimization',
@@ -93,6 +98,59 @@ export default function EngagingWorkshops() {
     }
   ];
 
+  const workshops = catalogSec?.extra_json?.items?.length
+    ? catalogSec.extra_json.items.map((item, idx) => {
+        const fb = defaultWorkshops[idx % defaultWorkshops.length];
+        return {
+          ...fb,
+          id: item.id || `w-${idx + 1}`,
+          title: item.title || fb.title,
+          duration: item.duration || fb.duration,
+          target: item.target || fb.target,
+          summary: item.desc || fb.summary,
+          expertName: item.expertName || fb.expertName,
+          expertRole: item.expertRole || fb.expertRole,
+          expertImage: item.image || fb.expertImage
+        };
+      })
+    : defaultWorkshops;
+
+  const safeWorkshop = workshops[hoveredWorkshop] || workshops[0];
+
+  const heroStats = heroStatsSec?.extra_json?.items?.length
+    ? heroStatsSec.extra_json.items
+    : [
+        { value: '08', title: 'Interactive Corporate Masterclasses' },
+        { value: 'HALF & FULL', title: 'Day Live Formats' },
+        { value: '12+', title: 'Champions & CXO Mentors' },
+        { value: 'LIVE', title: 'Actionable Toolkits' }
+      ];
+
+  const benefitItems = benefitsSec?.extra_json?.items?.length
+    ? benefitsSec.extra_json.items
+    : [
+        { title: 'PRODUCTIVITY FOCUSED', desc: 'Interactive sessions designed specifically to improve day-to-day productivity and eliminate operational drag.' },
+        { title: 'HOLISTIC WELL-BEING TOOLKIT', desc: 'Focus areas include mindfulness, positive psychology, self-care, self-compassion, finding purpose, and stress management.' },
+        { title: 'ACTIONABLE STRATEGIES', desc: 'Every participant leaves with a concrete personal toolkit and repeatable strategies for sustained overall well-being.' }
+      ];
+
+  const blueprintMetrics = roundtableSec?.extra_json?.items?.length
+    ? roundtableSec.extra_json.items
+    : [
+        { value: '250K+', title: 'Professionals' },
+        { value: '25+ Yrs', title: 'Stewardship' },
+        { value: '10', title: 'Core Levers' }
+      ];
+
+  const bentoCards = bentoSec?.extra_json?.items?.length
+    ? bentoSec.extra_json.items
+    : [
+        { title: 'Mental Health & Emotions', desc: 'Embracing self-care, clear boundaries, and emotional regulation to navigate high-pressure roles with calm resilience.' },
+        { title: 'Energy & Fitness', desc: 'Misogi-inspired renewal rituals, restful recovery, and movement habits that sustain vitality across demanding sprints.' },
+        { title: 'Mindset & Daily Habits', desc: 'Kaizen micro-rituals, gratitude journaling, and steady adaptability turning intentional daily steps into excellence.' },
+        { title: 'Work & Minimalism', desc: 'Balancing firm leadership with approachability, setting clear boundaries, and curating what truly adds value.' }
+      ];
+
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
       {/* Hero Section: About Us Editorial Split Layout + Interactive Light Bulb Toggle */}
@@ -118,7 +176,7 @@ export default function EngagingWorkshops() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              ENGAGING WORKSHOPS
+              {workshopsHero?.eyebrow || 'ENGAGING WORKSHOPS'}
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25" />
           </div>
@@ -134,28 +192,28 @@ export default function EngagingWorkshops() {
                   style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
                   className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
-                  Engaging <br />
+                  {workshopsHero?.title || 'Engaging'} <br />
                   <span
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                     className="text-hq-yellow font-bold"
                   >
-                    Workshops
+                    {workshopsHero?.highlight || 'Workshops'}
                   </span>
                 </h1>
 
                 <p className="font-body text-sm sm:text-base text-white/80 font-light leading-relaxed mb-8">
-                  Interactive Corporate Workshops designed to enhance professional skills and organizational effectiveness. Focusing on strategic thinking, resilience development, performance optimization, leadership skills, effective communication, and stress management.
+                  {workshopsHero?.subtitle || 'Interactive Corporate Workshops designed to enhance professional skills and organizational effectiveness. Focusing on strategic thinking, resilience development, performance optimization, leadership skills, effective communication, and stress management.'}
                 </p>
 
                 <div className="pt-2">
                   <a
-                    href="#workshops-catalog"
+                    href={workshopsHero?.cta_primary_link || '#workshops-catalog'}
                     className="group relative inline-flex items-center justify-between gap-8 py-3 px-1.5 font-display font-medium text-[11px] tracking-[0.2em] text-white hover:text-hq-yellow transition-colors duration-300 uppercase"
                   >
                     {/* Top border line */}
                     <span className="absolute top-0 right-0 w-full group-hover:w-1/4 h-[1px] bg-white/60 group-hover:bg-hq-yellow transition-all duration-300 ease-out pointer-events-none" />
 
-                    <span className="relative z-10 font-semibold tracking-widest">RESERVE WORKSHOP</span>
+                    <span className="relative z-10 font-semibold tracking-widest">{workshopsHero?.cta_primary_label || 'RESERVE WORKSHOP'}</span>
 
                     <svg
                       className="w-[19px] h-[9.5px] inline-block transition-transform duration-300 group-hover:translate-x-1.5 flex-shrink-0"
@@ -331,42 +389,33 @@ export default function EngagingWorkshops() {
         {/* DOCKED STATS & REPUTATION STRIP (MATCHING ABOUT US HERO SECTION) */}
         <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">08</span>
-              <span className="text-white/70">Interactive Corporate Masterclasses</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">HALF &amp; FULL</span>
-              <span className="text-white/70">Day Live Formats</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">12+</span>
-              <span className="text-white/70">Champions &amp; CXO Mentors</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">LIVE</span>
-              <span className="text-white/70">Actionable Toolkits</span>
-            </div>
+            {heroStats.map((stat, idx) => (
+              <React.Fragment key={idx}>
+                {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
+                <div className="flex items-center gap-2">
+                  <span className="text-hq-yellow font-bold">{stat.value}</span>
+                  <span className="text-white/70">{stat.title || stat.label}</span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Workshop Catalog (Dedicated Chapters Editorial Split Style) */}
+      {catalogSec?.is_visible !== false && (
       <section id="workshops-catalog" className="py-20 sm:py-24 px-6 md:px-12 bg-[#FAF8F5] dark:bg-[#0E0F12] border-b border-black/10">
         <div className="max-w-7xl mx-auto">
           {/* Header Row: Dual-Tone Title & Top Narrative */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-10 sm:mb-12 pb-6 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-                Interactive Corporate <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">Workshop Catalog</span>
+                {catalogSec?.title || 'Interactive Corporate'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{catalogSec?.subtitle || 'Workshop Catalog'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Led directly by world champions, C-suite veterans, and licensed well-being practitioners from the HQX advisory faculty.
+              {catalogSec?.body_text || 'Led directly by world champions, C-suite veterans, and licensed well-being practitioners from the HQX advisory faculty.'}
             </p>
           </div>
 
@@ -433,32 +482,32 @@ export default function EngagingWorkshops() {
                     className="absolute inset-0 w-full h-full"
                   >
                     <img
-                      src={workshops[hoveredWorkshop].expertImage}
-                      alt={workshops[hoveredWorkshop].expertName}
+                      src={safeWorkshop.expertImage}
+                      alt={safeWorkshop.expertName}
                       className="w-full h-full object-cover object-top filter contrast-105 brightness-95"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/95 via-black/40 to-transparent pointer-events-none" />
                     <div className="absolute bottom-6 left-6 right-6 z-10 text-white">
                       <div className="font-display text-xl sm:text-2xl font-bold leading-snug mb-1">
-                        {workshops[hoveredWorkshop].expertName}
+                        {safeWorkshop.expertName}
                       </div>
                       <div className="text-[15px] font-mono text-hq-yellow/90 mb-2">
-                        {workshops[hoveredWorkshop].expertRole}
+                        {safeWorkshop.expertRole}
                       </div>
                       <p className="font-body text-xs sm:text-sm text-white/80 font-light line-clamp-2 mb-4">
-                        {workshops[hoveredWorkshop].summary}
+                        {safeWorkshop.summary}
                       </p>
                       <div className="flex flex-wrap items-center gap-3">
                         <Link
-                          to="/contact"
+                          to={catalogSec?.cta_link || '/contact'}
                           className="inline-flex items-center gap-2 bg-hq-yellow text-hq-black font-display text-[15px] uppercase tracking-widest px-5 py-2.5 rounded-full hover:bg-white transition-colors font-semibold"
                         >
-                          <span>Inquire Workshop</span>
+                          <span>{catalogSec?.cta_label || 'Inquire Workshop'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                         <span className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-hq-black/85 border border-white/15 text-[10px] font-mono uppercase tracking-widest text-hq-yellow">
                           <Clock className="w-3 h-3 stroke-[1.5]" />
-                          {workshops[hoveredWorkshop].duration}
+                          {safeWorkshop.duration}
                         </span>
                       </div>
                     </div>
@@ -469,104 +518,73 @@ export default function EngagingWorkshops() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 3 Core Benefits Feature Strip (Below Workshop Catalog, Black Background) */}
+      {benefitsSec?.is_visible !== false && (
       <section className="relative bg-black text-white overflow-hidden border-t border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12 py-12 sm:py-14 relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-white/10">
-            {/* Pillar 1 */}
-            <div className="text-left md:pr-8 flex items-start gap-4 group">
-              <Target className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
-              <div>
-                <h3 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
-                  PRODUCTIVITY FOCUSED
-                </h3>
-                <p className="font-body text-xs text-white/55 font-light leading-relaxed">
-                  Interactive sessions designed specifically to improve day-to-day productivity and eliminate operational drag.
-                </p>
-              </div>
-            </div>
-
-            {/* Pillar 2 */}
-            <div className="text-left md:px-8 flex items-start gap-4 group">
-              <Heart className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
-              <div>
-                <h3 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
-                  HOLISTIC WELL-BEING TOOLKIT
-                </h3>
-                <p className="font-body text-xs text-white/55 font-light leading-relaxed">
-                  Focus areas include mindfulness, positive psychology, self-care, self-compassion, finding purpose, and stress management.
-                </p>
-              </div>
-            </div>
-
-            {/* Pillar 3 */}
-            <div className="text-left md:pl-8 flex items-start gap-4 group">
-              <Zap className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
-              <div>
-                <h3 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
-                  ACTIONABLE STRATEGIES
-                </h3>
-                <p className="font-body text-xs text-white/55 font-light leading-relaxed">
-                  Every participant leaves with a concrete personal toolkit and repeatable strategies for sustained overall well-being.
-                </p>
-              </div>
-            </div>
+            {benefitItems.slice(0, 3).map((b, idx) => {
+              const IconComp = [Target, Heart, Zap][idx] || Sparkles;
+              const padCls = idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8';
+              return (
+                <div key={idx} className={`text-left ${padCls} flex items-start gap-4 group`}>
+                  <IconComp className="w-8 h-8 text-white/80 group-hover:text-hq-yellow shrink-0 stroke-[1.2] mt-0.5 transition-colors" />
+                  <div>
+                    <h3 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-white mb-1.5 group-hover:text-hq-yellow transition-colors">
+                      {b.title}
+                    </h3>
+                    <p className="font-body text-xs text-white/55 font-light leading-relaxed">
+                      {b.desc}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
+      )}
 
       {/* HQ Functional Enhancement Model Bento Section (Grounded in Happiness Decoded PDF) */}
+      {roundtableSec?.is_visible !== false && (
       <section id="workshop-framework" className="py-20 sm:py-24 px-6 md:px-12 bg-[#141414] text-white">
         <div className="max-w-7xl mx-auto">
           {/* Top Header Row: Heading & CTA (Left) + Description & 3 Key Metrics (Right) */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start mb-12 sm:mb-14">
             <div className="lg:col-span-6">
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-hq-yellow font-semibold block mb-3">
-                Happiness Decoded Blueprint
+                {roundtableSec?.subtitle || 'Happiness Decoded Blueprint'}
               </span>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.1] mb-7 max-w-xl">
-                Transform teams with applied eudaimonic science.
+                {roundtableSec?.title || 'Transform teams with applied eudaimonic science.'}
               </h2>
               <Link
-                to="/books"
+                to={roundtableSec?.cta_link || '/books'}
                 className="inline-flex items-center gap-2.5 bg-hq-yellow text-[#0A0A0A] font-display text-xs sm:text-sm font-semibold px-7 py-3.5 rounded-full hover:bg-white transition-colors"
               >
-                <span>Read Book Excerpt</span>
+                <span>{roundtableSec?.cta_label || 'Read Book Excerpt'}</span>
                 <BookOpen className="w-4 h-4" />
               </Link>
             </div>
 
             <div className="lg:col-span-6 lg:pt-2">
               <p className="font-body text-sm sm:text-base text-white/70 font-light leading-relaxed mb-8 max-w-xl">
-                Grounded in Manny Anchan&apos;s <span className="text-white font-medium">Happiness Decoded</span> &amp; the HQ Functional Enhancement Model, every workshop turns small, intentional daily shifts into sustained workplace clarity and resilience.
+                {roundtableSec?.body_text || 'Grounded in Manny Anchan’s Happiness Decoded & the HQ Functional Enhancement Model, every workshop turns small, intentional daily shifts into sustained workplace clarity and resilience.'}
               </p>
 
               <div className="grid grid-cols-3 gap-6 max-w-lg">
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    250K+
+                {blueprintMetrics.slice(0, 3).map((m, idx) => (
+                  <div key={idx}>
+                    <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
+                      {m.value}
+                    </div>
+                    <div className="font-body text-xs sm:text-sm text-white/55 mt-1">
+                      {m.title}
+                    </div>
                   </div>
-                  <div className="font-body text-xs sm:text-sm text-white/55 mt-1">
-                    Professionals
-                  </div>
-                </div>
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    25+ Yrs
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-white/55 mt-1">
-                    Stewardship
-                  </div>
-                </div>
-                <div>
-                  <div className="font-display text-2xl sm:text-3xl font-bold text-white tracking-tight">
-                    10
-                  </div>
-                  <div className="font-body text-xs sm:text-sm text-white/55 mt-1">
-                    Core Levers
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -575,29 +593,22 @@ export default function EngagingWorkshops() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
             {/* Left Column: 2 Stacked Cards */}
             <div className="lg:col-span-4 flex flex-col gap-5">
-              <div className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
-                <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
-                  <Heart className="w-5 h-5 stroke-[1.75]" />
-                </div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
-                  Mental Health &amp; Emotions
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-xs">
-                  Embracing self-care, clear boundaries, and emotional regulation to navigate high-pressure roles with calm resilience.
-                </p>
-              </div>
-
-              <div className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
-                <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
-                  <Zap className="w-5 h-5 stroke-[1.75]" />
-                </div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
-                  Energy &amp; Fitness
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-xs">
-                  Misogi-inspired renewal rituals, restful recovery, and movement habits that sustain vitality across demanding sprints.
-                </p>
-              </div>
+              {bentoCards.slice(0, 2).map((card, idx) => {
+                const IconComp = idx === 0 ? Heart : Zap;
+                return (
+                  <div key={idx} className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
+                    <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
+                      <IconComp className="w-5 h-5 stroke-[1.75]" />
+                    </div>
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
+                      {card.title}
+                    </h3>
+                    <p className="font-body text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-xs">
+                      {card.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
 
             {/* Center Column: Tall Framed Workshop Showcase Card */}
@@ -616,10 +627,10 @@ export default function EngagingWorkshops() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3.5 left-4 right-4 text-left">
                   <div className="font-display text-sm font-semibold text-white">
-                    {roundtableSec?.title || 'Authentic Dialogue & Gratitude Journals'}
+                    {bentoSec?.title || 'Authentic Dialogue & Gratitude Journals'}
                   </div>
                   <div className="font-body text-xs text-white/65">
-                    {roundtableSec?.subtitle || 'From “Happiness Decoded” • Ch. 1–10'}
+                    {bentoSec?.subtitle || 'From “Happiness Decoded” • Ch. 1–10'}
                   </div>
                 </div>
               </div>
@@ -636,33 +647,27 @@ export default function EngagingWorkshops() {
 
             {/* Right Column: 2 Stacked Cards */}
             <div className="lg:col-span-4 flex flex-col gap-5">
-              <div className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
-                <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
-                  <Target className="w-5 h-5 stroke-[1.75]" />
-                </div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
-                  Mindset &amp; Daily Habits
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-xs">
-                  Kaizen micro-rituals, gratitude journaling, and steady adaptability turning intentional daily steps into excellence.
-                </p>
-              </div>
-
-              <div className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
-                <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
-                  <Users className="w-5 h-5 stroke-[1.75]" />
-                </div>
-                <h3 className="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
-                  Work &amp; Minimalism
-                </h3>
-                <p className="font-body text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-xs">
-                  Balancing firm leadership with approachability, setting clear boundaries, and curating what truly adds value.
-                </p>
-              </div>
+              {bentoCards.slice(2, 4).map((card, idx) => {
+                const IconComp = idx === 0 ? Target : Users;
+                return (
+                  <div key={idx} className="flex-1 bg-[#1D1E20] border border-white/[0.06] hover:border-hq-yellow/30 rounded-2xl p-7 sm:p-8 flex flex-col items-center justify-center text-center transition-colors">
+                    <div className="w-11 h-11 rounded-full bg-hq-yellow/10 border border-hq-yellow/25 text-hq-yellow flex items-center justify-center mb-4">
+                      <IconComp className="w-5 h-5 stroke-[1.75]" />
+                    </div>
+                    <h3 className="font-display text-lg sm:text-xl font-semibold text-white mb-2.5">
+                      {card.title}
+                    </h3>
+                    <p className="font-body text-xs sm:text-sm text-white/60 font-light leading-relaxed max-w-xs">
+                      {card.desc}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

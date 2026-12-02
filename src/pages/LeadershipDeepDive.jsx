@@ -20,9 +20,22 @@ export default function LeadershipDeepDive() {
   const { getPageHero, getPageSection } = useData();
   const lddHero = getPageHero('leadership-deep-dive');
   const icebergSec = getPageSection('leadership-deep-dive', 'iceberg_immersion');
+  const heroStatsSec = getPageSection('leadership-deep-dive', 'ldd_hero_stats');
+  const benefitsSec = getPageSection('leadership-deep-dive', 'ldd_benefits');
+  const snapshotSec = getPageSection('leadership-deep-dive', 'ldd_snapshot');
+  const rosterSec = getPageSection('leadership-deep-dive', 'immersion_roster');
   const faqsSec = getPageSection('leadership-deep-dive', 'deep_dive_faqs');
   const [activeClient, setActiveClient] = useState(0);
   const [openFaq, setOpenFaq] = useState(0);
+
+  const heroStats = heroStatsSec?.extra_json?.items?.length
+    ? heroStatsSec.extra_json.items
+    : [
+        { value: '25+', title: 'Years Boardroom Leadership' },
+        { value: '40+', title: 'Corporate Conclaves' },
+        { value: '09', title: 'Global Nations Impacted' },
+        { value: '98%', title: 'Verified Executive CSAT' }
+      ];
 
   const defaultFaqs = [
     {
@@ -55,7 +68,7 @@ export default function LeadershipDeepDive() {
     ? faqsSec.extra_json.items.map((i) => ({ q: i.title, a: i.desc }))
     : defaultFaqs;
 
-  const keyBenefits = [
+  const defaultKeyBenefits = [
     {
       title: 'Strategic Thinking',
       desc: 'Prioritize and strategize effectively through structured foresight and clarity.'
@@ -81,6 +94,21 @@ export default function LeadershipDeepDive() {
       desc: 'Directly conducted by Manny Anchan with advisory faculty mentors to align personal mastery with enterprise goals.'
     }
   ];
+
+  const keyBenefits = benefitsSec?.extra_json?.items?.length
+    ? benefitsSec.extra_json.items.map((item, idx) => ({
+        title: item.title || defaultKeyBenefits[idx]?.title || '',
+        desc: item.desc || defaultKeyBenefits[idx]?.desc || ''
+      }))
+    : defaultKeyBenefits;
+
+  const snapshotItems = snapshotSec?.extra_json?.items?.length
+    ? snapshotSec.extra_json.items
+    : [
+        { title: 'Format & Duration', desc: '2 - 3 Full Days (Residential / Offsite)' },
+        { title: 'Target Cohort', desc: '15 to 60 Senior CXOs & Board Members' },
+        { title: 'Locations Delivered', desc: 'Domestic (Goa, Lonavala) & Global (Tanzania, Mauritius)' }
+      ];
 
   /** Renders a domain-specific HQX yellow & black isometric SVG illustration tailored to each benefit heading. */
   const renderBenefitIllustration = (index) => {
@@ -238,7 +266,7 @@ export default function LeadershipDeepDive() {
     }
   };
 
-  const clientEngagements = [
+  const defaultClientEngagements = [
     {
       client: 'Ageas Federal Insurance',
       location: 'Mumbai',
@@ -289,6 +317,19 @@ export default function LeadershipDeepDive() {
     }
   ];
 
+  const clientEngagements = rosterSec?.extra_json?.items?.length
+    ? rosterSec.extra_json.items.map((item, idx) => {
+        const fb = defaultClientEngagements[idx % defaultClientEngagements.length];
+        return {
+          ...fb,
+          client: item.title || fb.client,
+          location: item.location || fb.location,
+          desc: item.desc || fb.desc,
+          image: item.image || fb.image
+        };
+      })
+    : defaultClientEngagements;
+
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
       {/* Hero Header: About Us Editorial Split Layout — Pure #000000 Match & Fit to Screen */}
@@ -336,7 +377,7 @@ export default function LeadershipDeepDive() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              LEADERSHIP DEEP DIVE
+              {lddHero?.eyebrow || 'LEADERSHIP DEEP DIVE'}
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25" />
           </div>
@@ -428,7 +469,7 @@ export default function LeadershipDeepDive() {
 
                   {/* Layer 1: Crisp Mountain Peak Above Water (0% - 36%) */}
                   <img
-                    src={icebergSec?.image_url || '/images/leadership-iceberg.jpg'}
+                    src={lddHero?.media_url || icebergSec?.image_url || '/images/leadership-iceberg.jpg'}
                     alt="Leadership Deep Dive — Beneath the Surface"
                     style={{
                       WebkitMaskImage: 'linear-gradient(to bottom, black 0%, black 32%, transparent 37%)',
@@ -439,7 +480,7 @@ export default function LeadershipDeepDive() {
 
                   {/* Layer 2: Submerged Mountain Depth with Live Water-Ripple Refraction (32% - 100%) */}
                   <motion.img
-                    src={icebergSec?.image_url || '/images/leadership-iceberg.jpg'}
+                    src={lddHero?.media_url || icebergSec?.image_url || '/images/leadership-iceberg.jpg'}
                     alt=""
                     aria-hidden="true"
                     animate={{
@@ -532,42 +573,34 @@ export default function LeadershipDeepDive() {
         {/* DOCKED STATS & REPUTATION STRIP (MATCHING PURE BLACK HERO BG) */}
         <div className="w-full bg-black/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">25+</span>
-              <span className="text-white/70">Years Boardroom Leadership</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">40+</span>
-              <span className="text-white/70">Corporate Conclaves</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">09</span>
-              <span className="text-white/70">Global Nations Impacted</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">98%</span>
-              <span className="text-white/70">Verified Executive CSAT</span>
-            </div>
+            {heroStats.map((stat, idx) => (
+              <React.Fragment key={idx}>
+                {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
+                <div className="flex items-center gap-2">
+                  <span className="text-hq-yellow font-bold">{stat.value}</span>
+                  <span className="text-white/70">{stat.title || stat.label}</span>
+                </div>
+              </React.Fragment>
+            ))}
           </div>
         </div>
       </section>
 
       {/* Key Benefits of Leadership Deep Dive (Clean 6-Card Isometric Grid) + Docked Snapshot Bar */}
+      {(benefitsSec?.is_visible !== false || snapshotSec?.is_visible !== false) && (
       <section className="flex flex-col justify-between bg-white dark:bg-[#0E0F12] w-full">
+        {benefitsSec?.is_visible !== false && (
         <div className="py-20 sm:py-24 px-6 md:px-12 max-w-7xl mx-auto w-full">
           {/* Header Row */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 lg:gap-6 mb-10 sm:mb-12">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-                Key Benefits of <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">Leadership Deep Dive</span>
+                {benefitsSec?.title || 'Key Benefits of'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{benefitsSec?.subtitle || 'Leadership Deep Dive'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-black/65 dark:text-white/70 max-w-md font-light leading-relaxed lg:pb-1">
-              Equipping corporate decision-makers with the psychological and strategic tools to excel under intense scrutiny.
+              {benefitsSec?.body_text || 'Equipping corporate decision-makers with the psychological and strategic tools to excel under intense scrutiny.'}
             </p>
           </div>
 
@@ -575,11 +608,11 @@ export default function LeadershipDeepDive() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-black/10 dark:bg-white/10 rounded-2xl overflow-hidden border border-black/10 dark:border-white/10">
             {keyBenefits.map((benefit, idx) => (
               <div
-                key={benefit.title}
+                key={idx}
                 className="group bg-[#F7F7F8] dark:bg-[#141519] hover:bg-white dark:hover:bg-white/[0.06] p-7 sm:p-8 transition-colors duration-300 flex flex-col justify-between"
               >
                 <div className="pt-2 pb-6 flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-1">
-                  {renderBenefitIllustration(idx)}
+                  {renderBenefitIllustration(idx % 6)}
                 </div>
 
                 <div className="text-left">
@@ -594,55 +627,39 @@ export default function LeadershipDeepDive() {
             ))}
           </div>
         </div>
+        )}
 
         {/* Snapshot Bar (Docked Below Key Benefits, Without Section Border — WellBeingEthos 3-Col Feature Strip Style) */}
+        {snapshotSec?.is_visible !== false && (
         <div className="bg-hq-yellow text-hq-black w-full">
           <div className="max-w-7xl mx-auto px-6 md:px-12 py-10 sm:py-12">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-hq-black/15">
-              {/* Item 1 */}
-              <div className="text-left md:pr-8 flex items-start gap-4 group">
-                <Calendar className="w-8 h-8 text-hq-black/85 shrink-0 stroke-[1.2] mt-0.5 transition-transform duration-300 group-hover:scale-105" />
-                <div>
-                  <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-hq-black mb-1.5">
-                    Format &amp; Duration
-                  </h4>
-                  <p className="font-body text-xs sm:text-[15px] text-hq-black/75 font-light leading-relaxed">
-                    2 - 3 Full Days (Residential / Offsite)
-                  </p>
-                </div>
-              </div>
-
-              {/* Item 2 */}
-              <div className="text-left md:px-8 flex items-start gap-4 group">
-                <Users className="w-8 h-8 text-hq-black/85 shrink-0 stroke-[1.2] mt-0.5 transition-transform duration-300 group-hover:scale-105" />
-                <div>
-                  <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-hq-black mb-1.5">
-                    Target Cohort
-                  </h4>
-                  <p className="font-body text-xs sm:text-[15px] text-hq-black/75 font-light leading-relaxed">
-                    15 to 60 Senior CXOs &amp; Board Members
-                  </p>
-                </div>
-              </div>
-
-              {/* Item 3 */}
-              <div className="text-left md:pl-8 flex items-start gap-4 group">
-                <MapPin className="w-8 h-8 text-hq-black/85 shrink-0 stroke-[1.2] mt-0.5 transition-transform duration-300 group-hover:scale-105" />
-                <div>
-                  <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-hq-black mb-1.5">
-                    Locations Delivered
-                  </h4>
-                  <p className="font-body text-xs sm:text-[15px] text-hq-black/75 font-light leading-relaxed">
-                    Domestic (Goa, Lonavala) &amp; Global (Tanzania, Mauritius)
-                  </p>
-                </div>
-              </div>
+              {snapshotItems.slice(0, 3).map((snap, idx) => {
+                const IconComp = [Calendar, Users, MapPin][idx] || Calendar;
+                const padCls = idx === 0 ? 'md:pr-8' : idx === 1 ? 'md:px-8' : 'md:pl-8';
+                return (
+                  <div key={idx} className={`text-left ${padCls} flex items-start gap-4 group`}>
+                    <IconComp className="w-8 h-8 text-hq-black/85 shrink-0 stroke-[1.2] mt-0.5 transition-transform duration-300 group-hover:scale-105" />
+                    <div>
+                      <h4 className="font-display text-xs sm:text-[15px] font-bold uppercase tracking-wider text-hq-black mb-1.5">
+                        {snap.title}
+                      </h4>
+                      <p className="font-body text-xs sm:text-[15px] text-hq-black/75 font-light leading-relaxed">
+                        {snap.desc}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
+        )}
       </section>
+      )}
 
       {/* Recent Leadership Immersion Client Roster (Interactive Expanding Accordion Tabs — Fit to Screen) */}
+      {rosterSec?.is_visible !== false && (
       <section className="min-h-[100svh] lg:h-[100svh] lg:min-h-[640px] lg:max-h-[1080px] flex flex-col justify-center pt-20 sm:pt-24 pb-10 sm:pb-12 px-6 md:px-12 bg-black text-white relative overflow-hidden border-t border-white/10">
         {/* Subtle Metallic Wave Ambient Glow Along Floor */}
         <div className="absolute -bottom-20 left-1/2 -translate-x-1/2 w-[900px] h-[220px] bg-gradient-to-r from-white/[0.04] via-hq-yellow/[0.06] to-white/[0.04] rounded-full blur-[110px] pointer-events-none" />
@@ -652,12 +669,12 @@ export default function LeadershipDeepDive() {
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-5 lg:gap-6 mb-8 lg:mb-10 pb-5 lg:pb-6 border-b border-white/10">
             <div>
               <h3 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
-                Recent Leadership <br />
-                <span className="text-white/50 font-light">Immersion Client Roster</span>
+                {rosterSec?.title || 'Recent Leadership'} <br />
+                <span className="text-white/50 font-light">{rosterSec?.subtitle || 'Immersion Client Roster'}</span>
               </h3>
             </div>
             <p className="font-body text-sm sm:text-base text-white/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Click any engagement tab to inspect executive offsites, leadership conclaves, and transformation retreats across the globe.
+              {rosterSec?.body_text || 'Click any engagement tab to inspect executive offsites, leadership conclaves, and transformation retreats across the globe.'}
             </p>
           </div>
 
@@ -794,13 +811,15 @@ export default function LeadershipDeepDive() {
           </div>
         </div>
       </section>
+      )}
 
       {/* FAQs Section (Light Background) */}
+      {faqsSec?.is_visible !== false && (
       <section id="faqs" className="py-20 sm:py-24 px-6 md:px-12 bg-[#FAF8F5] text-[#0A0A0A] border-t border-black/10">
         <div className="max-w-4xl mx-auto">
           <div className="text-center mb-12">
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#0A0A0A]">
-              Frequently Asked <span className="text-[#666666] font-light">Questions</span>
+              {faqsSec?.title || 'Frequently Asked'} <span className="text-[#666666] font-light">{faqsSec?.subtitle || 'Questions'}</span>
             </h2>
           </div>
 
@@ -845,6 +864,7 @@ export default function LeadershipDeepDive() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

@@ -1078,44 +1078,44 @@ export const INITIAL_PAGE_HEROES = {
   keynotes: {
     page_slug: 'keynotes',
     page_label: 'Keynotes & Talks',
-    eyebrow: 'KEYNOTES & FRIDAY TALKS',
-    title: 'High-Impact Keynotes',
-    highlight: 'That Shift Culture',
-    subtitle: 'Disruptive townhalls, TEDx addresses, and global leadership summits.',
-    cta_primary_label: 'Book A Keynote',
+    eyebrow: 'KEYNOTES & TALKS',
+    title: 'Insightful Keynotes &',
+    highlight: 'Friday Talks',
+    subtitle: 'Productive teams & human cohesion, resilience & vitality driving clarity, and purpose-led corporate execution across 9 nations and 16 Indian states.',
+    cta_primary_label: 'CHECK SPEAKING CALENDAR',
     cta_primary_link: '/contact',
     cta_secondary_label: '',
     cta_secondary_link: '',
     media_url: '',
-    media_type: 'image'
+    media_type: 'canvas'
   },
   'leadership-deep-dive': {
     page_slug: 'leadership-deep-dive',
     page_label: 'Leadership Deep Dive',
-    eyebrow: 'EXECUTIVE IMMERSIONS',
-    title: 'Leadership Deep Dive',
-    highlight: 'C-Suite Alignment',
-    subtitle: 'Intensive leadership offsites designed for senior decision-makers.',
-    cta_primary_label: 'Request Offsite',
+    eyebrow: 'LEADERSHIP DEEP DIVE',
+    title: 'Leadership',
+    highlight: 'Deep Dive',
+    subtitle: 'Unlock your potential, navigate complexity, bounce back, prioritize, align with purpose, learn and adapt, embrace fulfilment, build high-performing teams, and pursue passions.',
+    cta_primary_label: 'RESERVE IMMERSION',
     cta_primary_link: '/contact',
     cta_secondary_label: '',
     cta_secondary_link: '',
-    media_url: '',
+    media_url: '/images/leadership-iceberg.jpg',
     media_type: 'image'
   },
   'engaging-workshops': {
     page_slug: 'engaging-workshops',
     page_label: 'Engaging Workshops',
-    eyebrow: 'INTERACTIVE LABS',
-    title: 'Engaging Workshops',
-    highlight: 'Hands-On Transformation',
-    subtitle: 'Experiential team workshops built on Ikigai, emotional intelligence, and resilience.',
-    cta_primary_label: 'Book Workshop',
-    cta_primary_link: '/contact',
-    cta_secondary_label: '',
+    eyebrow: 'ENGAGING WORKSHOPS',
+    title: 'Engaging',
+    highlight: 'Workshops',
+    subtitle: 'Interactive Corporate Workshops designed to enhance professional skills and organizational effectiveness. Focusing on strategic thinking, resilience development, performance optimization, leadership skills, effective communication, and stress management.',
+    cta_primary_label: 'RESERVE WORKSHOP',
+    cta_primary_link: '#workshops-catalog',
+    cta_secondary_label: 'Workshops.',
     cta_secondary_link: '',
     media_url: '',
-    media_type: 'image'
+    media_type: 'canvas'
   },
   'micro-courses': {
     page_slug: 'micro-courses',
@@ -1828,30 +1828,251 @@ export const INITIAL_PAGE_CONTENTS = [
     is_visible: true
   },
   {
-    id: 9,
+    id: 901,
     page_slug: 'leadership-deep-dive',
-    section_key: 'iceberg_immersion',
-    section_label: 'Leadership Iceberg Immersion',
-    title: 'Beneath the Surface of Executive Leadership',
-    subtitle: 'C-Suite Offsites & Alignment',
-    body_text: 'Unlock potential, navigate complexity, bounce back, prioritize, align with purpose, and build high-performing teams.',
-    image_url: '/images/leadership-iceberg.jpg',
-    cta_label: 'RESERVE IMMERSION',
-    cta_link: '/contact',
+    section_key: 'ldd_hero_stats',
+    section_label: 'Hero Docked Stats Strip',
+    title: 'Hero Bottom Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '25+', title: 'Years Boardroom Leadership' },
+        { value: '40+', title: 'Corporate Conclaves' },
+        { value: '09', title: 'Global Nations Impacted' },
+        { value: '98%', title: 'Verified Executive CSAT' }
+      ]
+    },
     sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 902,
+    page_slug: 'leadership-deep-dive',
+    section_key: 'ldd_benefits',
+    section_label: 'Key Benefits of Leadership Deep Dive',
+    title: 'Key Benefits of',
+    subtitle: 'Leadership Deep Dive',
+    body_text: 'Equipping corporate decision-makers with the psychological and strategic tools to excel under intense scrutiny.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Strategic Thinking', desc: 'Prioritize and strategize effectively through structured foresight and clarity.' },
+        { title: 'Resilience Development', desc: 'Develop psychological and biological resilience to bounce back swiftly from market challenges.' },
+        { title: 'Deep Focus & Concentration', desc: 'Enhance concentration, eliminate executive distraction, and command uninterrupted deep focus.' },
+        { title: 'Powering Purpose', desc: 'Align executive decisions and organizational mandates directly with enduring authentic purpose.' },
+        { title: 'Balanced Growth Mindset', desc: 'Foster a balanced growth mindset for holistic development and sustainable high performance.' },
+        { title: 'Disruptive & Hands-on', desc: 'Directly conducted by Manny Anchan with advisory faculty mentors to align personal mastery with enterprise goals.' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 903,
+    page_slug: 'leadership-deep-dive',
+    section_key: 'ldd_snapshot',
+    section_label: 'Immersion Snapshot Bar',
+    title: 'Immersion Snapshot',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Format & Duration', desc: '2 - 3 Full Days (Residential / Offsite)' },
+        { title: 'Target Cohort', desc: '15 to 60 Senior CXOs & Board Members' },
+        { title: 'Locations Delivered', desc: 'Domestic (Goa, Lonavala) & Global (Tanzania, Mauritius)' }
+      ]
+    },
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 904,
+    page_slug: 'leadership-deep-dive',
+    section_key: 'immersion_roster',
+    section_label: 'Recent Leadership Immersion Client Roster',
+    title: 'Recent Leadership',
+    subtitle: 'Immersion Client Roster',
+    body_text: 'Click any engagement tab to inspect executive offsites, leadership conclaves, and transformation retreats across the globe.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Ageas Federal Insurance', location: 'Mumbai', desc: 'Executive purpose, cognitive resilience, and boardroom alignment offsite tailored for senior insurance leadership.', image: '/images/hero_showcase/manny_ageas_keynote_stage.jpg' },
+        { title: 'Cipla', location: 'Goa', desc: 'Senior leadership alignment and biological vitality immersion driving cross-functional synergy.', image: '/images/hero_showcase/manny_founder_podium.jpg' },
+        { title: 'Amal Embroidery', location: 'Lonavala', desc: 'Strategic thinking and stress-mastery culture retreat fostering cohesive operational leadership.', image: '/images/hero_showcase/manny_roundtable_engagement.jpg' },
+        { title: 'Amana Bank', location: 'Tanzania', desc: 'International banking executive transformation integrating eudaimonic performance and ethical stewardship.', image: '/images/hero_showcase/manny_amana_keynote.jpg' },
+        { title: 'Absa Bank', location: 'Mauritius', desc: 'Multi-regional private banking stewardship workshop exploring wealth psychology and advisor poise.', image: '/images/hero_showcase/manny_absa_bank.jpg' },
+        { title: 'TATA Motors', location: 'Pune', desc: 'Engineering & executive leadership immersion cultivating deep focus, stamina, and high-trust execution.', image: '/images/hero_showcase/manny_vitality_mic.jpg' }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 905,
+    page_slug: 'leadership-deep-dive',
+    section_key: 'deep_dive_faqs',
+    section_label: 'Frequently Asked Questions',
+    title: 'Frequently Asked',
+    subtitle: 'Questions',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'What is the ideal format and duration for a Leadership Deep Dive?', desc: 'The immersion runs across 2 to 3 full days in a residential or executive offsite setting, intentionally structured to remove senior decision-makers from operational noise into deep strategic reflection and experiential mastery.' },
+        { title: 'Who is this program designed for and what is the cohort size?', desc: 'Leadership Deep Dive is tailored for cohorts of 15 to 60 senior CXOs, board members, and business unit leaders—maintaining an intimate environment for psychological safety and executive candor.' },
+        { title: 'Who facilitates the Leadership Deep Dive sessions?', desc: 'Every immersion is personally conducted by HQX founder Manny Anchan alongside select multidisciplinary advisory faculty mentors, blending 25+ years of boardroom leadership with applied neuroscience and Japanese eudaimonia.' },
+        { title: 'Can modules be customized around our organization’s current challenges?', desc: 'Yes. Each cohort begins with pre-immersion leadership alignment discovery so modules on strategic foresight, resilience under market volatility, deep focus, and team synergy address your specific enterprise priorities.' },
+        { title: 'Where can Leadership Deep Dive offsites be hosted?', desc: 'We deliver immersions across domestic retreat hubs (including Goa, Lonavala, Mumbai, and Pune) as well as international executive destinations such as Tanzania and Mauritius.' },
+        { title: 'How do we schedule a Leadership Deep Dive for our executive team?', desc: 'Reach out via our Contact page to share your target dates, cohort size, and strategic objectives. Our executive coordinator responds within 4 business hours with custom immersion proposals.' }
+      ]
+    },
+    sort_order: 5,
+    is_visible: true
+  },
+  {
+    id: 1001,
+    page_slug: 'engaging-workshops',
+    section_key: 'workshops_hero_stats',
+    section_label: 'Hero Docked Stats Strip',
+    title: 'Hero Bottom Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '08', title: 'Interactive Corporate Masterclasses' },
+        { value: 'HALF & FULL', title: 'Day Live Formats' },
+        { value: '12+', title: 'Champions & CXO Mentors' },
+        { value: 'LIVE', title: 'Actionable Toolkits' }
+      ]
+    },
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 1002,
+    page_slug: 'engaging-workshops',
+    section_key: 'workshops_catalog',
+    section_label: 'Interactive Corporate Workshop Catalog',
+    title: 'Interactive Corporate',
+    subtitle: 'Workshop Catalog',
+    body_text: 'Led directly by world champions, C-suite veterans, and licensed well-being practitioners from the HQX advisory faculty.',
+    image_url: '',
+    cta_label: 'Inquire Workshop',
+    cta_link: '/contact',
+    extra_json: {
+      items: [
+        { title: 'Strategic Thinking & Performance Optimization', duration: 'Full Day (6 Hours)', target: 'Managers, Directors & Business Heads', desc: 'Enhance professional capabilities, eliminate execution bottlenecks, and align operational priorities with strategic long-term vision.', expertName: 'Ajay Srinivasan', expertRole: 'Seasoned Business Leader & Scale Strategist', image: '/team/ajay-srinivasan.webp' },
+        { title: 'Mindfulness, Self-Compassion & Stress Resilience', duration: 'Half Day (3.5 Hours)', target: 'High-Stress Corporate Teams & Fast-Growth Pods', desc: 'Autonomic nervous system regulation, vagal tone activation, mindfulness techniques, and clinical burnout prevention.', expertName: 'Carolin Nytra', expertRole: 'Olympic Hurdler & Holistic Well-Being Advocate', image: '/team/carolin-nytra.webp' },
+        { title: 'Grit, Composure & Championship Team Dynamics', duration: 'Half Day or Full Day', target: 'Sales Teams, Operations & Project Leads', desc: 'Lessons from international sports podiums on bouncing back from immediate setbacks, maintaining composure, and clutch execution.', expertName: 'Rupinder Singh', expertRole: 'Olympic Field Hockey Star & Gold Medalist', image: '/team/rupinder-singh.webp' },
+        { title: 'Conscious Parenting & Work-Life Harmony', duration: 'Half Day (3 Hours)', target: 'Working Parents & Diversity Employee Resource Groups', desc: 'Navigating executive pressure while showing up emotionally grounded for modern children without guilt or generational friction.', expertName: 'Soha Ali Khan', expertRole: 'Author & Modern Parenting Mentor', image: '/team/soha-ali-khan.webp' },
+        { title: 'Industrial Mindful Leadership & Personnel Care', duration: 'Full Day (6 Hours)', target: 'HR Leaders, Plant Managers & Division Heads', desc: 'Evidence-based frameworks from Warwick & Yale on cultivating psychological safety, labor harmony, and positive work culture.', expertName: 'Meera Chauhan', expertRole: 'Director at Tricolite | Warwick & Yale Fellow', image: '/team/meera-chauhan.webp' },
+        { title: 'Corporate Movement, Posture & Energy Architecture', duration: 'Half Day (3 Hours)', target: 'All Corporate Employees & Desk-Bound Workers', desc: 'Fit Panda holistic movement routines, desk-side mobility drills, somatic resets, and metabolic energy sustainment.', expertName: 'Parvej Mantrri', expertRole: 'Fit Panda Founder & Celebrity Fitness Coach', image: '/team/parvej-mantrri.webp' },
+        { title: 'Enterprise AI Governance & High-Trust Sales Leadership', duration: 'Half Day (3 Hours)', target: 'CXOs, Enterprise Sales Leaders & Governance Heads', desc: 'Graph-native AI clarity, financial leakage prevention, and 25+ years of enterprise leadership wisdom for building resilient high-trust teams.', expertName: 'Arjun Khanna', expertRole: 'Founder & CEO, IntegrityX.ai | 25+ Yrs Enterprise Leadership', image: '/team/arjun-khanna.jpg' },
+        { title: 'Cognitive Reframing, Emotional Poise & Trauma-Informed Resilience', duration: 'Half Day (3.5 Hours)', target: 'Senior Executives, People Leaders & High-Stress Professional Teams', desc: 'Evidence-based cognitive restructuring, nervous system stabilization, emotional agility in high-stakes negotiations, and clinical strategies to dismantle systemic burnout.', expertName: 'Neha Dubey', expertRole: 'Psychotherapist | Alumna School of Psychotherapy, Regent’s College London | Worked at Guy’s Hospital and LACAP, London', image: '/team/neha-dubey.jpg' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 1003,
+    page_slug: 'engaging-workshops',
+    section_key: 'workshop_benefits',
+    section_label: 'Core Workshop Benefits Strip',
+    title: 'Core Workshop Benefits',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'PRODUCTIVITY FOCUSED', desc: 'Interactive sessions designed specifically to improve day-to-day productivity and eliminate operational drag.' },
+        { title: 'HOLISTIC WELL-BEING TOOLKIT', desc: 'Focus areas include mindfulness, positive psychology, self-care, self-compassion, finding purpose, and stress management.' },
+        { title: 'ACTIONABLE STRATEGIES', desc: 'Every participant leaves with a concrete personal toolkit and repeatable strategies for sustained overall well-being.' }
+      ]
+    },
+    sort_order: 3,
     is_visible: true
   },
   {
     id: 10,
     page_slug: 'engaging-workshops',
     section_key: 'roundtable_immersion',
-    section_label: 'Live Roundtable Immersion',
-    title: 'Authentic Dialogue & Gratitude Journals',
-    subtitle: 'HQ Functional Model • Live Immersion',
-    body_text: 'Misogi-inspired renewal rituals, restful recovery, and movement habits that sustain vitality across demanding sprints.',
+    section_label: 'Happiness Decoded Blueprint & Center Photo',
+    title: 'Transform teams with applied eudaimonic science.',
+    subtitle: 'Happiness Decoded Blueprint',
+    body_text: 'Grounded in Manny Anchan’s Happiness Decoded & the HQ Functional Enhancement Model, every workshop turns small, intentional daily shifts into sustained workplace clarity and resilience.',
     image_url: '/images/hero_showcase/manny_roundtable_engagement.jpg',
-    cta_label: 'Book Workshop',
-    cta_link: '/contact',
+    cta_label: 'Read Book Excerpt',
+    cta_link: '/books',
+    extra_json: {
+      items: [
+        { value: '250K+', title: 'Professionals' },
+        { value: '25+ Yrs', title: 'Stewardship' },
+        { value: '10', title: 'Core Levers' }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 1004,
+    page_slug: 'engaging-workshops',
+    section_key: 'workshop_bento_cards',
+    section_label: 'Happiness Decoded Bento Cards',
+    title: 'Authentic Dialogue & Gratitude Journals',
+    subtitle: 'From “Happiness Decoded” • Ch. 1–10',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Mental Health & Emotions', desc: 'Embracing self-care, clear boundaries, and emotional regulation to navigate high-pressure roles with calm resilience.' },
+        { title: 'Energy & Fitness', desc: 'Misogi-inspired renewal rituals, restful recovery, and movement habits that sustain vitality across demanding sprints.' },
+        { title: 'Mindset & Daily Habits', desc: 'Kaizen micro-rituals, gratitude journaling, and steady adaptability turning intentional daily steps into excellence.' },
+        { title: 'Work & Minimalism', desc: 'Balancing firm leadership with approachability, setting clear boundaries, and curating what truly adds value.' }
+      ]
+    },
+    sort_order: 5,
+    is_visible: true
+  },
+  {
+    id: 1101,
+    page_slug: 'keynotes',
+    section_key: 'keynotes_hero_stats',
+    section_label: 'Hero Docked Stats Strip',
+    title: 'Hero Bottom Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '04', title: 'Signature Keynote Frameworks' },
+        { value: '9 NATIONS', title: '& 16 Indian States' },
+        { value: '100,000+', title: 'Leaders & Executives Inspired' },
+        { value: '4x TEDx', title: 'Speaker & Friday Talks' }
+      ]
+    },
     sort_order: 1,
     is_visible: true
   },
@@ -1859,14 +2080,93 @@ export const INITIAL_PAGE_CONTENTS = [
     id: 11,
     page_slug: 'keynotes',
     section_key: 'friday_talks',
-    section_label: 'Friday Talks Spotlight',
+    section_label: 'Friday Talks Spotlight & Stage Photo',
     title: 'Friday Talks',
     subtitle: 'Catalyzing Workplace Vitality',
     body_text: 'Friday talks are an essential tool for promoting employee engagement, open communication, and holistic well-being in the workplace.',
     image_url: '/images/hero_showcase/manny_ikigai_grand_stage.jpg',
-    cta_label: 'Book A Keynote',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Improve Operational Efficiency', desc: 'Streamline cross-functional execution by replacing chronic cognitive fatigue with structured energy management and clarity.' },
+        { title: 'Improve Team Cohesion', desc: 'Break departmental silos through shared townhall dialogue, candid storytelling, and collective purpose alignment.' },
+        { title: 'Improving Productivity', desc: 'Deliver actionable neuroscience micro-habits that elevate daily focus, flow states, and sustainable output.' },
+        { title: 'Open Executive Communication', desc: 'Create a transparent end-of-week forum where leadership vision connects directly with frontline realities.' },
+        { title: 'Holistic Emotional Resilience', desc: 'Equip teams with practical frameworks to navigate market volatility and workplace pressure with calm composure.' },
+        { title: 'High-Restoration Weekends', desc: 'Help employees close the workweek intentionally so they return on Monday recharged, focused, and inspired.' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 1102,
+    page_slug: 'keynotes',
+    section_key: 'keynotes_quote_banner',
+    section_label: 'Meet the Speaker Yellow Quote Banner',
+    title: 'Manny Anchan',
+    subtitle: '',
+    body_text: 'Choose hard now for an easy life later — or choose easy now for a hard life later',
+    image_url: '/images/hero_showcase/manny_founder_podium.jpg',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 1103,
+    page_slug: 'keynotes',
+    section_key: 'keynote_tracks',
+    section_label: 'Corporate Keynote Repertoire',
+    title: 'Corporate Keynote',
+    subtitle: 'Repertoire',
+    body_text: 'High-impact corporate keynotes and interactive townhall sessions tailored for global conventions, board retreats, and enterprise leadership summits.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'The Happiness Maverick: The Science of High Performance', duration: '60 - 90 Minutes', audience: 'Global Townhalls, Annual Conventions, Leadership Summits', desc: 'Manny Anchan’s flagship corporate keynote unraveling how top Fortune 500 performers replace exhaustion with sustainable joy, purposeful clarity, and biological vitality.', image: '/images/keynotes/conf-1.jpg' },
+        { title: 'Friday Talks: Fast-Paced Employee Engagement', duration: '45 Minutes + Interactive Q&A', audience: 'Enterprise All-Hands, Friday Company Gatherings', desc: 'A vibrant, high-energy session delivering immediate neuroscience hacks on purpose alignment, team cohesion, and entering high-restoration weekends.', image: '/images/keynotes/conf-2.jpg' },
+        { title: 'Psychology of Wealth: Beyond Financial Scarcity', duration: '60 Minutes', audience: 'Senior Executives, Family Offices, Corporate Bankers', desc: 'Decoding financial anxiety, cultivating abundance mindsets, and aligning material stewardship with enduring personal and enterprise legacy.', image: '/images/keynotes/conf-3.jpg' },
+        { title: 'Grit, Grace & Governance: Leading When Things Break', duration: '60 Minutes', audience: 'Senior Executives, Board Retreats', desc: 'Lessons from 25 years at GE Capital, Barclays & ABN AMRO on managing volatility, investor scrutiny, and cross-cultural team panic with unshakeable calm.', image: '/images/keynotes/conf-4.jpg' }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 1104,
+    page_slug: 'keynotes',
+    section_key: 'engage_inspire_events',
+    section_label: 'Engage & Inspire Spotlight Events',
+    title: 'Engage & Inspire',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: 'INQUIRE ABOUT SIMILAR SESSION',
     cta_link: '/contact',
-    sort_order: 1,
+    extra_json: {
+      items: [
+        { city: 'Colombo, Sri Lanka', title: 'HNB Bank Senior Leadership Workshop', category: 'Executive Workshop', group: 'Townhall', desc: 'Full-day senior leadership workshop at HNB Bank & gifting Happiness Samurai – The 100 Days Journey to CEOs in Colombo.', image: '/images/linkedin/hnb-workshop.jpg' },
+        { city: 'Colombo, Sri Lanka', title: 'Book & Medal Presentation — HNB PLC', category: 'Book Presentation', group: 'Literature', desc: 'Presenting Happiness Samurai – The 100 Days Journey book & medal to Damith Pallewatte, MD & CEO of Hatton National Bank PLC.', image: '/images/linkedin/hnb-ceo-book.jpg' },
+        { city: 'Mumbai', title: 'RK Interiors — HOD Leadership Session', category: 'Transformation Program', group: 'Townhall', desc: '9-month transformation program session on Time Management, Priority Mastery, and Energy Leadership for Heads of Departments.', image: '/images/linkedin/rk-interiors.jpg' },
+        { city: 'Gurugram', title: 'Policybazaar for Business (PBFB)', category: 'Corporate Workshop', group: 'Townhall', desc: 'Consultative Selling & AI workshop delivered in collaboration with HQx to accelerate enterprise clarity and execution.', image: '/images/linkedin/pbfb-workshop.jpg' },
+        { city: 'Jaipur / Mumbai', title: 'AU Bank Retail Asset Team Awards', category: 'Keynote & Awards', group: 'TEDx', desc: 'Executive awards night keynote and reflections on Longevity, FEMPS, and the HQx 9H high-performance model.', image: '/images/linkedin/au-bank-awards.jpg' },
+        { city: 'HQx Podcast • 2026', title: 'Podcast with Rachna Baruah', category: 'Broadcast Media', group: 'Media', desc: 'Autumn Season 2026 episode with Rachna Baruah (Founder, Madchatter | HBS Alum) on entrepreneurship, discipline, and women in leadership.', image: '/images/linkedin/podcast-rachna.jpg' },
+        { city: 'HQx Podcast • Video', title: 'Podcast with Arjun Khanna', category: 'YouTube Broadcast', group: 'Media', desc: 'Exploring AI, productivity, habits, and the future of work with Arjun Khanna (Founder, Integrity AX) — "What if AI gave us our lives back?"', image: '/images/linkedin/podcast-arjun.jpg' },
+        { city: 'Mumbai', title: 'HQx 2027 Strategy with Sasha Mirchandani', category: 'Executive Mentorship', group: 'TEDx', desc: 'Quarterly mentorship session with Sasha Mirchandani (Founder, Kae Capital) on Mental Wealth, high performance, and scaling HQx.', image: '/images/linkedin/kae-mentorship.jpg' },
+        { city: 'HQx Community', title: 'Character Earns Respect', category: 'Leadership Talk', group: 'Literature', desc: '"Attraction gets attention, character earns respect" — keynote principles on self-respect, daily discipline, and durable habits.', image: '/images/linkedin/character-talk.jpg' },
+        { city: 'HQx 2027 OS', title: 'Stepping Out of the Yellow Taxi', category: 'Keynote Framework', group: 'TEDx', desc: 'The HQx 2027 high-performance operating system: Eat the Frog, Power of 5, Choose Hard, Flow State, and Rule of 72.', image: '/images/linkedin/yellow-taxi.jpg' },
+        { city: 'National Leadership Conclave', title: 'Ikigai & Peak Performance Grand Keynote', category: 'Grand Keynote', group: 'TEDx', desc: 'Manny Anchan addressing 1,200+ leaders and delegates on the timeless Japanese philosophy of Ikigai, cognitive energy, and sustainable peak vitality.', image: '/images/hero_showcase/manny_ikigai_grand_stage.jpg' },
+        { city: 'Mumbai Boardroom', title: 'Executive Boardroom Immersion & Strategy', category: 'Boardroom Conclave', group: 'Townhall', desc: 'High-stakes C-suite cognitive resilience retreat guiding cross-industry executives in strategic poise, stress eradication, and collaborative execution.', image: '/images/hero_showcase/manny_boardroom_discussion.jpg' },
+        { city: 'Bengaluru Tech Summit', title: 'High-Velocity Purpose & Cognitive Clarity', category: 'Leadership Masterclass', group: 'TEDx', desc: 'Delivering an intensive masterclass on mental wealth, emotional regulation under pressure, and architecting eudaimonic performance routines.', image: '/images/hero_showcase/manny_turtleneck_keynote.jpg' },
+        { city: 'Goa Executive Retreat', title: 'Data Science & Biotech Leadership Immersion', category: 'Corporate Retreat', group: 'Townhall', desc: 'Mango Sciences multi-day corporate offsite focusing on team purpose alignment, psychological safety, and collective momentum.', image: '/images/hero_showcase/mango_sciences_retreat_stairs.jpg' },
+        { city: 'Delhi NCR', title: 'Strategic Executive Roundtable & Advisory', category: 'Executive Session', group: 'Townhall', desc: 'Facilitating transformative executive dialogues on intentional leadership, burnout prevention, and modern enterprise stewardship.', image: '/images/hero_showcase/manny_executive_immersion_talk.jpg' }
+      ]
+    },
+    sort_order: 5,
     is_visible: true
   },
   {
