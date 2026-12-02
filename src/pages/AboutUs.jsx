@@ -31,6 +31,7 @@ import {
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
 import GlobalFootprintCounterBanner from '../components/common/GlobalFootprintCounterBanner';
 import BrandLogo from '../components/common/BrandLogo';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 
 
 const FACULTY_COLLAGE_IMAGES = [
@@ -338,6 +339,29 @@ export default function AboutUs() {
   const { getPageHero, getPageSection } = useData();
   const aboutHero = getPageHero('about-us');
   const aboutShowcase = getPageSection('about-us', 'showcase_media');
+  const heroStatsSec = getPageSection('about-us', 'about_hero_stats');
+  const chaptersSec = getPageSection('about-us', 'dedicated_chapters');
+  const engagementsSec = getPageSection('about-us', 'corporate_engagements');
+  const footprintSec = getPageSection('about-us', 'global_footprint');
+  const celebSec = getPageSection('about-us', 'celebrity_endorsement');
+
+  const resolvedEngagements = engagementsSec?.extra_json?.items?.length
+    ? engagementsSec.extra_json.items.map((item, idx) => {
+        const base = corporateEngagements[idx % corporateEngagements.length] || corporateEngagements[0];
+        return {
+          ...base,
+          id: item.id || base.id || `eng-${idx}`,
+          client: item.title || base.client,
+          location: item.location || base.location,
+          desc: item.desc || base.desc,
+          image: item.image || base.image
+        };
+      })
+    : corporateEngagements;
+
+  const displayedEngagements = activeTab === 'all'
+    ? resolvedEngagements
+    : resolvedEngagements.filter((item) => item.category === activeTab);
 
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
@@ -353,7 +377,7 @@ export default function AboutUs() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              ABOUT HQX
+              {aboutHero?.eyebrow || 'ABOUT HQX'}
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25"></span>
           </div>
@@ -468,7 +492,7 @@ export default function AboutUs() {
                 {/* Pill 4: Far Right Capsule (Clear Face Portrait - Manny Anchan Yellow Cab) */}
                 <div className="w-16 sm:w-20 md:w-24 lg:w-28 xl:w-32 h-[240px] sm:h-[315px] md:h-[370px] lg:h-[415px] rounded-full overflow-hidden shadow-2xl border border-white/10 relative group transform -translate-y-1 lg:-translate-y-2 transition-transform duration-500 hover:-translate-y-4 shrink-0 bg-[#141414]">
                   <img 
-                    src="/images/hero_showcase/manny_yellow_cab_face_focus.jpg" 
+                    src={aboutHero?.media_url || '/images/hero_showcase/manny_yellow_cab_face_focus.jpg'} 
                     alt="Manny Anchan - Global Lifestyle & Presence" 
                     onError={(e) => { e.target.src = '/images/hero_showcase/manny_yellow_cab.jpg'; }}
                     className="w-full h-full object-cover object-[center_10%] filter contrast-105 brightness-100 group-hover:scale-105 transition-all duration-700" 
@@ -483,44 +507,47 @@ export default function AboutUs() {
         </div>
 
         {/* DOCKED STATS & REPUTATION TICKER STRIP (MATCHING WHY HQX & FOUNDER HERO SECTION) */}
-        <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
-          <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">25+</span>
-              <span className="text-white/70">Years Boardroom Leadership</span>
+        {heroStatsSec?.is_visible !== false && (() => {
+          const statsList = heroStatsSec?.extra_json?.items?.length
+            ? heroStatsSec.extra_json.items
+            : [
+                { value: '25+', title: 'Years Boardroom Leadership' },
+                { value: '40+', title: 'Corporate Conclaves' },
+                { value: '09', title: 'Global Nations Impacted' },
+                { value: '16', title: 'Indian States Traversed' }
+              ];
+          return (
+            <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
+              <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
+                {statsList.map((st, idx) => (
+                  <React.Fragment key={idx}>
+                    {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
+                    <div className="flex items-center gap-2">
+                      <span className="text-hq-yellow font-bold">{st.value}</span>
+                      <span className="text-white/70">{st.title}</span>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">40+</span>
-              <span className="text-white/70">Corporate Conclaves</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">09</span>
-              <span className="text-white/70">Global Nations Impacted</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">16</span>
-              <span className="text-white/70">Indian States Traversed</span>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
       </section>
 
       {/* DEDICATED CHAPTERS OF HQX (SPLIT EDITORIAL SHOWCASE) */}
+      {chaptersSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 bg-[#FAF8F5] dark:bg-[#0E0F12] border-b border-hq-black/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Header Row: Dual-Tone Title & Top Narrative */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12 sm:mb-14 pb-8 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-                Dedicated Chapters <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">of HQX</span>
+                {chaptersSec?.title || 'Dedicated Chapters'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{chaptersSec?.subtitle || 'of HQX'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Explore our founder's 25-year pedigree, meet our multidisciplinary advisory faculty, or inspect why leading enterprises choose the eudaimonic model.
+              {chaptersSec?.body_text || "Explore our founder's 25-year pedigree, meet our multidisciplinary advisory faculty, or inspect why leading enterprises choose the eudaimonic model."}
             </p>
           </div>
 
@@ -529,133 +556,61 @@ export default function AboutUs() {
             
             {/* Left Column: 3 Clean Interactive Rows with Dynamic Hover Triggers */}
             <div className="lg:col-span-7 flex flex-col divide-y divide-black/10 dark:divide-white/15 border-b border-black/10 dark:border-white/15">
-              
-              {/* Row 1: Meet The Founder */}
-              <Link 
-                to="/founder"
-                onMouseEnter={() => setHoveredChapter('founder')}
-                onFocus={() => setHoveredChapter('founder')}
-                className={`group py-7 sm:py-8 px-4 -mx-4 rounded-2xl flex items-center justify-between gap-4 transition-all duration-300 ${
-                  hoveredChapter === 'founder' ? 'bg-black/[0.03]' : 'hover:bg-black/[0.015]'
-                }`}
-              >
-                <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0 shadow-sm ${
-                    hoveredChapter === 'founder' 
-                      ? 'bg-hq-black text-hq-yellow scale-105 shadow-md' 
-                      : 'bg-[#EFECE6] dark:bg-white/10 text-hq-black/80 dark:text-white/85 group-hover:bg-hq-black group-hover:text-hq-yellow'
-                  }`}>
-                    <User className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-300 ${
-                        hoveredChapter === 'founder' ? 'text-hq-black font-bold' : 'text-hq-black group-hover:text-hq-yellow'
+              {(chaptersSec?.extra_json?.items?.length
+                ? chaptersSec.extra_json.items
+                : [
+                    { id: 'founder', title: 'Meet The Founder', desc: '25 years in global management at GE Capital, Barclays & HDFC Bank. Harvard & Columbia alum and 4x TEDx speaker.', iconKey: 'Users', image: '/images/hero_showcase/manny_founder_yellow_glasses.jpg', link: '/founder' },
+                    { id: 'faculty', title: 'Multidisciplinary Faculty', desc: '12 distinguished world champions, industry CEOs, Olympic athletes, Warwick & Yale fellows across 5 core domains.', iconKey: 'Award', image: '/images/hero_showcase/manny_roundtable_engagement.jpg', link: '/team' },
+                    { id: 'why', title: 'Why Choose HQX', desc: 'The Four Pillars of Distinction, our 16-state footprint, and 28 impacted industries and academic tiers.', iconKey: 'Sparkles', image: '/images/hero_showcase/manny_tedx_katra_stage.jpg', link: '/why-hqx' }
+                  ]
+              ).map((ch, idx) => {
+                const chKey = ch.id || (idx === 0 ? 'founder' : idx === 1 ? 'faculty' : 'why');
+                const ChIcon = getLucideIcon(ch.iconKey, idx === 0 ? User : idx === 1 ? Users : Sparkles);
+                const isHov = hoveredChapter === chKey;
+                return (
+                  <Link
+                    key={chKey}
+                    to={ch.link || (idx === 0 ? '/founder' : idx === 1 ? '/team' : '/why-hqx')}
+                    onMouseEnter={() => setHoveredChapter(chKey)}
+                    onFocus={() => setHoveredChapter(chKey)}
+                    className={`group py-7 sm:py-8 px-4 -mx-4 rounded-2xl flex items-center justify-between gap-4 transition-all duration-300 ${
+                      isHov ? 'bg-black/[0.03]' : 'hover:bg-black/[0.015]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-4 sm:gap-6 min-w-0">
+                      <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0 shadow-sm ${
+                        isHov
+                          ? 'bg-hq-black text-hq-yellow scale-105 shadow-md'
+                          : 'bg-[#EFECE6] dark:bg-white/10 text-hq-black/80 dark:text-white/85 group-hover:bg-hq-black group-hover:text-hq-yellow'
                       }`}>
-                        Meet The Founder
-                      </h3>
-                      {hoveredChapter === 'founder' && (
-                        <span className="w-2 h-2 rounded-full bg-hq-yellow hidden sm:inline-block animate-pulse" />
-                      )}
+                        <ChIcon className="w-5 h-5 sm:w-6 sm:h-6" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h3 className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-300 ${
+                            isHov ? 'text-hq-black font-bold' : 'text-hq-black group-hover:text-hq-yellow'
+                          }`}>
+                            {ch.title}
+                          </h3>
+                          {isHov && (
+                            <span className="w-2 h-2 rounded-full bg-hq-yellow hidden sm:inline-block animate-pulse" />
+                          )}
+                        </div>
+                        <p className="font-body text-xs sm:text-sm text-hq-black/65 font-light leading-relaxed mt-1 max-w-md">
+                          {ch.desc}
+                        </p>
+                      </div>
                     </div>
-                    <p className="font-body text-xs sm:text-sm text-hq-black/65 font-light leading-relaxed mt-1 max-w-md">
-                      25 years in global management at GE Capital, Barclays & HDFC Bank. Harvard & Columbia alum and 4x TEDx speaker.
-                    </p>
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-1.5 text-xs sm:text-sm font-body font-medium text-hq-black/80 group-hover:text-hq-black shrink-0 ml-2">
-                  <span>More Details</span>
-                  <span className={`inline-block transition-transform duration-300 ${
-                    hoveredChapter === 'founder' ? 'translate-x-1.5' : 'group-hover:translate-x-1.5'
-                  }`}>→</span>
-                </div>
-              </Link>
-
-              {/* Row 2: Multidisciplinary Faculty */}
-              <Link 
-                to="/team"
-                onMouseEnter={() => setHoveredChapter('faculty')}
-                onFocus={() => setHoveredChapter('faculty')}
-                className={`group py-7 sm:py-8 px-4 -mx-4 rounded-2xl flex items-center justify-between gap-4 transition-all duration-300 ${
-                  hoveredChapter === 'faculty' ? 'bg-black/[0.03]' : 'hover:bg-black/[0.015]'
-                }`}
-              >
-                <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0 shadow-sm ${
-                    hoveredChapter === 'faculty' 
-                      ? 'bg-hq-black text-hq-yellow scale-105 shadow-md' 
-                      : 'bg-[#EFECE6] dark:bg-white/10 text-hq-black/80 dark:text-white/85 group-hover:bg-hq-black group-hover:text-hq-yellow'
-                  }`}>
-                    <Users className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-300 ${
-                        hoveredChapter === 'faculty' ? 'text-hq-black font-bold' : 'text-hq-black group-hover:text-hq-yellow'
-                      }`}>
-                        Multidisciplinary Faculty
-                      </h3>
-                      {hoveredChapter === 'faculty' && (
-                        <span className="w-2 h-2 rounded-full bg-hq-yellow hidden sm:inline-block animate-pulse" />
-                      )}
+                    <div className="flex items-center gap-1.5 text-xs sm:text-sm font-body font-medium text-hq-black/80 group-hover:text-hq-black shrink-0 ml-2">
+                      <span>More Details</span>
+                      <span className={`inline-block transition-transform duration-300 ${
+                        isHov ? 'translate-x-1.5' : 'group-hover:translate-x-1.5'
+                      }`}>→</span>
                     </div>
-                    <p className="font-body text-xs sm:text-sm text-hq-black/65 font-light leading-relaxed mt-1 max-w-md">
-                      12 distinguished world champions, industry CEOs, Olympic athletes, Warwick & Yale fellows across 5 core domains.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-xs sm:text-sm font-body font-medium text-hq-black/80 group-hover:text-hq-black shrink-0 ml-2">
-                  <span>More Details</span>
-                  <span className={`inline-block transition-transform duration-300 ${
-                    hoveredChapter === 'faculty' ? 'translate-x-1.5' : 'group-hover:translate-x-1.5'
-                  }`}>→</span>
-                </div>
-              </Link>
-
-              {/* Row 3: Why Choose HQX */}
-              <Link 
-                to="/why-hqx"
-                onMouseEnter={() => setHoveredChapter('why')}
-                onFocus={() => setHoveredChapter('why')}
-                className={`group py-7 sm:py-8 px-4 -mx-4 rounded-2xl flex items-center justify-between gap-4 transition-all duration-300 ${
-                  hoveredChapter === 'why' ? 'bg-black/[0.03]' : 'hover:bg-black/[0.015]'
-                }`}
-              >
-                <div className="flex items-center gap-4 sm:gap-6 min-w-0">
-                  <div className={`w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center transition-all duration-300 shrink-0 shadow-sm ${
-                    hoveredChapter === 'why' 
-                      ? 'bg-hq-black text-hq-yellow scale-105 shadow-md' 
-                      : 'bg-[#EFECE6] dark:bg-white/10 text-hq-black/80 dark:text-white/85 group-hover:bg-hq-black group-hover:text-hq-yellow'
-                  }`}>
-                    <Sparkles className="w-5 h-5 sm:w-6 sm:h-6" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <h3 className={`font-display text-xl sm:text-2xl font-semibold tracking-tight transition-colors duration-300 ${
-                        hoveredChapter === 'why' ? 'text-hq-black font-bold' : 'text-hq-black group-hover:text-hq-yellow'
-                      }`}>
-                        Why Choose HQX
-                      </h3>
-                      {hoveredChapter === 'why' && (
-                        <span className="w-2 h-2 rounded-full bg-hq-yellow hidden sm:inline-block animate-pulse" />
-                      )}
-                    </div>
-                    <p className="font-body text-xs sm:text-sm text-hq-black/65 font-light leading-relaxed mt-1 max-w-md">
-                      The Four Pillars of Distinction, our 16-state footprint, and 28 impacted industries and academic tiers.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-1.5 text-xs sm:text-sm font-body font-medium text-hq-black/80 group-hover:text-hq-black shrink-0 ml-2">
-                  <span>More Details</span>
-                  <span className={`inline-block transition-transform duration-300 ${
-                    hoveredChapter === 'why' ? 'translate-x-1.5' : 'group-hover:translate-x-1.5'
-                  }`}>→</span>
-                </div>
-              </Link>
-
+                  </Link>
+                );
+              })}
             </div>
 
             {/* Right Column: Dynamic Photographic Showcase with Smooth Cross-Fade on Hover */}
@@ -700,8 +655,10 @@ export default function AboutUs() {
           </div>
         </div>
       </section>
+      )}
 
       {/* SECTION 3: CORPORATE FIELD ENGAGEMENTS & CONCLAVES (PAGES 27-31) */}
+      {engagementsSec?.is_visible !== false && (
       <section id="corporate-engagements" className="py-20 sm:py-24 bg-black border-b border-white/10 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           
@@ -709,13 +666,13 @@ export default function AboutUs() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8 sm:mb-10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-white leading-[1.08]">
-                Wellness Across <br />
-                <span className="text-white/40 font-light">The Nation &amp; Globe</span>
+                {engagementsSec?.title || 'Wellness Across'} <br />
+                <span className="text-white/40 font-light">{engagementsSec?.subtitle || 'The Nation & Globe'}</span>
               </h2>
             </div>
 
             <p className="font-body text-sm sm:text-base text-white/60 font-light max-w-sm lg:text-right leading-relaxed self-end">
-              Captured moments from our corporate field retreats, conclaves and global summits.
+              {engagementsSec?.body_text || 'Captured moments from our corporate field retreats, conclaves and global summits.'}
             </p>
           </div>
 
@@ -749,11 +706,11 @@ export default function AboutUs() {
 
           {/* Bento Photo Gallery matching reference aesthetic */}
           <div className="grid grid-cols-12 gap-2.5 sm:gap-3.5">
-            {filteredEngagements.map((item, index) => {
+            {displayedEngagements.map((item, index) => {
               let colSpanClass = 'col-span-12 md:col-span-6 lg:col-span-4 h-[320px] sm:h-[380px]';
-              if (filteredEngagements.length === 1) {
+              if (displayedEngagements.length === 1) {
                 colSpanClass = 'col-span-12 h-[420px] sm:h-[500px]';
-              } else if (filteredEngagements.length === 2) {
+              } else if (displayedEngagements.length === 2) {
                 colSpanClass = 'col-span-12 md:col-span-6 h-[380px] sm:h-[460px]';
               } else {
                 const pos = index % 5;
@@ -804,13 +761,16 @@ export default function AboutUs() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Global Footprint & Counter Section (Fit to Screen, No Clipping) */}
+      {footprintSec?.is_visible !== false && (
       <section className="min-h-[100svh] bg-white dark:bg-[#0B0C10] flex items-center pt-20 pb-10 sm:py-12 lg:py-16 transition-colors">
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
           <GlobalFootprintCounterBanner />
         </div>
       </section>
+      )}
 
       {/* INTERACTIVE CASE BRIEFING MODAL DIALOG */}
       {selectedConclave && (
@@ -926,6 +886,7 @@ export default function AboutUs() {
       )}
 
       {/* CELEBRITY ENDORSEMENT BANNER - EDITORIAL SHOWCASE ALIGNED WITH LOGO & BOOK MANNY BUTTON */}
+      {celebSec?.is_visible !== false && (
       <section className="bg-white text-hq-black py-4 sm:py-6 border-b border-black/10 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12 w-full">
           
@@ -937,25 +898,25 @@ export default function AboutUs() {
               {/* Headline text matching user specification */}
               <div>
                 <h2 className="font-display text-2xl sm:text-3xl lg:text-[2rem] font-bold tracking-tight text-[#0A0A0A] leading-[1.08] mb-2">
-                  Defining Book <br />
-                  <span className="text-[#666666] font-light">of The Moment.</span>
+                  {celebSec?.title || 'Defining Book'} <br />
+                  <span className="text-[#666666] font-light">{celebSec?.subtitle || 'of The Moment.'}</span>
                 </h2>
                 <div className="font-body text-xs sm:text-sm text-[#444444] font-normal tracking-wide">
-                  A Must Read! • foreword & commendation / by <span className="font-bold text-[#0A0A0A]">JOHN ABRAHAM</span>
+                  {celebSec?.cta_label || 'A Must Read! • foreword & commendation / by JOHN ABRAHAM'}
                 </div>
               </div>
             </div>
 
-            {/* 2. Center Column: DSLR Color Portrait of John Abraham & Manny Anchan holding book (Fills area completely with 0 black void and 0 cropping) */}
+            {/* 2. Center Column: DSLR Color Portrait of John Abraham & Manny Anchan holding book */}
             <div className="shrink-0 relative w-full lg:w-auto h-[280px] sm:h-[320px] lg:h-[340px] xl:h-[360px] aspect-[1024/1010] bg-[#0E0F12] overflow-hidden flex items-center justify-center">
               <img 
-                src="/images/celebrity/john_abraham_manny_book_color.jpg" 
+                src={celebSec?.image_url || '/images/celebrity/john_abraham_manny_book_color.jpg'} 
                 alt="John Abraham & Manny Anchan with Happiness Samurai Bestseller" 
                 className="w-full h-full object-cover object-center filter contrast-105 brightness-100 hover:scale-105 transition-all duration-700"
               />
             </div>
 
-            {/* 3. Right Column: Dark Charcoal Minimalist Sidebar (Flex-1 stretches to right edge under Book Manny button) */}
+            {/* 3. Right Column: Dark Charcoal Minimalist Sidebar */}
             <div className="flex-1 bg-[#111215] p-5 sm:p-6 lg:p-7 flex flex-col justify-center relative z-10 gap-3">
               
               {/* Commendation Quote */}
@@ -964,65 +925,40 @@ export default function AboutUs() {
                   COMMENDATION
                 </div>
                 <p className="font-body text-sm sm:text-[15px] text-white/90 font-light leading-relaxed">
-                  "A thoughtful guide to navigating life with purpose, gratitude, and resilience. A must-read for anyone seeking true fulfillment."
+                  {celebSec?.body_text || '"A thoughtful guide to navigating life with purpose, gratitude, and resilience. A must-read for anyone seeking true fulfillment."'}
                 </p>
               </div>
 
               {/* 3 Stacked Mini Book Cards */}
               <div className="space-y-2 pt-1">
-                {/* Item 1: Happiness Samurai */}
-                <Link 
-                  to="/books"
-                  className="flex items-center gap-3 p-1.5 rounded-lg bg-white/[0.08] hover:border-hq-yellow transition-all group"
-                >
-                  <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-white/5 border border-white/10">
-                    <img src="/books/4.jpg" alt="Happiness Samurai" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-mono text-xs sm:text-[15px] font-bold text-white tracking-wider group-hover:text-hq-yellow transition-colors truncate">
-                      HAPPINESS SAMURAI
+                {(celebSec?.extra_json?.items?.length
+                  ? celebSec.extra_json.items
+                  : [
+                      { title: 'HAPPINESS SAMURAI', desc: 'Foreword by John Abraham', image: '/books/4.jpg' },
+                      { title: 'THE IKIGAI CODE', desc: 'National Bestseller', image: '/books/1.jpg' },
+                      { title: 'LEADERSHIP EDITION', desc: 'Executive Companion', image: '/books/2.jpg' }
+                    ]
+                ).map((bk, idx) => (
+                  <Link 
+                    key={idx}
+                    to={celebSec?.cta_link || '/books'}
+                    className={`flex items-center gap-3 p-1.5 rounded-lg transition-all group ${
+                      idx === 0 ? 'bg-white/[0.08] hover:border-hq-yellow' : 'hover:bg-white/[0.05]'
+                    }`}
+                  >
+                    <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-white/5 border border-white/10">
+                      <img src={bk.image || '/books/4.jpg'} alt={bk.title} className="w-full h-full object-cover" />
                     </div>
-                    <div className="font-mono text-[15px] text-white/60 truncate">
-                      Foreword by John Abraham
+                    <div className="min-w-0">
+                      <div className="font-mono text-xs sm:text-[15px] font-bold text-white tracking-wider group-hover:text-hq-yellow transition-colors truncate">
+                        {bk.title}
+                      </div>
+                      <div className="font-mono text-[15px] text-white/60 truncate">
+                        {bk.desc}
+                      </div>
                     </div>
-                  </div>
-                </Link>
-
-                {/* Item 2: The Ikigai Code */}
-                <Link 
-                  to="/books"
-                  className="flex items-center gap-3 p-1.5 rounded-lg hover:bg-white/[0.05] transition-all group"
-                >
-                  <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-white/5 border border-white/10 opacity-70 group-hover:opacity-100">
-                    <img src="/books/1.jpg" alt="The Ikigai Code" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-mono text-xs sm:text-[15px] font-semibold text-white/80 tracking-wider group-hover:text-white transition-colors truncate">
-                      THE IKIGAI CODE
-                    </div>
-                    <div className="font-mono text-[15px] text-white/50 truncate">
-                      National Bestseller
-                    </div>
-                  </div>
-                </Link>
-
-                {/* Item 3: Leadership Edition */}
-                <Link 
-                  to="/books"
-                  className="flex items-center gap-3 p-1.5 rounded-lg hover:bg-white/[0.05] transition-all group"
-                >
-                  <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 bg-white/5 border border-white/10 opacity-70 group-hover:opacity-100">
-                    <img src="/books/2.jpg" alt="Eudaimonia Leadership" className="w-full h-full object-cover" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="font-mono text-xs sm:text-[15px] font-semibold text-white/80 tracking-wider group-hover:text-white transition-colors truncate">
-                      GROSS HAPPINESS
-                    </div>
-                    <div className="font-mono text-[15px] text-white/50 truncate">
-                      Executive Framework
-                    </div>
-                  </div>
-                </Link>
+                  </Link>
+                ))}
               </div>
 
               {/* Bottom: Explore Link */}
@@ -1046,6 +982,7 @@ export default function AboutUs() {
 
         </div>
       </section>
+      )}
     </div>
   );
 }

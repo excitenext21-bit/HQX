@@ -50,10 +50,14 @@ export const HQX_PAGE_STUDIOS = [
     slug: 'about-us',
     label: 'About Us',
     route: '/about-us',
-    description: 'Editorial hero, 4-pill media showcase, corporate engagements, and philosophy narrative.',
+    description: 'Editorial hero, 4-pill media showcase, docked stats, dedicated chapters, corporate engagements, global footprint & endorsement banner.',
     sections: [
-      { key: 'showcase_media', label: '1. Stage & Video Showcase', hasImage: true, hasCta: true },
-      { key: 'mission_narrative', label: '2. Mission & Global Stewardship', hasImage: false, hasCta: true },
+      { key: 'showcase_media', label: '1. Hero 4-Pill Media Showcase', hasImage: true, hasCta: false, hideBodyCopy: true },
+      { key: 'about_hero_stats', label: '2. Hero Docked Stats Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasValueField: true, itemsLabel: 'Docked Stats' },
+      { key: 'dedicated_chapters', label: '3. Dedicated Chapters of HQX (3 Rows)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, hasItemImage: true, itemsLabel: 'Interactive Chapters' },
+      { key: 'corporate_engagements', label: '4. Corporate Field Engagements & Conclaves', hasImage: false, hasCta: false, hasItems: true, hasLocationField: true, hasItemImage: true, itemsLabel: 'Client Conclaves' },
+      { key: 'global_footprint', label: '5. Global Footprint Counter Banner', hasImage: false, hasCta: false, hideBodyCopy: true },
+      { key: 'celebrity_endorsement', label: '6. Celebrity Endorsement & Defining Book Banner', hasImage: true, hasCta: true, hasItems: true, hasItemImage: true, itemsLabel: 'Stacked Mini Book Cards' },
     ]
   },
   {
@@ -254,6 +258,15 @@ export const HQX_PAGE_STUDIOS = [
           { value: '100k+', title: 'Leaders Energized' }
         ]
       },
+    ]
+  },
+  {
+    slug: 'team',
+    label: 'Our Team & Faculty',
+    route: '/team',
+    description: 'Team hero marquee slider, category filterable faculty grid, and advisory session modal.',
+    sections: [
+      { key: 'faculty_intro', label: '1. The Experts Behind Your Care & Modal CTA', hasImage: false, hasCta: true },
     ]
   },
   {
@@ -795,15 +808,6 @@ export const HQX_PAGE_STUDIOS = [
       { key: 'app_features', label: '2. Features Included & Key Advantages (6)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Feature Cards' },
       { key: 'app_benefits', label: '3. Key Benefits of Using HappyU (6)', hasImage: false, hasCta: false, hasItems: true, hasHappyu3dPicker: true, itemsLabel: 'Benefit Cards' },
       { key: 'app_download_cta', label: '4. Bottom Download & Enterprise Banner', hasImage: false, hasCta: false },
-    ]
-  },
-  {
-    slug: 'team',
-    label: 'Our Team & Faculty',
-    route: '/team',
-    description: 'Team hero marquee slider, category filterable faculty grid, and advisory session modal.',
-    sections: [
-      { key: 'faculty_intro', label: '1. The Experts Behind Your Care & Modal CTA', hasImage: false, hasCta: true },
     ]
   },
   {

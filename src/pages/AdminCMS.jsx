@@ -402,18 +402,6 @@ export default function AdminCMS() {
                   {!sidebarCollapsed && <span>View Live Site</span>}
                 </span>
               </a>
-              <button
-                type="button"
-                onClick={() => {
-                  if (window.confirm('Reset all local CMS data back to default demo state?')) {
-                    resetToDefaults();
-                  }
-                }}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-lg text-xs text-white/55 hover:bg-white/[0.04] hover:text-white transition-colors"
-              >
-                <RotateCcw className="w-4 h-4 shrink-0 text-white/40" />
-                {!sidebarCollapsed && <span>Reset Defaults</span>}
-              </button>
             </div>
           </div>
         </div>

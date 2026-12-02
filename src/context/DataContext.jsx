@@ -994,15 +994,15 @@ export const INITIAL_PAGE_HEROES = {
   'about-us': {
     page_slug: 'about-us',
     page_label: 'About Us',
-    eyebrow: 'ABOUT HQX GLOBAL',
-    title: 'Humanizing High-Performance',
-    highlight: 'Enterprises Worldwide',
-    subtitle: 'Combining 25+ years of global corporate leadership with neuroscience, positive psychology, and ancient wisdom.',
-    cta_primary_label: 'Explore Our Ethos',
-    cta_primary_link: '/well-being-ethos',
-    cta_secondary_label: 'Meet The Founder',
-    cta_secondary_link: '/founder',
-    media_url: '',
+    eyebrow: 'ABOUT HQX',
+    title: 'Architecting Purpose,',
+    highlight: 'Vitality & Performance',
+    subtitle: 'We specialize in architecting purpose, vitality and enterprise performance. Synthesizing empirical neuroscience, ancient Japanese eudaimonia, and boardroom stewardship across 9 nations and 16 Indian states.',
+    cta_primary_label: 'WHY CHOOSE HQX',
+    cta_primary_link: '/why-hqx',
+    cta_secondary_label: '',
+    cta_secondary_link: '',
+    media_url: '/images/hero_showcase/manny_yellow_cab_face_focus.jpg',
     media_type: 'image'
   },
   founder: {
@@ -1236,14 +1236,139 @@ export const INITIAL_PAGE_CONTENTS = [
     id: 4,
     page_slug: 'about-us',
     section_key: 'showcase_media',
-    section_label: 'About Us Stage & Video Showcase',
+    section_label: '1. Hero 4-Pill Media Showcase',
     title: 'Architecting Purpose, Vitality & Performance',
     subtitle: 'Empirical Neuroscience & Boardroom Stewardship',
-    body_text: 'We specialize in architecting purpose, vitality and enterprise performance across 9 nations and 16 Indian states.',
+    body_text: '',
     image_url: '/images/hero_showcase/manny_stage_standing.png',
     cta_label: 'WHY CHOOSE HQX',
     cta_link: '/why-hqx',
     sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 41,
+    page_slug: 'about-us',
+    section_key: 'about_hero_stats',
+    section_label: '2. Hero Docked Stats Strip (4)',
+    title: 'Hero Docked Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '25+', title: 'Years Boardroom Leadership' },
+        { value: '40+', title: 'Corporate Conclaves' },
+        { value: '09', title: 'Global Nations Impacted' },
+        { value: '16', title: 'Indian States Traversed' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 42,
+    page_slug: 'about-us',
+    section_key: 'dedicated_chapters',
+    section_label: '3. Dedicated Chapters of HQX',
+    title: 'Dedicated Chapters',
+    subtitle: 'of HQX',
+    body_text: "Explore our founder's 25-year pedigree, meet our multidisciplinary advisory faculty, or inspect why leading enterprises choose the eudaimonic model.",
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        {
+          id: 'founder',
+          title: 'Meet The Founder',
+          desc: '25 years in global management at GE Capital, Barclays & HDFC Bank. Harvard & Columbia alum and 4x TEDx speaker.',
+          iconKey: 'Users',
+          image: '/images/hero_showcase/manny_founder_yellow_glasses.jpg',
+          link: '/founder'
+        },
+        {
+          id: 'faculty',
+          title: 'Multidisciplinary Faculty',
+          desc: '12 distinguished world champions, industry CEOs, Olympic athletes, Warwick & Yale fellows across 5 core domains.',
+          iconKey: 'Award',
+          image: '/images/hero_showcase/manny_roundtable_engagement.jpg',
+          link: '/team'
+        },
+        {
+          id: 'why',
+          title: 'Why Choose HQX',
+          desc: 'The Four Pillars of Distinction, our 16-state footprint, and 28 impacted industries and academic tiers.',
+          iconKey: 'Sparkles',
+          image: '/images/hero_showcase/manny_tedx_katra_stage.jpg',
+          link: '/why-hqx'
+        }
+      ]
+    },
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 43,
+    page_slug: 'about-us',
+    section_key: 'corporate_engagements',
+    section_label: '4. Corporate Field Engagements & Conclaves',
+    title: 'Wellness Across',
+    subtitle: 'The Nation & Globe',
+    body_text: 'Captured moments from our corporate field retreats, conclaves and global summits.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Ageas Federal Life Insurance', location: 'Mumbai, India', desc: 'High-impact executive alignment & holistic employee wellbeing session.', image: '/images/hero_showcase/manny_ageas_keynote_stage.jpg' },
+        { title: 'Cipla Healthcare', location: 'Goa, India', desc: 'Annual leadership summit on resilience, vitality, and collaborative synergy.', image: '/images/hero_showcase/manny_founder_podium.jpg' },
+        { title: 'Amal Embroidery', location: 'Lonavala, India', desc: 'Transformational workforce engagement and stress-mastery offsite.', image: '/images/hero_showcase/manny_roundtable_engagement.jpg' },
+        { title: 'APAR Industries', location: 'Mumbai, India', desc: 'APAR Workout & Holistic Health series cultivating vitality and stamina.', image: '/images/hero_showcase/manny_vitality_mic.jpg' },
+        { title: 'Mango Sciences', location: 'Goa, India', desc: 'Data science & biotech team purpose alignment and Ikigai discovery.', image: '/images/hero_showcase/mango_sciences_retreat_stairs.jpg' },
+        { title: 'Amana Bank', location: 'Dar es Salaam, Tanzania', desc: 'Cross-continental executive banking leadership immersion and eudaimonic training.', image: '/images/hero_showcase/manny_amana_keynote.jpg' },
+        { title: 'Absa Bank', location: 'Port Louis, Mauritius', desc: 'Wealth and private banking stewardship program on the Psychology of Wealth.', image: '/images/hero_showcase/manny_absa_bank.jpg' },
+        { title: 'TEDx Katra', location: 'Allahabad, India', desc: 'Keynote delivery on human flourishing, Ikigai, and emotional mastery.', image: '/images/hero_showcase/manny_tedx_katra_stage.jpg' }
+      ]
+    },
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 44,
+    page_slug: 'about-us',
+    section_key: 'global_footprint',
+    section_label: '5. Global Footprint Counter Banner',
+    title: 'Global Footprint Counter',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    sort_order: 5,
+    is_visible: true
+  },
+  {
+    id: 45,
+    page_slug: 'about-us',
+    section_key: 'celebrity_endorsement',
+    section_label: '6. Celebrity Endorsement & Defining Book Banner',
+    title: 'Defining Book',
+    subtitle: 'of The Moment.',
+    body_text: '"A thoughtful guide to navigating life with purpose, gratitude, and resilience. A must-read for anyone seeking true fulfillment."',
+    image_url: '/images/celebrity/john_abraham_manny_book_color.jpg',
+    cta_label: 'A Must Read! • foreword & commendation / by JOHN ABRAHAM',
+    cta_link: '/books',
+    extra_json: {
+      items: [
+        { title: 'HAPPINESS SAMURAI', desc: 'Foreword by John Abraham', image: '/books/4.jpg' },
+        { title: 'THE IKIGAI CODE', desc: 'National Bestseller', image: '/books/1.jpg' },
+        { title: 'LEADERSHIP EDITION', desc: 'Executive Companion', image: '/books/2.jpg' }
+      ]
+    },
+    sort_order: 6,
     is_visible: true
   },
   {
