@@ -1120,11 +1120,11 @@ export const INITIAL_PAGE_HEROES = {
   'micro-courses': {
     page_slug: 'micro-courses',
     page_label: '100-Day Micro Courses',
-    eyebrow: 'DIGITAL LEARNING',
-    title: '100-Day Micro Courses',
-    highlight: 'Sustained Habit Design',
-    subtitle: 'Bite-sized daily interventions for enterprise-wide behavioral transformation.',
-    cta_primary_label: 'Explore Courses',
+    eyebrow: 'MICRO COURSES',
+    title: '100-Day',
+    highlight: 'Micro Courses',
+    subtitle: 'Digital 100-day courses that can be done at your own pace and from anywhere. Systematically re-engineer habits, emotional poise, and financial well-being.',
+    cta_primary_label: 'BROWSE MINI MASTERIES',
     cta_primary_link: '#courses-catalog',
     cta_secondary_label: '',
     cta_secondary_link: '',
@@ -1135,9 +1135,9 @@ export const INITIAL_PAGE_HEROES = {
     page_slug: 'happyu-app',
     page_label: 'HappyU App',
     eyebrow: 'DIGITAL PLATFORM',
-    title: 'HappyU App',
-    highlight: 'Pocket Well-Being Companion',
-    subtitle: 'Daily check-ins, mindfulness, habit streaks, and leadership pulse analytics.',
+    title: 'Your Pocket Sanctuary for',
+    highlight: 'Daily Flourishing',
+    subtitle: 'Daily 5-minute check-ins, guided mindfulness, gratitude streaks, and enterprise pulse telemetry across iOS & Android.',
     cta_primary_label: 'Request Enterprise Demo',
     cta_primary_link: '/contact',
     cta_secondary_label: '',
@@ -1163,9 +1163,9 @@ export const INITIAL_PAGE_HEROES = {
     page_slug: 'podcast',
     page_label: 'HQX Podcast',
     eyebrow: 'AUDIO & VIDEO',
-    title: 'The Happiness Samurai',
-    highlight: 'Podcast & Press',
-    subtitle: 'Conversations on purpose, resilience, and conscious leadership.',
+    title: 'HQX',
+    highlight: 'Podcast',
+    subtitle: '“Stories, Mindset and Insights” — Fortnightly dialogues hosted by Manny Anchan.',
     cta_primary_label: 'Listen Now',
     cta_primary_link: '#episodes',
     cta_secondary_label: '',
@@ -1176,11 +1176,11 @@ export const INITIAL_PAGE_HEROES = {
   books: {
     page_slug: 'books',
     page_label: 'Books',
-    eyebrow: 'PUBLISHED WORKS',
+    eyebrow: 'PUBLISHED BOOKS',
     title: 'Books &',
     highlight: 'Literature Library',
     subtitle: 'Practical guides on happiness habits, purpose, and workplace transformation.',
-    cta_primary_label: 'Browse Books',
+    cta_primary_label: 'READ BOOK',
     cta_primary_link: '#books-grid',
     cta_secondary_label: '',
     cta_secondary_link: '',
@@ -2170,31 +2170,273 @@ export const INITIAL_PAGE_CONTENTS = [
     is_visible: true
   },
   {
-    id: 12,
+    id: 1200,
     page_slug: 'micro-courses',
-    section_key: 'mini_masteries',
-    section_label: '100-Day Mini Masteries Banner',
-    title: '100-Day Micro Courses',
-    subtitle: '10 Minutes Daily Habit Design',
-    body_text: 'Digital 100-day courses that can be done at your own pace and from anywhere. Systematically re-engineer habits, emotional poise, and financial well-being.',
-    image_url: '/images/courses/mini-masteries-bg.jpg',
-    cta_label: 'BROWSE MINI MASTERIES',
-    cta_link: '#courses-catalog',
+    section_key: 'mc_hero_stats',
+    section_label: 'Hero Docked Stats Strip (4)',
+    title: 'Hero Docked Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: '05', title: 'Mini Masteries' },
+        { value: '100 DAYS', title: 'Self-Paced Transformation' },
+        { value: '10 MINS/DAY', title: 'Habit Micro-Learning' },
+        { value: '9,490+', title: 'Active Learners' }
+      ]
+    },
     sort_order: 1,
     is_visible: true
   },
   {
-    id: 13,
+    id: 1201,
+    page_slug: 'micro-courses',
+    section_key: 'curriculum_overview',
+    section_label: 'Course Architecture & Navigation Tabs',
+    title: 'Course Architecture',
+    subtitle: 'Hands-on. Experiential. Disciplined.',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { id: 'mini-masteries', title: 'Mini Masteries', iconKey: 'Target' },
+        { id: 'biweekly-posts', title: 'Bi-Weekly Posts on Well-Being', iconKey: 'Zap' },
+        { id: 'hq-assessment', title: 'HQ & Introspective Assessment', iconKey: 'Users' },
+        { id: 'handouts-exercises', title: 'Handouts & Exercises', iconKey: 'Compass' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 12,
+    page_slug: 'micro-courses',
+    section_key: 'mini_masteries',
+    section_label: '01 / Mini Masteries (5 Courses)',
+    title: 'Mini Masteries',
+    subtitle: 'Self-Paced 100-Day Behavioral Programs',
+    body_text: 'Digital 100-day courses that can be done at your own pace and from anywhere. Each Mini Mastery combines daily micro-lessons, behavioral exercises, and habit reinforcement to drive lasting change.',
+    image_url: '/images/courses/mini-masteries-bg.jpg',
+    cta_label: 'Enroll Now',
+    cta_link: '#courses-catalog',
+    extra_json: {
+      items: [
+        {
+          id: 'passion-quest',
+          title: 'Passion Quest',
+          duration: '100 Days',
+          price: '₹4,999',
+          badge: 'Bestseller',
+          iconKey: 'Sparkles',
+          desc: 'Explore and identify personal passions, guiding individuals towards a more fulfilling life aligned with their authentic interests. Systematically eliminate self-sabotaging friction and build daily creative flow.'
+        },
+        {
+          id: 'finding-ikigai',
+          title: 'Finding Your Ikigai',
+          duration: '100 Days',
+          price: '₹4,999',
+          badge: 'Flagship',
+          iconKey: 'Compass',
+          desc: 'Discover your purpose by integrating what you love, what you are good at, what the world needs, and what you can be paid for. Build a harmonized career and personal operating system.'
+        },
+        {
+          id: 'purpose-deep-dive',
+          title: 'Purpose Deep Dive',
+          duration: '100 Days',
+          price: '₹4,999',
+          badge: 'Executive',
+          iconKey: 'Brain',
+          desc: 'Delve deeply into personal purpose, providing clarity, direction, and understanding of core values for decision-making. Shift from frantic reactive survival to grounded executive intention.'
+        },
+        {
+          id: 'happiness-in-money',
+          title: 'Happiness in Money',
+          duration: '100 Days',
+          price: '₹4,999',
+          badge: 'Popular',
+          iconKey: 'Coins',
+          desc: 'Learn the profound connection between money and well-being, fostering a healthier mindset towards finances for increased happiness, freedom from scarcity anxiety, and smart wealth stewardship.'
+        },
+        {
+          id: 'habit-building-journaling',
+          title: 'Habit Building (Power of Journaling)',
+          duration: '100 Days',
+          price: '₹4,999',
+          badge: 'Habit Mastery',
+          iconKey: 'BookMarked',
+          desc: 'Establish positive habits through the transformative practice of journaling, promoting self-awareness and mindfulness in daily routines. Small daily micro-shifts compounding into massive life change.'
+        }
+      ]
+    },
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 1202,
+    page_slug: 'micro-courses',
+    section_key: 'biweekly_posts',
+    section_label: '02 / Bi-Weekly Posts on Well-Being',
+    title: 'Bi-Weekly Posts on Well-Being',
+    subtitle: 'Sustained Engagement Between Live Sessions',
+    body_text: 'Digital bite-sized posts highlighting different aspects of well-being shared twice a week to motivate individuals in the long run.',
+    image_url: '/images/linkedin/character-talk.jpg',
+    cta_label: 'Key Benefits: Maintains continuous well-being momentum across distributed teams with quick, memorable insights and gentle behavioral nudges.',
+    cta_link: '/contact',
+    sort_order: 4,
+    is_visible: true
+  },
+  {
+    id: 1203,
+    page_slug: 'micro-courses',
+    section_key: 'hq_assessment',
+    section_label: '03 / HQ & Introspective Assessment',
+    title: 'HQ & Introspective Assessment',
+    subtitle: 'Reflective Exercises for Self-Awareness',
+    body_text: 'Guided introspective assessments designed to help individuals establish a starting baseline across mind, purpose, emotion, and resilience before launching their 100-day journey.',
+    image_url: '/profile_assets/page_18_img_1_1231.jpeg',
+    cta_label: 'Take HQ Assessment',
+    cta_link: '/contact',
+    extra_json: {
+      items: [
+        { title: 'Baseline Measurement', desc: 'Quantify your starting emotional poise, stress resilience, and daily fulfillment score.', iconKey: 'Target' },
+        { title: 'Blind-Spot Clarity', desc: 'Uncover hidden cognitive friction and energy drains impacting executive output.', iconKey: 'Brain' },
+        { title: 'Personalized Roadmap', desc: 'Receive a calibrated 100-day sequence tailored to your immediate growth priorities.', iconKey: 'Compass' }
+      ]
+    },
+    sort_order: 5,
+    is_visible: true
+  },
+  {
+    id: 1204,
+    page_slug: 'micro-courses',
+    section_key: 'handouts_exercises',
+    section_label: '04 / Handouts & Exercises',
+    title: 'Handouts & Exercises',
+    subtitle: 'Tactical Workbooks & Habit Trackers',
+    body_text: 'Downloadable worksheets, reflection matrices, and daily habit scorecards designed to convert insight into measurable physical and cognitive action.',
+    image_url: '/images/linkedin/hnb-ceo-book.jpg',
+    cta_label: 'Request Enterprise Pack',
+    cta_link: '/contact',
+    extra_json: {
+      items: [
+        { title: 'Structured Reflection Sheets', desc: 'Daily 10-minute guided prompts to anchor gratitude, clarity, and priority focus.', iconKey: 'BookOpen' },
+        { title: '100-Day Habit Scorecards', desc: 'Visual streak trackers that sustain behavioral momentum across quarters.', iconKey: 'CheckCircle2' },
+        { title: 'Team Accountability Guides', desc: 'Peer reflection frameworks for cohorts, managers, and leadership pods.', iconKey: 'Users' }
+      ]
+    },
+    sort_order: 6,
+    is_visible: true
+  },
+  {
+    id: 1300,
     page_slug: 'happyu-app',
-    section_key: 'app_overview',
-    section_label: 'HappyU Digital Companion',
-    title: 'Pocket Well-Being Companion for Enterprises',
-    subtitle: 'Daily Check-Ins & Pulse Analytics',
-    body_text: 'Equip every employee with guided mindfulness, gratitude streaks, habit trackers, and measurable organizational happiness telemetry.',
+    section_key: 'happyu_hero_stats',
+    section_label: 'Hero Docked Stats Strip (3)',
+    title: 'HappyU Hero Stats',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: 'iOS & Android', title: 'Native Mobile & Tablet' },
+        { value: '50,000+', title: 'Active Practitioners' },
+        { value: '5 Mins/Day', title: 'Micro-Habit Protocol' }
+      ]
+    },
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 1301,
+    page_slug: 'happyu-app',
+    section_key: 'app_features',
+    section_label: 'Features Included & Key Advantages (6)',
+    title: 'Features Included &',
+    subtitle: 'Key Advantages',
+    body_text: 'Every capability inside HappyU is engineered for effortless 5-minute daily adherence and measurable organizational impact.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        {
+          title: 'Guided Meditation & Breathwork Library',
+          desc: '3-min desk resets, deep focus soundscapes, box-breathing timers, and sleep recovery sessions. Enables employees to reset autonomic nervous system stress in under 180 seconds.',
+          iconKey: 'Headphones'
+        },
+        {
+          title: 'Structured Gratitude & Reflection Journal',
+          desc: 'Daily prompted micro-journaling, voice-to-text notes, private encrypted log, and weekly digests. Trains the brain to scan for progress and psychological safety.',
+          iconKey: 'BookMarked'
+        },
+        {
+          title: 'Real-Time Mood & Energy Pulse Tracker',
+          desc: 'One-tap emotional weather check-ins, 7-day & 30-day vitality trends, and personalized recovery recommendations to spot burnout early.',
+          iconKey: 'Activity'
+        },
+        {
+          title: 'Curated Daily Affirmations & Stoic Prompts',
+          desc: 'Morning executive mindset primers, purposeful leadership quotes, and customizable notification schedules anchoring daily execution in clarity.',
+          iconKey: 'Sparkles'
+        },
+        {
+          title: '100-Day Ikigai & Micro-Habit Pathways',
+          desc: 'Step-by-step habit streaks across the 5 HQX Well-Being Pillars (Physical, Mental, Career, Social, Financial) turning insights into measurable retention.',
+          iconKey: 'Compass'
+        },
+        {
+          title: 'Enterprise Wellness Pulse & Privacy-First Insights',
+          desc: 'Anonymized organizational vitality index, department engagement heatmaps, and zero individual data exposure for actionable HR & CXO ROI metrics.',
+          iconKey: 'TrendingUp'
+        }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 1302,
+    page_slug: 'happyu-app',
+    section_key: 'app_benefits',
+    section_label: 'Key Benefits of Using HappyU (6)',
+    title: 'Key Benefits of',
+    subtitle: 'Using HappyU',
+    body_text: 'Designed for high-performing professionals and enterprise teams seeking sustainable clarity, balance, and daily vitality.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Well-Being Enhancement', desc: 'Systematically boosts everyday happiness, emotional regulation, and cognitive stamina through 5-minute daily rituals.', iconKey: 'Sparkles' },
+        { title: 'Reduced Stress & Burnout', desc: 'Down-regulates cortisol and workplace anxiety using science-backed breathwork, somatic resets, and guided stillness.', iconKey: 'Shield' },
+        { title: 'Sustained Focus & Clarity', desc: 'Replaces decision fatigue and mental clutter with intentional morning priming and structured end-of-day decompression.', iconKey: 'Target' },
+        { title: 'Proactive Mental Health Support', desc: 'Provides immediate, stigma-free access to self-guided mental wellness tools, emotional check-ins, and expert audio protocols.', iconKey: 'Brain' },
+        { title: 'Positive Habit Architecture', desc: 'Builds durable neural pathways for gratitude, optimism, and resilience via behavioral streaks and gentle micro-nudges.', iconKey: 'TrendingUp' },
+        { title: 'Inspiring Community Connection', desc: 'Connects professionals and teams with a supportive global network practicing eudaimonic well-being together.', iconKey: 'Users' }
+      ]
+    },
+    sort_order: 3,
+    is_visible: true
+  },
+  {
+    id: 1303,
+    page_slug: 'happyu-app',
+    section_key: 'app_download_cta',
+    section_label: 'Bottom Download & Enterprise Banner',
+    title: 'Download HappyU or',
+    subtitle: 'Deploy Across Your Enterprise',
+    body_text: 'Start your personal 5-minute daily practice on iOS or Android, or equip your entire workforce with private-first corporate licenses and pulse analytics.',
     image_url: '/images/hero_showcase/manny_stage_standing.png',
     cta_label: 'Request Enterprise Demo',
     cta_link: '/contact',
-    sort_order: 1,
+    sort_order: 4,
     is_visible: true
   },
   {
@@ -2215,13 +2457,52 @@ export const INITIAL_PAGE_CONTENTS = [
     id: 15,
     page_slug: 'podcast',
     section_key: 'podcast_spotlight',
-    section_label: 'Podcast & Press Spotlight',
-    title: 'The Happiness Samurai Podcast',
-    subtitle: 'Conversations on Purpose & Leadership',
+    section_label: 'HQX Podcast & Executive Dialogues Hub',
+    title: 'HQX Podcast',
+    subtitle: '& Executive Dialogues',
     body_text: 'Watch and listen to candid dialogues with global leaders, Olympians, clinicians, and change-makers.',
     image_url: '/images/hero_showcase/manny_tedx_katra_stage.jpg',
     cta_label: 'Listen on Spotify',
     cta_link: 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g',
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 1501,
+    page_slug: 'podcast',
+    section_key: 'print_media',
+    section_label: 'Print Media & Editorial Coverage',
+    title: 'Print Media &',
+    subtitle: 'Editorial Coverage',
+    body_text: 'Global press recognition profiling Manny Anchan’s leadership architecture, corporate well-being movement, and bestselling publications.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { publication: 'Mid-Day', title: 'Mid-Day Article', desc: "Manny Anchan, best selling author unveils his new book Happiness Samurai featuring Bollywood Superstar John Abraham's beautiful and heartfelt candid foreword.", image: '/images/media/press_1.jpg' },
+        { publication: 'Influencive', title: 'Influencive Article', desc: 'Manny Anchan the author, entrepreneur and TEDx speaker from India who is inspiring impressionable minds with his recent TEDx talk, known as the Happiness Maverick of India.', image: '/images/media/press_2.jpg' },
+        { publication: 'Fox Interviewer', title: 'Fox Interviewer Article', desc: "Profiling Manny Anchan's global corporate leadership methodology and international well-being roadmaps.", image: '/images/media/press_3.jpg' },
+        { publication: 'Net News Ledger', title: 'Net News Ledger Article', desc: 'Global perspective on purpose-driven leadership and eudaimonic transformation.', image: '/images/media/press_4.jpg' },
+        { publication: 'US Times Now', title: 'US Times Now Article', desc: 'Best selling author and Happiness Maverick Manny Anchan speaking at TEDx about his journey.', image: '/images/media/press_1.jpg' },
+        { publication: 'PressReader', title: 'PressReader Global Feature', desc: 'Feature on enterprise employee engagement, mental health, and functional well-being across Asia.', image: '/images/media/press_2.jpg' },
+        { publication: 'News Track Live', title: 'News Track Live Article', desc: 'In-depth coverage of the 100-day Ikigai program and nationwide wellness footprint.', image: '/images/media/press_3.jpg' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 1600,
+    page_slug: 'books',
+    section_key: 'books_roadmap',
+    section_label: 'The Authorship Roadmap Header',
+    title: 'The Authorship',
+    subtitle: 'Roadmap',
+    body_text: 'Explore Manny Anchan’s published frameworks—tactical blueprints bridging ancient eastern philosophy, neuroscience, and modern corporate stewardship.',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
     sort_order: 1,
     is_visible: true
   },
@@ -2234,8 +2515,36 @@ export const INITIAL_PAGE_CONTENTS = [
     subtitle: 'to Global Leaders & Cohorts',
     body_text: 'Manny Anchan’s publications serve as tactical executive companions distributed across Fortune 500 boardrooms, banking conglomerates, and elite leadership offsites worldwide.',
     image_url: '/images/hero_showcase/manny_happiness_decoded_book.jpg',
-    cta_label: 'Inquire for Bulk Orders',
+    cta_label: 'Inquire for Executive Copies',
     cta_link: '/contact',
+    extra_json: {
+      items: [
+        { title: 'Bulk Corporate Orders', desc: 'Custom-branded editions for company townhalls, onboarding kits, and leadership summits.', iconKey: 'Building2' },
+        { title: 'Signed Author Copies', desc: 'Collector editions inscribed by Manny Anchan for CXOs, board members, and keynotes.', iconKey: 'Award' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 1700,
+    page_slug: 'contact',
+    section_key: 'contact_hero_stats',
+    section_label: 'Hero Docked Priority Desk Strip (4)',
+    title: 'Priority Desk Strip',
+    subtitle: '',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { value: 'PRIORITY DESK', title: '+91 93215 99988' },
+        { value: 'EMAIL', title: 'talktous@happynessquotient.com' },
+        { value: '24 HRS', title: 'Executive Response SLA' },
+        { value: 'MUMBAI HQ', title: 'Global Operations' }
+      ]
+    },
     sort_order: 1,
     is_visible: true
   },
@@ -2243,14 +2552,21 @@ export const INITIAL_PAGE_CONTENTS = [
     id: 17,
     page_slug: 'contact',
     section_key: 'booking_intro',
-    section_label: 'Contact Page Intro',
+    section_label: 'Contact Details, Channels & Booking Form',
     title: "Let's Transform Your Corporate Culture",
-    subtitle: 'Direct Executive Desk',
+    subtitle: 'Executive Booking Form',
     body_text: 'Whether you are orchestrating an annual C-Suite retreat or a high-velocity workshop for 500 managers, our advisory team curates a tailored diagnostic and rollout plan.',
     image_url: '',
-    cta_label: 'Transmit Corporate Booking Request',
+    cta_label: 'Initiate Intervention',
     cta_link: '',
-    sort_order: 1,
+    extra_json: {
+      items: [
+        { title: 'HQX Global Headquarters', desc: 'Mumbai, Maharashtra — Operating Worldwide', iconKey: 'MapPin' },
+        { title: '+91 93215 99988', desc: 'Executive Concierge & Keynote Booking Desk', iconKey: 'Phone' },
+        { title: 'talktous@happynessquotient.com', desc: 'Corporate Transformations & Media Inquiries', iconKey: 'Mail' }
+      ]
+    },
+    sort_order: 2,
     is_visible: true
   }
 ];

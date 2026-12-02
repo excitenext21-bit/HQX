@@ -36,7 +36,6 @@ import {
 import { useData } from '../context/DataContext';
 import AdminDashboardPanel from '../components/admin/AdminDashboardPanel';
 import HeroManagerPanel from '../components/admin/HeroManagerPanel';
-import PageContentsPanel from '../components/admin/PageContentsPanel';
 import MediaLibraryPanel from '../components/admin/MediaLibraryPanel';
 import IconsManagerPanel from '../components/admin/IconsManagerPanel';
 import ContactSocialPanel from '../components/admin/ContactSocialPanel';
@@ -248,7 +247,6 @@ export default function AdminCMS() {
         { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
         { id: 'page-studio', label: 'Page Studio (All 15)', icon: Layers },
         { id: 'heroes', label: 'Hero Sections', icon: Layout },
-        { id: 'contents', label: 'All Sections Grid', count: pageContents.length, icon: Layers },
         { id: 'icons', label: 'Page Icons', count: pageIcons.length, icon: Sparkles }
       ]
     },
@@ -279,8 +277,7 @@ export default function AdminCMS() {
       label: 'Tools & Settings',
       items: [
         { id: 'inquiries', label: 'Enquiries Inbox', badge: pendingInquiries > 0 ? pendingInquiries : null, badgeRed: true, icon: Mail },
-        { id: 'settings', label: 'Contact & Socials', icon: Phone },
-        { id: 'editor', label: 'Styling Studio', icon: Sliders }
+        { id: 'settings', label: 'Contact & Socials', icon: Phone }
       ]
     }
   ];
@@ -566,7 +563,6 @@ export default function AdminCMS() {
             />
           )}
           {activeTab === 'heroes' && <HeroManagerPanel />}
-          {activeTab === 'contents' && <PageContentsPanel />}
           {activeTab === 'media' && <MediaLibraryPanel />}
           {activeTab === 'icons' && <IconsManagerPanel />}
           {activeTab === 'settings' && <ContactSocialPanel />}
@@ -935,68 +931,6 @@ export default function AdminCMS() {
                   </div>
                 </div>
               )}
-            </div>
-          )}
-
-          {/* STYLING STUDIO */}
-          {activeTab === 'editor' && (
-            <div className="space-y-6">
-              <div className="flex justify-between items-center">
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-white">Styling &amp; Copy Studio</h2>
-                  <p className="text-xs text-white/50 mt-1">Manage global typography scales and brand copy overrides.</p>
-                </div>
-                {editorSaved && (
-                  <span className="bg-emerald-500/10 text-emerald-300 border border-emerald-500/25 px-3 py-1.5 rounded-full text-xs font-mono flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Saved
-                  </span>
-                )}
-              </div>
-
-              <div className="bg-[#18191D] border border-white/[0.08] rounded-xl p-6">
-                <form onSubmit={handleSaveRichText} className="space-y-4 text-xs">
-                  <div className="flex flex-wrap items-center gap-4 p-3 bg-[#111214] border border-white/[0.06] rounded-lg">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase text-white/45">Body Font Size:</span>
-                      <select
-                        value={editorText.fontSize}
-                        onChange={(e) => setEditorText({ ...editorText, fontSize: e.target.value })}
-                        className="bg-[#18191D] border border-white/10 p-1.5 rounded text-xs text-white"
-                      >
-                        <option value="text-sm">Compact (14px)</option>
-                        <option value="text-base">Standard (16px)</option>
-                        <option value="text-lg">Expansive (18px)</option>
-                      </select>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-[10px] uppercase text-white/45">Primary Accent:</span>
-                      <span className="inline-flex items-center gap-1.5 bg-[#18191D] border border-white/10 px-2.5 py-1 rounded font-mono text-[11px]">
-                        <span className="w-3 h-3 rounded bg-hq-yellow inline-block" /> #FFCC00
-                      </span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Banner Tagline</label>
-                    <input type="text" value={editorText.bannerTagline} onChange={(e) => setEditorText({ ...editorText, bannerTagline: e.target.value })} className="w-full bg-[#111214] border border-white/10 p-3 rounded-lg text-white text-sm outline-none" />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">Hero Subtitle / Value Proposition</label>
-                    <textarea rows={3} value={editorText.heroSubtext} onChange={(e) => setEditorText({ ...editorText, heroSubtext: e.target.value })} className="w-full bg-[#111214] border border-white/10 p-3 rounded-lg text-white text-sm outline-none" />
-                  </div>
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase text-white/50 mb-1.5">"Feel Better Work Better" Philosophy Copy</label>
-                    <textarea rows={3} value={editorText.quoteSubtext} onChange={(e) => setEditorText({ ...editorText, quoteSubtext: e.target.value })} className="w-full bg-[#111214] border border-white/10 p-3 rounded-lg text-white text-sm outline-none" />
-                  </div>
-
-                  <div className="pt-3 border-t border-white/[0.07] flex justify-end">
-                    <button type="submit" className="bg-white text-[#111214] font-semibold text-xs px-6 py-2.5 rounded-lg hover:bg-white/90 transition-colors flex items-center gap-2">
-                      <Save className="w-3.5 h-3.5" />
-                      <span>Save Styling &amp; Copy</span>
-                    </button>
-                  </div>
-                </form>
-              </div>
             </div>
           )}
         </div>

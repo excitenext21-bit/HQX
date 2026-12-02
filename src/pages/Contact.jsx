@@ -3,11 +3,13 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import ParticleConnectionCanvas from '../components/common/ParticleConnectionCanvas';
-import DynamicIcon from '../components/common/DynamicIcon';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 
 export default function Contact() {
-  const { addInquiry, siteSettings, getPageHero } = useData();
+  const { addInquiry, siteSettings, getPageHero, getPageSection } = useData();
   const hero = getPageHero('contact');
+  const heroStatsSec = getPageSection('contact', 'contact_hero_stats');
+  const bookingSec = getPageSection('contact', 'booking_intro');
   const phone = siteSettings?.contact_phone || '+91 97001 00800';
   const email = siteSettings?.contact_email || 'connect@happinesssamurai.com';
   const [submitted, setSubmitted] = useState(false);
@@ -116,86 +118,74 @@ export default function Contact() {
         </div>
 
         {/* DOCKED PRIORITY DESK STRIP (MATCHING ABOUT US HERO SECTION) */}
-        <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <a href={`tel:${phone.replace(/\s+/g, '')}`} className="flex items-center gap-2 hover:text-hq-yellow transition-colors">
-              <span className="text-hq-yellow font-bold">PRIORITY DESK</span>
-              <span className="text-white/80">{phone}</span>
-            </a>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <a href={`mailto:${email}`} className="flex items-center gap-2 hover:text-hq-yellow transition-colors">
-              <span className="text-hq-yellow font-bold">EMAIL</span>
-              <span className="text-white/80">{email}</span>
-            </a>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">24 HRS</span>
-              <span className="text-white/70">Executive Desk Turnaround</span>
+        {heroStatsSec?.is_visible !== false && (() => {
+          const statsList = heroStatsSec?.extra_json?.items?.length
+            ? heroStatsSec.extra_json.items
+            : [
+                { value: 'PRIORITY DESK', title: phone },
+                { value: 'EMAIL', title: email },
+                { value: '24 HRS', title: 'Executive Desk Turnaround' },
+                { value: 'MUMBAI HQ', title: 'NDA Confidentiality Assured' }
+              ];
+          return (
+            <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
+                {statsList.map((st, idx) => (
+                  <React.Fragment key={idx}>
+                    {idx > 0 && <span className="text-white/20 hidden md:inline">•</span>}
+                    <div className="flex items-center gap-2">
+                      <span className="text-hq-yellow font-bold">{st.value}</span>
+                      <span className="text-white/80">{st.title}</span>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
-            <span className="text-white/20 hidden md:inline">•</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">MUMBAI HQ</span>
-              <span className="text-white/70">NDA Confidentiality Assured</span>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
       </section>
 
       {/* Main Grid: Form & Corporate Details */}
+      {bookingSec?.is_visible !== false && (
       <section id="contact-form" className="py-20 sm:py-24 px-6 md:px-12 max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
           {/* Left Details */}
           <div className="lg:col-span-5 space-y-8">
             <div>
               <h2 className="font-display text-3xl md:text-4xl font-semibold mb-4">
-                Let's Transform Your Corporate Culture
+                {bookingSec?.title || "Let's Transform Your Corporate Culture"}
               </h2>
               <p className="font-body text-xs md:text-sm text-hq-black/75 font-light leading-relaxed">
-                Whether you are orchestrating an annual C-Suite retreat or a high-velocity workshop for 500 managers, our advisory team curates a tailored diagnostic and rollout plan.
+                {bookingSec?.body_text || 'Whether you are orchestrating an annual C-Suite retreat or a high-velocity workshop for 500 managers, our advisory team curates a tailored diagnostic and rollout plan.'}
               </p>
             </div>
 
             <div className="divide-y divide-hq-black/10">
-              <div className="py-5 first:pt-2 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
-                  <DynamicIcon pageSlug="contact" itemKey="phone" fallback={Phone} className="w-5 h-5" />
-                </div>
-                <div>
-                  <a href={`tel:${phone.replace(/\s+/g, '')}`} className="font-display text-lg font-bold hover:text-hq-yellow transition-colors">
-                    {phone}
-                  </a>
-                  <div className="text-xs text-hq-black/60 font-light mt-0.5">Manny Anchan Executive Office</div>
-                </div>
-              </div>
-
-              <div className="py-5 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
-                  <DynamicIcon pageSlug="contact" itemKey="email" fallback={Mail} className="w-5 h-5" />
-                </div>
-                <div>
-                  <a href={`mailto:${email}`} className="font-display text-base font-bold hover:text-hq-yellow transition-colors">
-                    {email}
-                  </a>
-                  <div className="text-xs text-hq-black/60 font-light mt-0.5">Response within 24 business hours</div>
-                </div>
-              </div>
-
-              <div className="py-5 last:pb-2 flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
-                  <DynamicIcon pageSlug="contact" itemKey="location" fallback={MapPin} className="w-5 h-5" />
-                </div>
-                <div>
-                  <div className="font-body text-xs text-hq-black font-semibold">
-                    HAPPINESS QUOTIENT GLOBAL PRIVATE LIMITED
+              {(bookingSec?.extra_json?.items?.length
+                ? bookingSec.extra_json.items
+                : [
+                    { title: phone, desc: 'Manny Anchan Executive Office', iconKey: 'Phone' },
+                    { title: email, desc: 'Response within 24 business hours', iconKey: 'Mail' },
+                    { title: 'HAPPINESS QUOTIENT GLOBAL PRIVATE LIMITED', desc: siteSettings?.office_address || '203/B, Koteshwar Palace, Jeeva Mahale Marg, Andheri East, Mumbai, Maharashtra', iconKey: 'MapPin' }
+                  ]
+              ).map((channel, idx) => {
+                const ChannelIcon = getLucideIcon(channel.iconKey, idx === 0 ? Phone : idx === 1 ? Mail : MapPin);
+                return (
+                  <div key={idx} className="py-5 first:pt-2 last:pb-2 flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-hq-black text-hq-yellow flex items-center justify-center shrink-0">
+                      <ChannelIcon className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="font-display text-base font-bold text-hq-black">
+                        {channel.title}
+                      </div>
+                      <div className="text-xs text-hq-black/65 font-light mt-0.5 leading-relaxed">
+                        {channel.desc}
+                      </div>
+                    </div>
                   </div>
-                  <div className="font-body text-xs text-hq-black/70 font-light mt-0.5">
-                    {siteSettings?.office_address || '203/B, Koteshwar Palace, Jeeva Mahale Marg, Andheri East, Mumbai, Maharashtra'}
-                  </div>
-                  <div className="text-[10px] font-mono text-hq-black/50 mt-1">
-                    GSTIN: 27AAFCH1083G1ZP
-                  </div>
-                </div>
-              </div>
+                );
+              })}
             </div>
 
             <div className="p-6 bg-hq-yellow/20 border border-hq-yellow rounded-2xl flex items-center gap-4">
@@ -210,8 +200,8 @@ export default function Contact() {
           <div className="lg:col-span-7">
             <div className="bg-hq-black text-hq-white p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl">
               <div className="mb-8">
-                <span className="text-xs font-mono uppercase tracking-widest text-hq-yellow">Executive Booking Form</span>
-                <h3 className="font-display text-3xl font-semibold mt-1">Initiate Intervention</h3>
+                <span className="text-xs font-mono uppercase tracking-widest text-hq-yellow">{bookingSec?.subtitle || 'Executive Booking Form'}</span>
+                <h3 className="font-display text-3xl font-semibold mt-1">{bookingSec?.cta_label || 'Initiate Intervention'}</h3>
               </div>
 
               {submitted ? (
@@ -359,6 +349,7 @@ export default function Contact() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

@@ -1,10 +1,13 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { BookOpen, Star, ExternalLink, Quote, Check, ArrowRight, Award } from 'lucide-react';
+import { BookOpen, Star, ExternalLink, Quote, Check, ArrowRight, Award, Building2 } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 
 export default function Books() {
-  const { books, getPageSection } = useData();
+  const { books, getPageHero, getPageSection } = useData();
+  const booksHero = getPageHero('books');
+  const roadmapSec = getPageSection('books', 'books_roadmap');
   const spotlight = getPageSection('books', 'author_spotlight');
   const [selectedBook, setSelectedBook] = useState(books.find(b => b.year === '2020') || books[0]);
 
@@ -171,17 +174,19 @@ export default function Books() {
 
       {/* Complete Chronological Roadmap: 2020 - 2025 (Profile Page 26 & 38) */}
       <section id="books-roadmap" className="py-20 sm:py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        {roadmapSec?.is_visible !== false && (
         <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12 sm:mb-14 pb-8 border-b border-black/10">
           <div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] leading-[1.08]">
-              The Authorship <br />
-              <span className="text-[#666666] font-light">Roadmap</span>
+              {roadmapSec?.title || 'The Authorship'} <br />
+              <span className="text-[#666666] font-light">{roadmapSec?.subtitle || 'Roadmap'}</span>
             </h2>
           </div>
           <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-            Click on any title to inspect its core philosophy, chapter breakdown, and executive reviews.
+            {roadmapSec?.body_text || 'Click on any title to inspect its core philosophy, chapter breakdown, and executive reviews.'}
           </p>
         </div>
+        )}
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-x-10 gap-y-12">
           {books.map((b, idx) => {
@@ -267,6 +272,7 @@ export default function Books() {
       </section>
 
       {/* AUTHOR SPOTLIGHT: PHYSICAL COLLECTOR'S EDITIONS & EXECUTIVE GIFTING */}
+      {spotlight?.is_visible !== false && (
       <section className="py-16 sm:py-20 bg-[#0A0A0A] text-white border-t border-white/10 relative overflow-hidden">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -296,21 +302,31 @@ export default function Books() {
                 {spotlight?.body_text || 'Manny Anchan’s publications are not merely reading material; they serve as tactical executive companions distributed across Fortune 500 boardrooms, banking conglomerates, and elite leadership offsites worldwide. Each edition translates decades of frontline institutional experience into actionable daily mastery.'}
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                  <div className="font-display font-bold text-sm text-white mb-1">Bulk Corporate Orders</div>
-                  <p className="font-body text-xs text-white/60 leading-relaxed">Custom branded editions and book bundles for executive summits, retreats, and annual conferences.</p>
-                </div>
-                <div className="p-4 rounded-xl bg-white/5 border border-white/10">
-                  <div className="font-display font-bold text-sm text-white mb-1">Signed Author Copies</div>
-                  <p className="font-body text-xs text-white/60 leading-relaxed">Numbered hardbound collector sets paired with personalized executive inscriptions by Manny Anchan.</p>
-                </div>
+                {(spotlight?.extra_json?.items?.length
+                  ? spotlight.extra_json.items
+                  : [
+                      { title: 'Bulk Corporate Orders', desc: 'Custom branded editions and book bundles for executive summits, retreats, and annual conferences.', iconKey: 'Building2' },
+                      { title: 'Signed Author Copies', desc: 'Numbered hardbound collector sets paired with personalized executive inscriptions by Manny Anchan.', iconKey: 'Award' }
+                    ]
+                ).map((card, idx) => {
+                  const CardIcon = getLucideIcon(card.iconKey, idx === 0 ? Building2 : Award);
+                  return (
+                    <div key={idx} className="p-4 rounded-xl bg-white/5 border border-white/10">
+                      <div className="flex items-center gap-2 mb-1">
+                        <CardIcon className="w-4 h-4 text-hq-yellow shrink-0" />
+                        <div className="font-display font-bold text-sm text-white">{card.title}</div>
+                      </div>
+                      <p className="font-body text-xs text-white/60 leading-relaxed">{card.desc}</p>
+                    </div>
+                  );
+                })}
               </div>
               <div className="pt-2">
                 <Link
-                  to="/contact"
+                  to={spotlight?.cta_link || '/contact'}
                   className="inline-flex items-center gap-2 bg-hq-yellow text-[#0A0A0A] font-display font-bold text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-white transition-all shadow-md"
                 >
-                  <span>Inquire for Executive Copies</span>
+                  <span>{spotlight?.cta_label || 'Inquire for Executive Copies'}</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
@@ -318,6 +334,7 @@ export default function Books() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

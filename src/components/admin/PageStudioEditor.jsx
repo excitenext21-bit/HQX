@@ -1194,6 +1194,40 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           />
                                         </div>
                                       )}
+                                      {secDef.hasCourseFields && (
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                          <input
+                                            type="text"
+                                            value={item.duration || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'duration', e.target.value)}
+                                            placeholder="Duration (e.g. 100 Days)"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.price || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'price', e.target.value)}
+                                            placeholder="Pricing / Format"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                          <input
+                                            type="text"
+                                            value={item.badge || ''}
+                                            onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'badge', e.target.value)}
+                                            placeholder="Badge Label"
+                                            className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                          />
+                                        </div>
+                                      )}
+                                      {secDef.hasMediaFields && (
+                                        <input
+                                          type="text"
+                                          value={item.publication || ''}
+                                          onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'publication', e.target.value)}
+                                          placeholder="Publication / Outlet Name"
+                                          className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                        />
+                                      )}
                                       {!secDef.singleLineItem && (
                                         <textarea
                                           rows={2}

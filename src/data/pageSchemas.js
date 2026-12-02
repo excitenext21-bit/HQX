@@ -777,18 +777,24 @@ export const HQX_PAGE_STUDIOS = [
     route: '/micro-courses',
     description: 'Golden hourglass hero, 100-day curriculum tabs, mini masteries, and course catalog.',
     sections: [
-      { key: 'mini_masteries', label: '1. 100-Day Mini Masteries Banner', hasImage: true, hasCta: true },
-      { key: 'curriculum_overview', label: '2. Daily 10-Minute Habit Curriculum', hasImage: false, hasCta: false },
+      { key: 'mc_hero_stats', label: '1. Hero Docked Stats Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasValueField: true, extraJsonLabel: 'Docked Stats' },
+      { key: 'curriculum_overview', label: '2. Course Architecture & Navigation Tabs (4)', hasImage: false, hasCta: false, hasLucideIconPicker: true, singleLineItem: true, extraJsonLabel: 'Curriculum Sidebar Tabs' },
+      { key: 'mini_masteries', label: '3. 01 / Mini Masteries (5 Courses)', hasImage: true, hasCta: true, hasCourseFields: true, hasLucideIconPicker: true, extraJsonLabel: 'Mini Mastery Courses' },
+      { key: 'biweekly_posts', label: '4. 02 / Bi-Weekly Posts on Well-Being', hasImage: true, hasCta: true },
+      { key: 'hq_assessment', label: '5. 03 / HQ & Introspective Assessment', hasImage: true, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Assessment Key Benefits' },
+      { key: 'handouts_exercises', label: '6. 04 / Handouts & Exercises', hasImage: true, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Handouts Key Benefits' },
     ]
   },
   {
     slug: 'happyu-app',
     label: 'HappyU App',
     route: '/happyu-app',
-    description: 'Digital pocket well-being companion hero, enterprise features, and benefits carousel.',
+    description: 'Digital pocket well-being companion hero, enterprise features, benefits carousel, and bottom CTA.',
     sections: [
-      { key: 'app_overview', label: '1. Pocket Well-Being Companion Overview', hasImage: true, hasCta: true },
-      { key: 'enterprise_telemetry', label: '2. Enterprise Pulse Analytics', hasImage: false, hasCta: true },
+      { key: 'happyu_hero_stats', label: '1. Hero Docked Stats Strip (3)', hasImage: false, hasCta: false, hideBodyCopy: true, hasValueField: true, extraJsonLabel: 'Docked Stats' },
+      { key: 'app_features', label: '2. Features Included & Key Advantages (6)', hasImage: false, hasCta: false, hasLucideIconPicker: true, extraJsonLabel: 'Feature Cards' },
+      { key: 'app_benefits', label: '3. Key Benefits of Using HappyU (6)', hasImage: false, hasCta: false, hasLucideIconPicker: true, extraJsonLabel: 'Benefit Cards' },
+      { key: 'app_download_cta', label: '4. Bottom Download & Enterprise Banner', hasImage: true, hasCta: true },
     ]
   },
   {
@@ -804,18 +810,20 @@ export const HQX_PAGE_STUDIOS = [
     slug: 'podcast',
     label: 'HQX Podcast & Press',
     route: '/podcast',
-    description: 'Podcast hero, YouTube episode spotlight, and print media coverage.',
+    description: 'Podcast hero, YouTube episode hub, and print media coverage.',
     sections: [
-      { key: 'podcast_spotlight', label: '1. Podcast & Press Spotlight', hasImage: true, hasCta: true },
+      { key: 'podcast_spotlight', label: '1. HQX Podcast & Executive Dialogues Hub', hasImage: true, hasCta: true },
+      { key: 'print_media', label: '2. Print Media & Editorial Coverage', hasImage: false, hasCta: false, hasMediaFields: true, hasItemImage: true, extraJsonLabel: 'Print Media Articles' },
     ]
   },
   {
     slug: 'books',
     label: 'Books Library',
     route: '/books',
-    description: 'Published books catalog and Author Collector Edition spotlight.',
+    description: 'Published books catalog, Authorship Roadmap header, and Author Spotlight section.',
     sections: [
-      { key: 'author_spotlight', label: '1. Author Spotlight & Collector Edition', hasImage: true, hasCta: true },
+      { key: 'books_roadmap', label: '1. The Authorship Roadmap Header', hasImage: false, hasCta: false },
+      { key: 'author_spotlight', label: '2. Author Spotlight & Corporate Gifting', hasImage: true, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Gifting Highlight Cards' },
     ]
   },
   {
@@ -824,7 +832,8 @@ export const HQX_PAGE_STUDIOS = [
     route: '/contact',
     description: '3D particle connection hero, Priority Desk strip, Mumbai HQ details, and booking form.',
     sections: [
-      { key: 'booking_intro', label: '1. Executive Booking Intro', hasImage: false, hasCta: true },
+      { key: 'contact_hero_stats', label: '1. Hero Docked Priority Desk Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasValueField: true, extraJsonLabel: 'Priority Desk Items' },
+      { key: 'booking_intro', label: '2. Contact Details, Channels & Booking Form', hasImage: false, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Contact Channels (Office / Phone / Email)' },
     ]
   }
 ];

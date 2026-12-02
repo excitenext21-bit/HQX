@@ -28,7 +28,11 @@ import {
   RotateCcw,
   TrendingUp,
   Layers,
-  CheckCircle2
+  CheckCircle2,
+  Headphones,
+  BookMarked,
+  Mail,
+  Phone
 } from 'lucide-react';
 
 export const LUCIDE_ICON_LIBRARY = [
@@ -61,7 +65,11 @@ export const LUCIDE_ICON_LIBRARY = [
   { key: 'Move', label: 'Flexibility', Icon: Move },
   { key: 'RotateCcw', label: 'Support / Reset', Icon: RotateCcw },
   { key: 'Layers', label: 'Framework', Icon: Layers },
-  { key: 'CheckCircle2', label: 'Verified', Icon: CheckCircle2 }
+  { key: 'CheckCircle2', label: 'Verified', Icon: CheckCircle2 },
+  { key: 'Headphones', label: 'Audio / Meditation', Icon: Headphones },
+  { key: 'BookMarked', label: 'Journal / Notes', Icon: BookMarked },
+  { key: 'Mail', label: 'Email', Icon: Mail },
+  { key: 'Phone', label: 'Phone / Call', Icon: Phone }
 ];
 
 export const LUCIDE_ICON_MAP = Object.fromEntries(

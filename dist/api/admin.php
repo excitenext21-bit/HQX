@@ -12,6 +12,7 @@ $resource = $_GET['resource'] ?? '';
 $method = $_SERVER['REQUEST_METHOD'];
 $body = getJsonBody();
 
+try {
 // 1. GLOBAL CONTACT & SOCIAL SETTINGS
 if ($resource === 'settings' && ($method === 'PUT' || $method === 'POST')) {
     $fields = [
@@ -83,7 +84,18 @@ if ($resource === 'content') {
         if (!$slug || !$sectionKey) {
             jsonResponse(['error' => 'page_slug and section_key are required'], 400);
         }
-        $extraJson = isset($body['extra_json']) ? json_encode($body['extra_json'], JSON_UNESCAPED_UNICODE) : null;
+        $extraJson = null;
+        if (array_key_exists('extra_json', $body) && $body['extra_json'] !== null && $body['extra_json'] !== '') {
+            if (is_string($body['extra_json'])) {
+                $decoded = json_decode($body['extra_json'], true);
+                $extraJson = json_last_error() === JSON_ERROR_NONE
+                    ? json_encode($decoded, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)
+                    : json_encode(['raw' => $body['extra_json']], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+            } else {
+                $encoded = json_encode($body['extra_json'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+                $extraJson = $encoded !== false ? $encoded : null;
+            }
+        }
         $stmt = $pdo->prepare('
             INSERT INTO page_contents
               (page_slug, section_key, section_label, title, subtitle, body_text, image_url, cta_label, cta_link, extra_json, sort_order, is_visible)
@@ -215,3 +227,6 @@ if ($resource === 'collection') {
 }
 
 jsonResponse(['error' => 'Unsupported resource or method'], 400);
+} catch (\Throwable $e) {
+    jsonResponse(['error' => $e->getMessage()], 500);
+}

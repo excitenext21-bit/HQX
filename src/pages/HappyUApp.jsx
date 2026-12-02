@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import BenefitsMobileCarousel from '../components/happyu/BenefitsMobileCarousel';
 import BrandLogo from '../components/common/BrandLogo';
+import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 import {
   Heart,
   Sparkles,
@@ -28,6 +30,13 @@ import {
 } from 'lucide-react';
 
 export default function HappyUApp() {
+  const { getPageHero, getPageSection } = useData();
+  const happyHero = getPageHero('happyu-app');
+  const heroStatsSec = getPageSection('happyu-app', 'happyu_hero_stats');
+  const featuresSec = getPageSection('happyu-app', 'app_features');
+  const benefitsSec = getPageSection('happyu-app', 'app_benefits');
+  const downloadCtaSec = getPageSection('happyu-app', 'app_download_cta');
+
   // Interactive App Simulator States
   const [activeTab, setActiveTab] = useState('meditate'); // 'meditate' | 'journal' | 'mood'
   const [storeNotice, setStoreNotice] = useState('');
@@ -218,7 +227,7 @@ export default function HappyUApp() {
     return `${mins}:${remainder < 10 ? '0' : ''}${remainder}`;
   };
 
-  const appBenefits = [
+  const defaultAppBenefits = [
     {
       num: '01',
       title: 'Well-Being Enhancement',
@@ -251,7 +260,15 @@ export default function HappyUApp() {
     }
   ];
 
-  const appFeaturesWithAdvantages = [
+  const appBenefits = benefitsSec?.extra_json?.items?.length
+    ? benefitsSec.extra_json.items.map((item, idx) => ({
+        num: String(idx + 1).padStart(2, '0'),
+        title: item.title,
+        desc: item.desc
+      }))
+    : defaultAppBenefits;
+
+  const defaultAppFeatures = [
     {
       icon: Headphones,
       feature: 'Guided Meditation & Breathwork Library',
@@ -290,6 +307,15 @@ export default function HappyUApp() {
     }
   ];
 
+  const appFeaturesWithAdvantages = featuresSec?.extra_json?.items?.length
+    ? featuresSec.extra_json.items.map((item, idx) => ({
+        icon: getLucideIcon(item.iconKey, defaultAppFeatures[idx % defaultAppFeatures.length]?.icon || Sparkles),
+        feature: item.title,
+        included: item.desc || defaultAppFeatures[idx % defaultAppFeatures.length]?.included || '',
+        advantage: defaultAppFeatures[idx % defaultAppFeatures.length]?.advantage || ''
+      }))
+    : defaultAppFeatures;
+
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-white">
       {/* Hero Section: About-Page Editorial Style + Apple App Store & Google Play Store Download Hub (Fit to Screen) */}
@@ -319,17 +345,17 @@ export default function HappyUApp() {
                 style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
                 className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[38px] xl:text-[44px] tracking-tight font-light text-white leading-[1.14] mb-4"
               >
-                <span className="block whitespace-nowrap">Your Pocket Sanctuary for</span>
+                <span className="block whitespace-nowrap">{happyHero?.title || 'Your Pocket Sanctuary for'}</span>
                 <span
                   style={{ fontFamily: '"Geist", Arial, sans-serif' }}
                   className="block whitespace-nowrap text-hq-yellow font-bold"
                 >
-                  Daily Flourishing
+                  {happyHero?.highlight || 'Daily Flourishing'}
                 </span>
               </h1>
 
               <p className="font-body text-xs sm:text-sm md:text-base text-white/80 font-light leading-relaxed max-w-xl mb-6">
-                HappyU is the official HQX mobile companion designed to elevate everyday well-being and emotional resilience. Packed with guided meditations, gratitude journaling, positive affirmations, and real-time mood tracking for lasting micro-habits.
+                {happyHero?.subtitle || 'HappyU is the official HQX mobile companion designed to elevate everyday well-being and emotional resilience. Packed with guided meditations, gratitude journaling, positive affirmations, and real-time mood tracking for lasting micro-habits.'}
               </p>
 
               {/* Official Store Download Buttons (Google Play Store & Apple App Store) */}
@@ -678,38 +704,45 @@ export default function HappyUApp() {
         </div>
 
         {/* Docked Stats & Reputation Strip */}
-        <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">iOS &amp; Android</span>
-              <span className="text-white/70">Native Mobile &amp; Tablet</span>
+        {heroStatsSec?.is_visible !== false && (() => {
+          const statsList = heroStatsSec?.extra_json?.items?.length
+            ? heroStatsSec.extra_json.items
+            : [
+                { value: 'iOS & Android', title: 'Native Mobile & Tablet' },
+                { value: '50,000+', title: 'Active Practitioners' },
+                { value: '5 Mins/Day', title: 'Micro-Habit Protocol' }
+              ];
+          return (
+            <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20">
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-xs font-mono uppercase tracking-widest">
+                {statsList.map((st, idx) => (
+                  <React.Fragment key={idx}>
+                    {idx > 0 && <span className="text-white/20 hidden md:inline">&bull;</span>}
+                    <div className="flex items-center gap-2">
+                      <span className="text-hq-yellow font-bold">{st.value}</span>
+                      <span className="text-white/70">{st.title}</span>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">50,000+</span>
-              <span className="text-white/70">Active Practitioners</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">5 Mins/Day</span>
-              <span className="text-white/70">Micro-Habit Protocol</span>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
       </section>
 
       {/* Section 2: Features Included in the App & Their Advantages (Reference 3-Card Carousel on Light Shade) */}
+      {featuresSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 px-6 md:px-12 bg-[#F2F3F5] text-[#0A0A0A] border-b border-black/10">
         <div className="max-w-7xl mx-auto">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12 pb-8 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] leading-[1.08]">
-                Features Included <br />
-                <span className="text-[#666666] font-light">&amp; Key Advantages</span>
+                {featuresSec?.title || 'Features Included'} <br />
+                <span className="text-[#666666] font-light">{featuresSec?.subtitle || '& Key Advantages'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-[#0A0A0A]/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Every module inside HappyU pairs an effortless daily tool with a concrete cognitive or workplace advantage.
+              {featuresSec?.body_text || 'Every module inside HappyU pairs an effortless daily tool with a concrete cognitive or workplace advantage.'}
             </p>
           </div>
 
@@ -892,22 +925,26 @@ export default function HappyUApp() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Section 3: Key Benefits of Using HappyU (Dark Monochrome Scrolling Cards + Morph-to-Mobile Screen) */}
-      <BenefitsMobileCarousel benefits={appBenefits} />
+      {benefitsSec?.is_visible !== false && (
+        <BenefitsMobileCarousel benefits={appBenefits} />
+      )}
 
       {/* Bottom Download & Enterprise Licensing CTA (Reference Rounded Yellow Banner + Bottom-Docked iPhone Mockup) */}
+      {downloadCtaSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 px-6 md:px-12 bg-[#0A0A0A]">
         <div className="max-w-7xl mx-auto bg-hq-yellow text-[#0A0A0A] rounded-[28px] sm:rounded-[36px] px-7 sm:px-12 lg:px-16 pt-12 sm:pt-16 pb-0 overflow-hidden shadow-2xl border border-black/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
             {/* Left Column: Bold Headline, Description & Black Store Buttons */}
             <div className="lg:col-span-7 pb-10 sm:pb-14 lg:pb-16 text-left">
               <h2 className="font-display text-2xl sm:text-3xl lg:text-[42px] font-semibold tracking-tight text-[#0A0A0A] leading-[1.22] mb-4 max-w-xl">
-                Download HappyU or <br />
-                <span className="text-[#0A0A0A]/55 font-light">Deploy Across Your Enterprise</span>
+                {downloadCtaSec?.title || 'Download HappyU or'} <br />
+                <span className="text-[#0A0A0A]/55 font-light">{downloadCtaSec?.subtitle || 'Deploy Across Your Enterprise'}</span>
               </h2>
               <p className="font-body text-[#0A0A0A]/80 max-w-lg mb-8 font-normal text-sm sm:text-base leading-relaxed">
-                Available for individual practitioners on iOS and Android, with bulk enterprise licensing and anonymized wellness dashboards for HR and CXO teams.
+                {downloadCtaSec?.body_text || 'Available for individual practitioners on iOS and Android, with bulk enterprise licensing and anonymized wellness dashboards for HR and CXO teams.'}
               </p>
 
               {/* Store Download Buttons (Matching Reference Black Cards with Yellow Icons) */}
@@ -1000,6 +1037,7 @@ export default function HappyUApp() {
           </div>
         </div>
       </section>
+      )}
     </div>
   );
 }

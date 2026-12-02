@@ -17,7 +17,11 @@ import BrandLogo from '../components/common/BrandLogo';
 import { useData } from '../context/DataContext';
 
 export default function Podcast() {
-  const { podcasts, printMedia } = useData();
+  const { podcasts, printMedia, getPageHero, getPageSection } = useData();
+  const podHero = getPageHero('podcast');
+  const podHubSec = getPageSection('podcast', 'podcast_spotlight');
+  const pressSec = getPageSection('podcast', 'print_media');
+  const activePrintMedia = pressSec?.extra_json?.items?.length ? pressSec.extra_json.items : printMedia;
   const [activeEpisode, setActiveEpisode] = useState(podcasts[0] || null);
   const [expandedEpisodeId, setExpandedEpisodeId] = useState(null);
   const [centerSlide, setCenterSlide] = useState(2);
@@ -270,13 +274,13 @@ export default function Podcast() {
             style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
             className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[52px] tracking-tight font-light leading-[1.12] mb-3 text-white"
           >
-            HQX <span style={{ fontFamily: '"Geist", Arial, sans-serif' }} className="text-hq-yellow font-bold">Podcast</span>
+            {podHero?.title || 'HQX'} <span style={{ fontFamily: '"Geist", Arial, sans-serif' }} className="text-hq-yellow font-bold">{podHero?.highlight || 'Podcast'}</span>
           </h1>
           <p
             style={{ fontFamily: '"Prata", serif' }}
             className="font-prata text-base sm:text-lg md:text-xl text-white/80 leading-relaxed tracking-wide"
           >
-            “Stories, Mindset and Insights” — Fortnightly dialogues hosted by Manny Anchan.
+            {podHero?.subtitle || '“Stories, Mindset and Insights” — Fortnightly dialogues hosted by Manny Anchan.'}
           </p>
         </motion.div>
 
@@ -424,17 +428,19 @@ export default function Podcast() {
 
         <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 space-y-8">
           {/* Header Row: Dual-Tone Title & Top Narrative */}
+          {podHubSec?.is_visible !== false && (
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 pb-8 border-b border-white/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-white leading-[1.08]">
-                HQX Podcast <br />
-                <span className="text-white/55 font-light">&amp; Executive Dialogues</span>
+                {podHubSec?.title || 'HQX Podcast'} <br />
+                <span className="text-white/55 font-light">{podHubSec?.subtitle || '& Executive Dialogues'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-white/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Stories, mindset, and executive insights on emotional resilience, conscious leadership, and eudaimonic culture.
+              {podHubSec?.body_text || 'Stories, mindset, and executive insights on emotional resilience, conscious leadership, and eudaimonic culture.'}
             </p>
           </div>
+          )}
 
           {/* Top Row: Draggable Right-to-Left Auto-Scrolling Thumbnail Coverflow */}
           <div
@@ -662,22 +668,23 @@ export default function Podcast() {
       </section>
 
       {/* Print Media Articles, Interviews & Profiles */}
+      {pressSec?.is_visible !== false && (
       <section className="py-20 sm:py-24 px-6 md:px-12 max-w-7xl mx-auto">
         <div>
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12 sm:mb-14 pb-8 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] leading-[1.08]">
-                Print Media &amp; <br />
-                <span className="text-[#666666] font-light">Editorial Coverage</span>
+                {pressSec?.title || 'Print Media &'} <br />
+                <span className="text-[#666666] font-light">{pressSec?.subtitle || 'Editorial Coverage'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Featured interviews, leadership columns, and national &amp; global press coverage spotlighting HQX.
+              {pressSec?.body_text || 'Featured interviews, leadership columns, and national & global press coverage spotlighting HQX.'}
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-            {printMedia.map((article, idx) => {
+            {activePrintMedia.map((article, idx) => {
               const pressImages = [
                 '/images/celebrity/john_abraham_manny_book_color.jpg',
                 '/images/hero_showcase/manny_tedx_navrachana.jpg',
@@ -687,7 +694,7 @@ export default function Podcast() {
                 '/images/hero_showcase/manny_roundtable_engagement.jpg',
                 '/images/linkedin/au-bank-awards.jpg'
               ];
-              const pressImg = pressImages[idx % pressImages.length];
+              const pressImg = article.image || pressImages[idx % pressImages.length];
 
               return (
                 <article
@@ -736,6 +743,7 @@ export default function Podcast() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Interactive YouTube Video Playback Modal - Fit to Screen */}
       <AnimatePresence>

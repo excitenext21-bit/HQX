@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import BrandLogo from '../components/common/BrandLogo';
 import { useData } from '../context/DataContext';
+import { getLucideIcon } from '../data/lucideIconLibrary';
 import { 
   Compass, 
   Sparkles, 
@@ -27,19 +28,32 @@ import {
 export default function MicroCourses() {
   const { getPageHero, getPageSection } = useData();
   const mcHero = getPageHero('micro-courses');
+  const mcHeroStatsSec = getPageSection('micro-courses', 'mc_hero_stats');
+  const curriculumSec = getPageSection('micro-courses', 'curriculum_overview');
   const miniSec = getPageSection('micro-courses', 'mini_masteries');
+  const biweeklySec = getPageSection('micro-courses', 'biweekly_posts');
+  const hqAssessmentSec = getPageSection('micro-courses', 'hq_assessment');
+  const handoutsSec = getPageSection('micro-courses', 'handouts_exercises');
   const [selectedCourse, setSelectedCourse] = useState(null);
   const [enrolledSuccess, setEnrolledSuccess] = useState(false);
   const [enrollForm, setEnrollForm] = useState({ name: '', email: '' });
   const [activeMasteryIdx, setActiveMasteryIdx] = useState(0);
   const [activeSectionTab, setActiveSectionTab] = useState('mini-masteries');
 
-  const curriculumTabs = [
+  const defaultCurriculumTabs = [
     { id: 'mini-masteries', label: 'Mini Masteries', icon: Target },
     { id: 'biweekly-posts', label: 'Bi-Weekly Posts on Well-Being', icon: Zap },
     { id: 'hq-assessment', label: 'HQ & Introspective Assessment', icon: Users },
     { id: 'handouts-exercises', label: 'Handouts & Exercises', icon: Compass }
   ];
+
+  const curriculumTabs = curriculumSec?.extra_json?.items?.length
+    ? curriculumSec.extra_json.items.map((item, idx) => ({
+        id: item.id || defaultCurriculumTabs[idx]?.id || `tab-${idx}`,
+        label: item.title,
+        icon: getLucideIcon(item.iconKey, defaultCurriculumTabs[idx]?.icon || Target)
+      }))
+    : defaultCurriculumTabs;
 
   useEffect(() => {
     const handleScroll = () => {
@@ -298,29 +312,31 @@ export default function MicroCourses() {
         </div>
 
         {/* Docked Stats & Reputation Strip */}
-        <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">05</span>
-              <span className="text-white/70">Mini Masteries</span>
+        {mcHeroStatsSec?.is_visible !== false && (() => {
+          const statsList = mcHeroStatsSec?.extra_json?.items?.length
+            ? mcHeroStatsSec.extra_json.items
+            : [
+                { value: '05', title: 'Mini Masteries' },
+                { value: '100 DAYS', title: 'Self-Paced Transformation' },
+                { value: '10 MINS/DAY', title: 'Habit Micro-Learning' },
+                { value: '9,490+', title: 'Active Learners' }
+              ];
+          return (
+            <div className="w-full bg-[#0A0A0A]/95 text-white/80 py-3.5 sm:py-4 px-6 border-t border-white/10 overflow-hidden relative z-20 hero-docked-strip">
+              <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 sm:gap-4 text-[13px] font-mono uppercase tracking-widest">
+                {statsList.map((st, idx) => (
+                  <React.Fragment key={idx}>
+                    {idx > 0 && <span className="text-white/20 hidden md:inline">&bull;</span>}
+                    <div className="flex items-center gap-2">
+                      <span className="text-hq-yellow font-bold">{st.value}</span>
+                      <span className="text-white/70">{st.title}</span>
+                    </div>
+                  </React.Fragment>
+                ))}
+              </div>
             </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">100 DAYS</span>
-              <span className="text-white/70">Self-Paced Transformation</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">10 MINS/DAY</span>
-              <span className="text-white/70">Habit Micro-Learning</span>
-            </div>
-            <span className="text-white/20 hidden md:inline">&bull;</span>
-            <div className="flex items-center gap-2">
-              <span className="text-hq-yellow font-bold">9,490+</span>
-              <span className="text-white/70">Active Learners</span>
-            </div>
-          </div>
-        </div>
+          );
+        })()}
       </section>
 
       {/* Courses Catalog & Koto-Style 4-Section Architecture */}
@@ -336,10 +352,10 @@ export default function MicroCourses() {
 
                 <div className="mt-10 sm:mt-12">
                   <h2 className="font-display text-xl sm:text-2xl font-bold tracking-tight text-[#0A0A0A] leading-tight">
-                    Course Architecture
+                    {curriculumSec?.title || 'Course Architecture'}
                   </h2>
                   <p className="font-display text-sm sm:text-base font-medium tracking-tight text-[#737373] leading-snug mt-1">
-                    Hands-on. Experiential. Disciplined.
+                    {curriculumSec?.subtitle || 'Hands-on. Experiential. Disciplined.'}
                   </p>
                 </div>
               </div>
@@ -384,44 +400,49 @@ export default function MicroCourses() {
           {/* Right Smooth-Scrolling Content Column (Koto Faculty Editorial Layout) */}
           <div className="lg:col-span-8 space-y-20 sm:space-y-24">
             {/* Section 1: Mini Masteries */}
+            {miniSec?.is_visible !== false && (
             <div id="mini-masteries" className="scroll-mt-28">
               <div className="font-mono text-[15px] uppercase tracking-[0.16em] text-[#737373]">
-                01 / Mini Masteries
+                01 / {miniSec?.title || 'Mini Masteries'}
               </div>
               <h3 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-light tracking-tight text-[#0A0A0A] leading-[1.18] mt-2">
-                Hands-on. Disruptive. <span className="text-[#737373]">Experiential. Disciplined.</span>
+                {miniSec?.subtitle || 'Hands-on. Disruptive. Experiential. Disciplined.'}
               </h3>
               <p className="font-body text-[15px] sm:text-base text-[#5C5C5C] font-light leading-[1.5] mt-3 max-w-2xl">
-                Five structured 100-day self-paced masteries designed to align personal passion, purpose, financial mindset, and daily reflective habits.
+                {miniSec?.body_text || 'Five structured 100-day self-paced masteries designed to align personal passion, purpose, financial mindset, and daily reflective habits.'}
               </p>
 
               {/* Editorial 5-Mastery Accordion Index */}
               <div className="mt-8 mb-8 divide-y divide-black/10 border-t border-b border-black/10">
-                {[
-                  {
-                    title: 'Passion Quest',
-                    desc: 'Explore and identify personal passions, guiding individuals towards a more fulfilling life aligned with their interests.'
-                  },
-                  {
-                    title: 'Finding Your Ikigai',
-                    desc: "Discover your purpose by integrating what you love, what you're good at, what the world needs, and what you can be paid for."
-                  },
-                  {
-                    title: 'Purpose Deep Dive',
-                    desc: 'Delve deeply into personal purpose, providing clarity, direction, and understanding of core values for decision-making.'
-                  },
-                  {
-                    title: 'Happiness in Money',
-                    desc: 'Learn the connection between money and well-being, fostering a healthier mindset towards finances for increased happiness.'
-                  },
-                  {
-                    title: 'Habit Building Power of Journaling',
-                    desc: 'Establish positive habits through the transformative practice of journaling, promoting self-awareness and mindfulness in daily routines.'
-                  }
-                ].map((m, idx) => {
+                {(miniSec?.extra_json?.items?.length
+                  ? miniSec.extra_json.items
+                  : [
+                      {
+                        title: 'Passion Quest',
+                        desc: 'Explore and identify personal passions, guiding individuals towards a more fulfilling life aligned with their interests.'
+                      },
+                      {
+                        title: 'Finding Your Ikigai',
+                        desc: "Discover your purpose by integrating what you love, what you're good at, what the world needs, and what you can be paid for."
+                      },
+                      {
+                        title: 'Purpose Deep Dive',
+                        desc: 'Delve deeply into personal purpose, providing clarity, direction, and understanding of core values for decision-making.'
+                      },
+                      {
+                        title: 'Happiness in Money',
+                        desc: 'Learn the connection between money and well-being, fostering a healthier mindset towards finances for increased happiness.'
+                      },
+                      {
+                        title: 'Habit Building Power of Journaling',
+                        desc: 'Establish positive habits through the transformative practice of journaling, promoting self-awareness and mindfulness in daily routines.'
+                      }
+                    ]
+                ).map((m, idx) => {
                   const isExpanded = activeMasteryIdx === idx;
+                  const MasteryIcon = m.iconKey ? getLucideIcon(m.iconKey, Sparkles) : null;
                   return (
-                    <div key={m.title} className="py-3.5 sm:py-4">
+                    <div key={`${m.title}-${idx}`} className="py-3.5 sm:py-4">
                       <button
                         type="button"
                         onClick={() => setActiveMasteryIdx(idx)}
@@ -431,6 +452,7 @@ export default function MicroCourses() {
                           <span className="font-mono text-[15px] text-[#8C8C8C] tabular-nums">
                             0{idx + 1}
                           </span>
+                          {MasteryIcon && <MasteryIcon className="w-4 h-4 text-[#8C8C8C] shrink-0" />}
                           <span
                             className={`font-display text-base sm:text-lg tracking-tight transition-colors ${
                               isExpanded ? 'text-[#0A0A0A] font-medium' : 'text-[#0A0A0A]/70 group-hover:text-[#0A0A0A] font-light'
@@ -453,7 +475,7 @@ export default function MicroCourses() {
                             onClick={() => setSelectedCourse(microCourses[idx] || microCourses[0])}
                             className="inline-flex items-center gap-2 font-mono text-[15px] uppercase tracking-[0.14em] text-[#0A0A0A] hover:text-[#666666] transition-colors shrink-0 cursor-pointer"
                           >
-                            <span>Enroll</span>
+                            <span>{miniSec?.cta_label || 'Enroll'}</span>
                             <ArrowRight className="w-3.5 h-3.5" />
                           </button>
                         </div>
@@ -466,20 +488,22 @@ export default function MicroCourses() {
               {/* Uncaptioned 16:9 Editorial Media */}
               <div className="w-full aspect-[16/9] bg-[#EAEAE6] rounded-[2px] overflow-hidden">
                 <img
-                  src="/images/courses/mini-masteries-bg.jpg"
-                  alt="Micro Courses Mini Masteries"
+                  src={miniSec?.image_url || '/images/courses/mini-masteries-bg.jpg'}
+                  alt={miniSec?.title || 'Micro Courses Mini Masteries'}
                   className="w-full h-full object-cover object-center"
                 />
               </div>
             </div>
+            )}
 
             {/* Section 2: Bi-Weekly Posts on Well-Being */}
+            {biweeklySec?.is_visible !== false && (
             <div id="biweekly-posts" className="scroll-mt-28">
               <div className="font-mono text-[15px] uppercase tracking-[0.16em] text-[#737373]">
-                02 / Bi-Weekly Posts on Well-Being
+                02 / {biweeklySec?.title || 'Bi-Weekly Posts on Well-Being'}
               </div>
               <h3 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-light tracking-tight text-[#0A0A0A] leading-[1.18] mt-2">
-                Hands-on. Immersive. <span className="text-[#737373]">Experiential. Disciplined.</span>
+                {biweeklySec?.subtitle || 'Sustained Engagement Between Live Sessions'}
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 mt-5 mb-8">
@@ -488,7 +512,7 @@ export default function MicroCourses() {
                     About
                   </div>
                   <p className="font-body text-[15px] text-[#5C5C5C] font-light leading-[1.5]">
-                    Two weekly posts on happiness and well-being provide individuals with practical tips and strategies to improve their mental, emotional, and physical health. These posts cover various topics, such as mindfulness techniques, positive psychology practices, self-care strategies, stress management, and building positive relationships.
+                    {biweeklySec?.body_text || 'Two weekly posts on happiness and well-being provide individuals with practical tips and strategies to improve their mental, emotional, and physical health.'}
                   </p>
                 </div>
                 <div className="md:col-span-5">
@@ -496,7 +520,7 @@ export default function MicroCourses() {
                     Key Benefits
                   </div>
                   <p className="font-body text-[15px] text-[#5C5C5C] font-light leading-[1.5]">
-                    By following these weekly posts, individuals can develop good habits, make informed decisions about their overall wellbeing, and improve their long-term happiness and fulfilment.
+                    {biweeklySec?.cta_label || 'By following these weekly posts, individuals can develop good habits, make informed decisions about their overall wellbeing, and improve their long-term happiness and fulfilment.'}
                   </p>
                 </div>
               </div>
@@ -504,20 +528,22 @@ export default function MicroCourses() {
               {/* Single Clear, Uncrowded Editorial Media from LinkedIn */}
               <div className="w-full max-w-[460px] aspect-[4/5] bg-[#EAEAE6] rounded-[2px] overflow-hidden">
                 <img
-                  src="/images/linkedin/character-talk.jpg"
-                  alt="HQx Bi-Weekly Well-Being Post: Ethos, Discipline & Purpose"
+                  src={biweeklySec?.image_url || '/images/linkedin/character-talk.jpg'}
+                  alt={biweeklySec?.title || 'HQx Bi-Weekly Well-Being Post'}
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
+            )}
 
             {/* Section 3: Happiness Quotient & Introspective Assessment */}
+            {hqAssessmentSec?.is_visible !== false && (
             <div id="hq-assessment" className="scroll-mt-28">
               <div className="font-mono text-[15px] uppercase tracking-[0.16em] text-[#737373]">
-                03 / Happiness Quotient &amp; Introspective Assessment
+                03 / {hqAssessmentSec?.title || 'HQ & Introspective Assessment'}
               </div>
               <h3 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-light tracking-tight text-[#0A0A0A] leading-[1.18] mt-2">
-                Baseline Diagnostic <span className="text-[#737373]">&amp; Self-Reflection</span>
+                {hqAssessmentSec?.subtitle || 'Baseline Diagnostic & Self-Reflection'}
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 mt-5 mb-7">
@@ -526,10 +552,7 @@ export default function MicroCourses() {
                     About
                   </div>
                   <p className="font-body text-[15px] text-[#5C5C5C] font-light leading-[1.5]">
-                    The happiness quotient (HQ) refers to one&apos;s ability to manage happiness effectively. Introspective assessment is a self-reflection process. Combining HQ and introspective assessment helps individuals evaluate their happiness skills, identify areas for improvement, and enhance their overall well-being.
-                  </p>
-                  <p className="font-body text-sm text-[#737373] font-light leading-[1.5] mt-3">
-                    This combined approach offers a structured way to evaluate and manage happiness, fostering better overall wellness.
+                    {hqAssessmentSec?.body_text || "The happiness quotient (HQ) refers to one's ability to manage happiness effectively. Introspective assessment helps individuals evaluate their happiness skills and enhance overall well-being."}
                   </p>
                 </div>
 
@@ -538,9 +561,18 @@ export default function MicroCourses() {
                     Key Benefits
                   </div>
                   <ol className="space-y-2 font-body text-[15px] text-[#5C5C5C] font-light list-decimal list-inside leading-[1.45]">
-                    <li>Assess and enhance their happiness skills effectively.</li>
-                    <li>Increase personal happiness while reducing stress.</li>
-                    <li>Improve long-term emotional and mental well-being.</li>
+                    {(hqAssessmentSec?.extra_json?.items?.length
+                      ? hqAssessmentSec.extra_json.items
+                      : [
+                          { title: 'Baseline Measurement', desc: 'Assess and enhance happiness skills effectively.' },
+                          { title: 'Blind-Spot Clarity', desc: 'Increase personal happiness while reducing stress.' },
+                          { title: 'Personalized Roadmap', desc: 'Improve long-term emotional and mental well-being.' }
+                        ]
+                    ).map((pt, idx) => (
+                      <li key={idx}>
+                        <span className="font-medium text-[#0A0A0A]">{pt.title}:</span> {pt.desc}
+                      </li>
+                    ))}
                   </ol>
                 </div>
               </div>
@@ -561,7 +593,7 @@ export default function MicroCourses() {
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#EAEAE6] rounded-[2px] overflow-hidden shrink-0">
                     <img
-                      src="/profile_assets/page_18_img_1_1231.jpeg"
+                      src={hqAssessmentSec?.image_url || '/profile_assets/page_18_img_1_1231.jpeg'}
                       alt="HQX Session Workbook"
                       className="w-full h-full object-cover object-top"
                     />
@@ -588,20 +620,22 @@ export default function MicroCourses() {
               {/* Uncaptioned 16:9 Editorial Media */}
               <div className="w-full aspect-[16/9] bg-[#EAEAE6] rounded-[2px] overflow-hidden">
                 <img
-                  src="/profile_assets/page_18_img_1_1231.jpeg"
-                  alt="HQX Session Workbook & Introspective Assessment"
+                  src={hqAssessmentSec?.image_url || '/profile_assets/page_18_img_1_1231.jpeg'}
+                  alt={hqAssessmentSec?.title || 'HQX Session Workbook & Introspective Assessment'}
                   className="w-full h-full object-cover object-top"
                 />
               </div>
             </div>
+            )}
 
             {/* Section 4: Handouts & Exercises */}
+            {handoutsSec?.is_visible !== false && (
             <div id="handouts-exercises" className="scroll-mt-28">
               <div className="font-mono text-[15px] uppercase tracking-[0.16em] text-[#737373]">
-                04 / Handouts &amp; Exercises
+                04 / {handoutsSec?.title || 'Handouts & Exercises'}
               </div>
               <h3 className="font-display text-2xl sm:text-[28px] lg:text-[32px] font-light tracking-tight text-[#0A0A0A] leading-[1.18] mt-2">
-                Hands-on. Immersive. <span className="text-[#737373]">Experiential. Disciplined.</span>
+                {handoutsSec?.subtitle || 'Tactical Workbooks & Habit Trackers'}
               </h3>
 
               <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 mt-5 mb-8">
@@ -610,7 +644,7 @@ export default function MicroCourses() {
                     About
                   </div>
                   <p className="font-body text-[15px] text-[#5C5C5C] font-light leading-[1.5]">
-                    Interactive sessions designed to improve mental, emotional, and physical health. Focus areas include mindfulness, positive psychology, self-care, self-compassion, positive relationships, finding purpose, and stress management. Offer a range of tools and strategies for enhancing overall well-being.
+                    {handoutsSec?.body_text || 'Interactive sessions designed to improve mental, emotional, and physical health with mindfulness, positive psychology, self-care, and stress management tools.'}
                   </p>
                 </div>
 
@@ -619,9 +653,16 @@ export default function MicroCourses() {
                     Key Benefits
                   </div>
                   <ul className="space-y-1.5 font-body text-[15px] text-[#5C5C5C] font-light leading-[1.45]">
-                    <li>&bull; Interactive sessions designed to improve mental, emotional, and physical health.</li>
-                    <li>&bull; Focus areas include mindfulness, positive psychology, self-care, self-compassion, positive relationships, finding purpose, and stress management.</li>
-                    <li>&bull; Offer a range of tools and strategies for enhancing overall well-being.</li>
+                    {(handoutsSec?.extra_json?.items?.length
+                      ? handoutsSec.extra_json.items
+                      : [
+                          { title: 'Structured Reflection Sheets', desc: 'Daily 10-minute guided prompts to anchor gratitude and clarity.' },
+                          { title: '100-Day Habit Scorecards', desc: 'Visual streak trackers that sustain behavioral momentum across quarters.' },
+                          { title: 'Team Accountability Guides', desc: 'Peer reflection frameworks for cohorts and leadership pods.' }
+                        ]
+                    ).map((pt, idx) => (
+                      <li key={idx}>&bull; <span className="font-medium text-[#0A0A0A]">{pt.title}:</span> {pt.desc}</li>
+                    ))}
                   </ul>
                 </div>
               </div>
@@ -629,12 +670,13 @@ export default function MicroCourses() {
               {/* Single Clear, Uncrowded Editorial Media from LinkedIn */}
               <div className="w-full max-w-[460px] aspect-[4/5] bg-[#EAEAE6] rounded-[2px] overflow-hidden">
                 <img
-                  src="/images/linkedin/hnb-ceo-book.jpg"
-                  alt="Happiness Samurai 100 Days Journey Workbook and HQx Medal"
+                  src={handoutsSec?.image_url || '/images/linkedin/hnb-ceo-book.jpg'}
+                  alt={handoutsSec?.title || 'Happiness Samurai 100 Days Journey Workbook and HQx Medal'}
                   className="w-full h-full object-cover"
                 />
               </div>
             </div>
+            )}
           </div>
         </div>
       </section>
