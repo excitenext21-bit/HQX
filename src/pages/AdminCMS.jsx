@@ -31,7 +31,18 @@ import {
   ChevronsRight,
   ArrowLeft,
   Menu,
-  X
+  X,
+  HelpCircle,
+  Home,
+  Info,
+  UserCheck,
+  Award,
+  Compass,
+  Heart,
+  Briefcase,
+  Mic2,
+  Clock,
+  Smartphone
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
 import AdminDashboardPanel from '../components/admin/AdminDashboardPanel';
@@ -39,6 +50,8 @@ import MediaLibraryPanel from '../components/admin/MediaLibraryPanel';
 import ContactSocialPanel from '../components/admin/ContactSocialPanel';
 import EnquiriesInboxPanel from '../components/admin/EnquiriesInboxPanel';
 import GlobalBannersPanel from '../components/admin/GlobalBannersPanel';
+import AdminHelpGuidePanel from '../components/admin/AdminHelpGuidePanel';
+import AdminTourModal from '../components/admin/AdminTourModal';
 import PageStudioEditor from '../components/admin/PageStudioEditor';
 import { HQX_PAGE_STUDIOS } from '../data/pageSchemas';
 
@@ -149,6 +162,14 @@ export default function AdminCMS() {
 
   const [editorText, setEditorText] = useState(cmsRichText);
   const [editorSaved, setEditorSaved] = useState(false);
+  const [showTour, setShowTour] = useState(() => {
+    try {
+      return !localStorage.getItem('hqx_admin_tour_seen');
+    } catch {
+      return false;
+    }
+  });
+  const [tourStep, setTourStep] = useState(0);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -174,6 +195,10 @@ export default function AdminCMS() {
     setLoggingIn(true);
     try {
       await loginAdmin(loginEmail, loginPassword);
+      if (!localStorage.getItem('hqx_admin_tour_seen')) {
+        setTourStep(0);
+        setShowTour(true);
+      }
     } catch (err) {
       setLoginError(err.message || 'Invalid credentials');
     } finally {
@@ -238,6 +263,24 @@ export default function AdminCMS() {
 
   const pendingInquiries = inquiries.filter((i) => !i.status || i.status === 'Pending').length;
 
+  const PAGE_ICON_MAP = {
+    home: Home,
+    'about-us': Info,
+    founder: UserCheck,
+    'why-hqx': Award,
+    team: Users,
+    'eudaimonic-transformation': Compass,
+    'well-being-ethos': Heart,
+    'leadership-deep-dive': Briefcase,
+    'engaging-workshops': Sparkles,
+    keynotes: Mic2,
+    'micro-courses': Clock,
+    'happyu-app': Smartphone,
+    podcast: Radio,
+    books: BookOpen,
+    contact: Phone
+  };
+
   const NAV_GROUPS = [
     {
       key: 'overview',
@@ -253,7 +296,7 @@ export default function AdminCMS() {
         id: `studio:${p.slug}`,
         label: p.label,
         count: p.sections.length + 1,
-        icon: FileText
+        icon: PAGE_ICON_MAP[p.slug] || FileText
       }))
     },
     {
@@ -262,7 +305,8 @@ export default function AdminCMS() {
       items: [
         { id: 'inquiries', label: 'Enquiries Inbox', badge: pendingInquiries > 0 ? pendingInquiries : null, badgeRed: true, icon: Mail },
         { id: 'settings', label: 'Contact & Socials', icon: Phone },
-        { id: 'global-banners', label: 'Partners & Platform Banner', icon: Sparkles }
+        { id: 'global-banners', label: 'Partners & Platform Banner', icon: Sparkles },
+        { id: 'help-guide', label: 'Help & Guide', icon: HelpCircle }
       ]
     }
   ];
@@ -538,6 +582,15 @@ export default function AdminCMS() {
           {activeTab === 'media' && <MediaLibraryPanel />}
           {activeTab === 'settings' && <ContactSocialPanel />}
           {activeTab === 'global-banners' && <GlobalBannersPanel />}
+          {activeTab === 'help-guide' && (
+            <AdminHelpGuidePanel
+              onStartTour={() => {
+                setTourStep(0);
+                setShowTour(true);
+              }}
+              onNavigate={handleSelectTab}
+            />
+          )}
           {activeTab === 'inquiries' && <EnquiriesInboxPanel />}
 
           {/* TEAM DIRECTORY */}
@@ -907,6 +960,19 @@ export default function AdminCMS() {
           )}
         </div>
       </div>
+
+      <AdminTourModal
+        isOpen={showTour}
+        step={tourStep}
+        onStepChange={setTourStep}
+        onClose={() => {
+          setShowTour(false);
+          try {
+            localStorage.setItem('hqx_admin_tour_seen', '1');
+          } catch {}
+        }}
+        onNavigate={handleSelectTab}
+      />
     </div>
   );
 }
