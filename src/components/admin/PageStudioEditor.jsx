@@ -765,6 +765,34 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           />
                                         </div>
                                       )}
+                                      {secDef.hasBreakdownField && (
+                                        <div className="space-y-2">
+                                          <div>
+                                            <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">
+                                              Collapsed Tab Teaser
+                                            </label>
+                                            <input
+                                              type="text"
+                                              value={item.teaser || ''}
+                                              onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'teaser', e.target.value)}
+                                              placeholder="Short teaser shown when tab is collapsed..."
+                                              className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                            />
+                                          </div>
+                                          <div>
+                                            <label className="block font-mono text-[9px] uppercase text-white/45 mb-1">
+                                              3-Column Breakdown Items (1 per line — format: Title: Description)
+                                            </label>
+                                            <textarea
+                                              rows={4}
+                                              value={item.breakdownText || ''}
+                                              onChange={(e) => updateSectionItem(secDef.key, itemIdx, 'breakdownText', e.target.value)}
+                                              placeholder="Title: Description (one per line)..."
+                                              className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/85 outline-none focus:border-white/30"
+                                            />
+                                          </div>
+                                        </div>
+                                      )}
                                       {secDef.hasItemImage && (
                                         <div className="space-y-2 pt-1">
                                           <div className="flex flex-wrap gap-2">

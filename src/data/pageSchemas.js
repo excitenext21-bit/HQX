@@ -282,41 +282,52 @@ export const HQX_PAGE_STUDIOS = [
         hasItems: true,
         hasItemImage: true,
         hasPillarFields: true,
+        hasBreakdownField: true,
         itemsLabel: 'Flourishing Pillars (5)',
         defaultItems: [
           {
             tag: 'From Coercion to Inspiration',
             title: 'Leadership',
+            teaser: 'Anchoring executive presence in moral clarity and unshakeable emotional equilibrium.',
             desc: 'True leadership is anchored in moral clarity, personal sovereignty, and emotional equilibrium.',
             metric: '38% Lift in Team Ownership Metrics',
+            breakdownText: 'Radical Authenticity: Eradicating executive imposter syndrome and cultivating unshakeable grounded presence.\nPsychological Safety Architectures: Structuring corporate rituals where candor is celebrated and risks are rewarded.\nVisionary Delegation: Empowering middle management with high contextual autonomy and zero micromanagement.',
             image: '/images/hero_showcase/founder_hero_keynote_hires.jpg'
           },
           {
             tag: 'Thriving Amid Disruption',
             title: 'Adaptability',
+            teaser: 'Rewiring corporate patterns to rapidly unlearn obsolete models without cognitive friction.',
             desc: 'The capacity to rapidly unlearn obsolete organizational patterns without triggering amygdala panic.',
             metric: '45% Faster Strategic Pivots',
+            breakdownText: 'Neuroplastic Decision Frames: Rewiring mental models to view disruption as an iterative laboratory.\nCross-Functional Speed: Eliminating bureaucratic bottlenecks through rapid stand-ups and decoupled sprint teams.\nAnti-Fragility Training: Designing systems that actually gain strength from volatile market fluctuations.',
             image: '/images/hero_showcase/manny_big_bold_brave.jpg'
           },
           {
             tag: 'Grit Without Burnout',
             title: 'Resilience',
+            teaser: 'Developing sustainable somatic regulation and cognitive reframing under peak pressure.',
             desc: 'Developing sustainable endurance that enables executives to withstand peak stress while maintaining calm clarity.',
             metric: '42% Reduction in Executive Burnout',
+            breakdownText: 'Somatic Regulation: Utilizing controlled breathwork and HRV pacing to instantly mute acute cortisol spikes.\nCognitive Reframing: Turning setbacks from existential threats into tactical operational puzzles.\nStrategic Downtime: Implementing institutional rest and detachment protocols that supercharge creative throughput.',
             image: '/images/why-hqx-man-think.jpg'
           },
           {
             tag: 'Systematizing Daily Excellence',
             title: 'Discipline',
+            teaser: 'Replacing erratic motivation with automatic high-leverage focus rituals.',
             desc: 'Replacing erratic motivational bursts with seamless, automatic micro-habits that generate compound advantages.',
             metric: '3.2x Improvement in Sprint Completion',
+            breakdownText: 'Habit Stacking Protocols: Anchoring high-leverage focus rituals onto established workday milestones.\nFriction Elimination: Removing micro-distractions and cognitive drains from high-stakes decision makers.\nContinuous Accountability: Transparent metric trackers and peer feedback pods that ensure execution.',
             image: '/images/hero_showcase/manny_absa_bank.jpg'
           },
           {
             tag: 'Fluid Collaboration Across Generations',
             title: 'Flexibility',
+            teaser: 'Dissolving dogmatic silos to harmonize multigenerational executive talent.',
             desc: 'Dissolving dogmatic rigidity while upholding rigorous high-performance quality benchmarks.',
             metric: '29% Increase in Inter-Departmental Synergy',
+            breakdownText: 'Generational Bridge-Building: Harmonizing baby boomer executive stewardship with Gen-Z innovation and purpose.\nDynamic Role Fluidity: Encouraging talent to rotate seamlessly into cross-domain emergency crisis pods.\nEmpathic Negotiation: Reaching win-win commercial and relational agreements with internal and external stakeholders.',
             image: '/images/hero_showcase/chapters_wellness_clean.jpg'
           }
         ]

@@ -209,8 +209,12 @@ export default function EudaimonicTransformation() {
           ...pillars[k],
           title: item.title || pillars[k].title,
           subtitle: item.tag || pillars[k].subtitle,
+          teaser: item.teaser || pillars[k].teaser,
           summary: item.desc || pillars[k].summary,
           metric: item.metric || pillars[k].metric,
+          breakdown: item.breakdownText
+            ? item.breakdownText.split('\n').map((s) => s.trim()).filter(Boolean)
+            : pillars[k].breakdown,
           image: item.image || pillars[k].image
         };
       }
