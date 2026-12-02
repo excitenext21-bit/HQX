@@ -38,8 +38,19 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
     savePageHero,
     savePageContent,
     uploadMedia,
-    apiConnected
+    apiConnected,
+    podcasts,
+    addPodcast,
+    updatePodcast,
+    deletePodcast
   } = useData();
+
+  const extractYouTubeId = (val) => {
+    const trimmed = String(val || '').trim();
+    if (!trimmed) return '';
+    const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+    return match ? match[1] : trimmed;
+  };
 
   const [selectedSlug, setSelectedSlug] = useState(initialSlug);
   const [studioTab, setStudioTab] = useState('sections'); // 'sections' | 'seo'
@@ -1375,6 +1386,115 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                       )}
                                     </>
                                   )}
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
+
+                        {secDef.hasPodcastManager && (
+                          <div className="pt-3 border-t border-white/[0.07] space-y-3">
+                            <div className="flex items-center justify-between">
+                              <span className="font-mono text-[10px] uppercase text-white/55">
+                                Podcast Episodes &amp; YouTube Links ({(podcasts || []).length})
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  addPodcast({
+                                    youtubeId: 'gDlgkcZNI1k',
+                                    title: 'New HQX Podcast Episode',
+                                    guest: 'Guest Name',
+                                    category: 'Leadership & Well-Being',
+                                    duration: '45:00',
+                                    date: '2026',
+                                    publication: 'HQX Podcast',
+                                    summary: 'Episode summary...'
+                                  })
+                                }
+                                className="px-2.5 py-1 bg-white/[0.08] hover:bg-white/[0.15] text-white rounded-lg text-[11px] font-medium flex items-center gap-1"
+                              >
+                                <Plus className="w-3 h-3" />
+                                <span>Add Episode</span>
+                              </button>
+                            </div>
+
+                            <div className="space-y-2.5">
+                              {(podcasts || []).map((pod, podIdx) => (
+                                <div key={pod.id || podIdx} className="bg-[#111214] border border-white/[0.08] rounded-xl p-3.5 space-y-2.5">
+                                  <div className="flex items-center justify-between gap-2">
+                                    <span className="font-mono text-[10px] text-amber-400 font-bold">
+                                      EP {String(podIdx + 1).padStart(2, '0')} • ID: {pod.youtubeId || '—'}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (window.confirm(`Delete "${pod.title}"?`)) deletePodcast(pod.id);
+                                      }}
+                                      className="p-1 text-red-400 hover:bg-red-500/10 rounded"
+                                      title="Delete episode"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                    <input
+                                      type="text"
+                                      value={pod.youtubeId || ''}
+                                      onChange={(e) => updatePodcast(pod.id, { youtubeId: extractYouTubeId(e.target.value) })}
+                                      placeholder="YouTube URL or Video ID (e.g. gDlgkcZNI1k)"
+                                      className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 font-mono text-[11px] outline-none focus:border-white/30"
+                                    />
+                                    <input
+                                      type="text"
+                                      value={pod.title || ''}
+                                      onChange={(e) => updatePodcast(pod.id, { title: e.target.value })}
+                                      placeholder="Episode Title"
+                                      className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                    />
+                                  </div>
+
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                    <input
+                                      type="text"
+                                      value={pod.guest || ''}
+                                      onChange={(e) => updatePodcast(pod.id, { guest: e.target.value })}
+                                      placeholder="Guest Name"
+                                      className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/90 outline-none focus:border-white/30"
+                                    />
+                                    <input
+                                      type="text"
+                                      value={pod.category || ''}
+                                      onChange={(e) => updatePodcast(pod.id, { category: e.target.value })}
+                                      placeholder="Guest Role / Category"
+                                      className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 outline-none focus:border-white/30"
+                                    />
+                                    <div className="grid grid-cols-2 gap-2">
+                                      <input
+                                        type="text"
+                                        value={pod.duration || ''}
+                                        onChange={(e) => updatePodcast(pod.id, { duration: e.target.value })}
+                                        placeholder="45:00"
+                                        className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 font-mono text-[11px] outline-none focus:border-white/30"
+                                      />
+                                      <input
+                                        type="text"
+                                        value={pod.date || ''}
+                                        onChange={(e) => updatePodcast(pod.id, { date: e.target.value })}
+                                        placeholder="Date / Season"
+                                        className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 font-mono text-[11px] outline-none focus:border-white/30"
+                                      />
+                                    </div>
+                                  </div>
+
+                                  <textarea
+                                    rows={2}
+                                    value={pod.summary || ''}
+                                    onChange={(e) => updatePodcast(pod.id, { summary: e.target.value })}
+                                    placeholder="Episode Summary"
+                                    className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 outline-none focus:border-white/30"
+                                  />
                                 </div>
                               ))}
                             </div>

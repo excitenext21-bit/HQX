@@ -253,12 +253,12 @@ export default function Keynotes() {
           <div className="text-center px-4">
             <h1
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-              className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-light tracking-tight text-[#0A0A0A] leading-[1.15] mb-3.5"
+              className="font-display text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight text-[#0A0A0A] leading-[1.15] mb-3.5"
             >
-              {keynotesHero?.title || 'Insightful Keynotes &'}{' '}
+              {keynotesHero?.title || 'Insightful Keynotes &'} <br />
               <span
                 style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                className="text-[#0A0A0A] font-bold"
+                className="text-[#0A0A0A] font-normal"
               >
                 {keynotesHero?.highlight || 'Friday Talks'}
               </span>

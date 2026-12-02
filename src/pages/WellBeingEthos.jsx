@@ -267,7 +267,7 @@ export default function WellBeingEthos() {
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight leading-[1.14] mb-5 text-white"
+              className="text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight leading-[1.15] mb-5 text-white"
             >
               <motion.span
                 initial={{ opacity: 0, y: 16 }}
@@ -283,7 +283,7 @@ export default function WellBeingEthos() {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ duration: 0.85, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                className="text-hq-yellow font-extrabold inline-block drop-shadow-[0_0_25px_rgba(255,204,0,0.35)] tracking-tight"
+                className="text-hq-yellow font-normal inline-block drop-shadow-[0_0_25px_rgba(255,204,0,0.35)] tracking-tight"
               >
                 {wellHero?.highlight || 'Work Better'}
               </motion.span>

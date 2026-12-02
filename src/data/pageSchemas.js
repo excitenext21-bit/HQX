@@ -812,7 +812,7 @@ export const HQX_PAGE_STUDIOS = [
     route: '/podcast',
     description: 'Podcast hero, YouTube episode hub, and print media coverage.',
     sections: [
-      { key: 'podcast_spotlight', label: '1. HQX Podcast & Executive Dialogues Hub', hasImage: true, hasCta: true },
+      { key: 'podcast_spotlight', label: '1. HQX Podcast & Executive Dialogues Hub', hasImage: false, hasCta: false, hasPodcastManager: true },
       { key: 'print_media', label: '2. Print Media & Editorial Coverage', hasImage: false, hasCta: false, hasItems: true, hasMediaFields: true, hasItemImage: true, itemsLabel: 'Print Media Articles' },
     ]
   },

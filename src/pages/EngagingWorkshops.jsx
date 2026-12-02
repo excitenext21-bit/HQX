@@ -191,12 +191,12 @@ export default function EngagingWorkshops() {
               <div className="max-w-md">
                 <h1
                   style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-                  className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-light tracking-tight text-white leading-[1.15] mb-5"
+                  className="font-display text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
                   {workshopsHero?.title || 'Engaging'} <br />
                   <span
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                    className="text-hq-yellow font-bold"
+                    className="text-hq-yellow font-normal"
                   >
                     {workshopsHero?.highlight || 'Workshops'}
                   </span>

@@ -37,14 +37,14 @@ export default function Books() {
               <div className="lg:col-span-7 flex flex-col justify-center">
                 <h1
                   style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-                  className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight text-white leading-[1.15] mb-3"
+                  className="font-display text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight text-white leading-[1.15] mb-3"
                 >
                   {selectedBook.title.includes('–') ? (
                     <>
                       {selectedBook.title.split('–')[0].trim()} <br />
                       <span
                         style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                        className="text-hq-yellow font-bold"
+                        className="text-hq-yellow font-normal"
                       >
                         {selectedBook.title.split('–').slice(1).join('–').trim()}
                       </span>
@@ -52,7 +52,7 @@ export default function Books() {
                   ) : (
                     <span
                       style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                      className="text-hq-yellow font-bold"
+                      className="text-hq-yellow font-normal"
                     >
                       {selectedBook.title}
                     </span>

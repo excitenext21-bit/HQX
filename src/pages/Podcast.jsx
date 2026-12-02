@@ -225,7 +225,7 @@ export default function Podcast() {
     if (offset === 0) {
       const selectedVideo = ep ? {
         ...ep,
-        youtubeId: slide.youtubeId || ep.youtubeId
+        youtubeId: ep.youtubeId || slide.youtubeId
       } : {
         id: 'yt-gDlgkcZNI1k',
         youtubeId: 'gDlgkcZNI1k',
@@ -272,9 +272,10 @@ export default function Podcast() {
         >
           <h1
             style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-            className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[52px] tracking-tight font-light leading-[1.12] mb-3 text-white"
+            className="font-display text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] tracking-tight font-light leading-[1.15] mb-3 text-white"
           >
-            {podHero?.title || 'HQX'} <span style={{ fontFamily: '"Geist", Arial, sans-serif' }} className="text-hq-yellow font-bold">{podHero?.highlight || 'Podcast'}</span>
+            {podHero?.title || 'HQX'} <br />
+            <span style={{ fontFamily: '"Geist", Arial, sans-serif' }} className="text-hq-yellow font-normal">{podHero?.highlight || 'Podcast'}</span>
           </h1>
           <p
             style={{ fontFamily: '"Prata", serif' }}
@@ -732,7 +733,7 @@ export default function Podcast() {
                       <img
                         src={pressImg}
                         alt={article.title}
-                        className="w-full h-full object-cover object-top grayscale contrast-125 brightness-105 group-hover:scale-105 transition-transform duration-700"
+                        className={`w-full h-full object-cover ${pressImg.includes('au-bank-awards') ? 'object-[center_45%]' : 'object-top'} grayscale contrast-125 brightness-105 group-hover:scale-105 transition-transform duration-700`}
                       />
                       <div className="absolute inset-0 bg-[#FFCC00]/55 mix-blend-multiply pointer-events-none" />
                     </div>

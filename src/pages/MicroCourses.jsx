@@ -183,11 +183,13 @@ export default function MicroCourses() {
             <div className="lg:col-span-5 flex flex-col justify-center">
               <div className="max-w-md">
                 <h1
-                  className="font-display text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight text-white leading-[1.15] mb-5"
+                  style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
+                  className="font-display text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight text-white leading-[1.15] mb-5"
                 >
                   {mcHero?.title || '100-Day'} <br />
                   <span
-                    className="text-hq-yellow font-bold"
+                    style={{ fontFamily: '"Geist", Arial, sans-serif' }}
+                    className="text-hq-yellow font-normal"
                   >
                     {mcHero?.highlight || 'Micro Courses'}
                   </span>

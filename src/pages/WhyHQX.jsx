@@ -472,7 +472,7 @@ export default function WhyHQX() {
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight leading-[1.15] mb-5"
+              className="text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight leading-[1.15] mb-5"
             >
               {heroWords.length >= 3 ? (
                 <>

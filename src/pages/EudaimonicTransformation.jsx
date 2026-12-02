@@ -377,14 +377,14 @@ export default function EudaimonicTransformation() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               style={{ fontFamily: '"Geist", Arial, sans-serif', fontWeight: 300 }}
-              className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-light tracking-tight text-white leading-[1.14] mb-4 sm:mb-5"
+              className="text-[22px] sm:text-[27px] md:text-[32px] lg:text-[38px] font-light tracking-tight text-white leading-[1.15] mb-4 sm:mb-5"
             >
               {eudaimonicHero?.title || 'The new'} <br />
               {eudaimonicHero?.highlight ? (
                 <>
                   <span
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                    className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-white font-extrabold"
+                    className="text-hq-yellow font-normal"
                   >
                     {eudaimonicHero.highlight}
                   </span>{' '}
@@ -395,7 +395,7 @@ export default function EudaimonicTransformation() {
                 <>
                   <span
                     style={{ fontFamily: '"Geist", Arial, sans-serif' }}
-                    className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-100 to-white font-extrabold"
+                    className="text-hq-yellow font-normal"
                   >
                     Operating System
                   </span>{' '}
