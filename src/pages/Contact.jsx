@@ -51,7 +51,7 @@ export default function Contact() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              CONTACT HQX
+              {hero?.eyebrow || 'CONTACT HQX'}
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25" />
           </div>

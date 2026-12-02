@@ -777,12 +777,12 @@ export const HQX_PAGE_STUDIOS = [
     route: '/micro-courses',
     description: 'Golden hourglass hero, 100-day curriculum tabs, mini masteries, and course catalog.',
     sections: [
-      { key: 'mc_hero_stats', label: '1. Hero Docked Stats Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasValueField: true, extraJsonLabel: 'Docked Stats' },
-      { key: 'curriculum_overview', label: '2. Course Architecture & Navigation Tabs (4)', hasImage: false, hasCta: false, hasLucideIconPicker: true, singleLineItem: true, extraJsonLabel: 'Curriculum Sidebar Tabs' },
-      { key: 'mini_masteries', label: '3. 01 / Mini Masteries (5 Courses)', hasImage: true, hasCta: true, hasCourseFields: true, hasLucideIconPicker: true, extraJsonLabel: 'Mini Mastery Courses' },
+      { key: 'mc_hero_stats', label: '1. Hero Docked Stats Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasValueField: true, itemsLabel: 'Docked Stats' },
+      { key: 'curriculum_overview', label: '2. Course Architecture & Navigation Tabs (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasLucideIconPicker: true, singleLineItem: true, itemsLabel: 'Curriculum Sidebar Tabs' },
+      { key: 'mini_masteries', label: '3. 01 / Mini Masteries (5 Courses)', hasImage: true, hasCta: true, hasItems: true, hasCourseFields: true, hasLucideIconPicker: true, itemsLabel: 'Mini Mastery Courses' },
       { key: 'biweekly_posts', label: '4. 02 / Bi-Weekly Posts on Well-Being', hasImage: true, hasCta: true },
-      { key: 'hq_assessment', label: '5. 03 / HQ & Introspective Assessment', hasImage: true, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Assessment Key Benefits' },
-      { key: 'handouts_exercises', label: '6. 04 / Handouts & Exercises', hasImage: true, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Handouts Key Benefits' },
+      { key: 'hq_assessment', label: '5. 03 / HQ & Introspective Assessment', hasImage: true, hasCta: true, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Assessment Key Benefits' },
+      { key: 'handouts_exercises', label: '6. 04 / Handouts & Exercises', hasImage: true, hasCta: true, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Handouts Key Benefits' },
     ]
   },
   {
@@ -791,9 +791,9 @@ export const HQX_PAGE_STUDIOS = [
     route: '/happyu-app',
     description: 'Digital pocket well-being companion hero, enterprise features, benefits carousel, and bottom CTA.',
     sections: [
-      { key: 'happyu_hero_stats', label: '1. Hero Docked Stats Strip (3)', hasImage: false, hasCta: false, hideBodyCopy: true, hasValueField: true, extraJsonLabel: 'Docked Stats' },
-      { key: 'app_features', label: '2. Features Included & Key Advantages (6)', hasImage: false, hasCta: false, hasLucideIconPicker: true, extraJsonLabel: 'Feature Cards' },
-      { key: 'app_benefits', label: '3. Key Benefits of Using HappyU (6)', hasImage: false, hasCta: false, hasLucideIconPicker: true, extraJsonLabel: 'Benefit Cards' },
+      { key: 'happyu_hero_stats', label: '1. Hero Docked Stats Strip (3)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasValueField: true, itemsLabel: 'Docked Stats' },
+      { key: 'app_features', label: '2. Features Included & Key Advantages (6)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Feature Cards' },
+      { key: 'app_benefits', label: '3. Key Benefits of Using HappyU (6)', hasImage: false, hasCta: false, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Benefit Cards' },
       { key: 'app_download_cta', label: '4. Bottom Download & Enterprise Banner', hasImage: true, hasCta: true },
     ]
   },
@@ -813,7 +813,7 @@ export const HQX_PAGE_STUDIOS = [
     description: 'Podcast hero, YouTube episode hub, and print media coverage.',
     sections: [
       { key: 'podcast_spotlight', label: '1. HQX Podcast & Executive Dialogues Hub', hasImage: true, hasCta: true },
-      { key: 'print_media', label: '2. Print Media & Editorial Coverage', hasImage: false, hasCta: false, hasMediaFields: true, hasItemImage: true, extraJsonLabel: 'Print Media Articles' },
+      { key: 'print_media', label: '2. Print Media & Editorial Coverage', hasImage: false, hasCta: false, hasItems: true, hasMediaFields: true, hasItemImage: true, itemsLabel: 'Print Media Articles' },
     ]
   },
   {
@@ -823,7 +823,7 @@ export const HQX_PAGE_STUDIOS = [
     description: 'Published books catalog, Authorship Roadmap header, and Author Spotlight section.',
     sections: [
       { key: 'books_roadmap', label: '1. The Authorship Roadmap Header', hasImage: false, hasCta: false },
-      { key: 'author_spotlight', label: '2. Author Spotlight & Corporate Gifting', hasImage: true, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Gifting Highlight Cards' },
+      { key: 'author_spotlight', label: '2. Author Spotlight & Corporate Gifting', hasImage: true, hasCta: true, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Gifting Highlight Cards' },
     ]
   },
   {
@@ -832,8 +832,8 @@ export const HQX_PAGE_STUDIOS = [
     route: '/contact',
     description: '3D particle connection hero, Priority Desk strip, Mumbai HQ details, and booking form.',
     sections: [
-      { key: 'contact_hero_stats', label: '1. Hero Docked Priority Desk Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasValueField: true, extraJsonLabel: 'Priority Desk Items' },
-      { key: 'booking_intro', label: '2. Contact Details, Channels & Booking Form', hasImage: false, hasCta: true, hasLucideIconPicker: true, extraJsonLabel: 'Contact Channels (Office / Phone / Email)' },
+      { key: 'contact_hero_stats', label: '1. Hero Docked Priority Desk Strip (4)', hasImage: false, hasCta: false, hideBodyCopy: true, hasItems: true, hasValueField: true, itemsLabel: 'Priority Desk Items' },
+      { key: 'booking_intro', label: '2. Contact Details, Channels & Booking Form', hasImage: false, hasCta: true, hasItems: true, hasLucideIconPicker: true, itemsLabel: 'Contact Channels (Office / Phone / Email)' },
     ]
   }
 ];

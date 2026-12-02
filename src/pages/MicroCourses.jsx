@@ -170,7 +170,7 @@ export default function MicroCourses() {
             style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}
           >
             <span className="font-display text-[15px] sm:text-xs lg:text-sm font-bold tracking-[0.3em] uppercase text-hq-yellow drop-shadow-md">
-              MICRO COURSES
+              {mcHero?.eyebrow || 'MICRO COURSES'}
             </span>
             <span className="w-px h-8 sm:h-14 bg-white/25" />
           </div>
@@ -223,8 +223,8 @@ export default function MicroCourses() {
             <div className="lg:col-span-7 flex items-center justify-center">
               <div className="relative h-[475px] sm:h-[550px] lg:h-[calc(100svh-145px)] max-h-[675px] aspect-[736/1104] flex items-center justify-center select-none pointer-events-none scale-[1.25] origin-center">
                 <img
-                  src="/images/hourglass-hero.jpg"
-                  alt="Golden Sand Hourglass"
+                  src={mcHero?.media_url || '/images/hourglass-hero.jpg'}
+                  alt={mcHero?.highlight || 'Golden Sand Hourglass'}
                   className="w-full h-full object-contain pointer-events-none select-none"
                 />
 
