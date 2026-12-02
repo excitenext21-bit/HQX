@@ -1,4 +1,5 @@
 import React from 'react';
+import { useData } from '../../context/DataContext';
 
 const PODCAST_CHANNELS = [
   {
@@ -72,6 +73,23 @@ const PODCAST_CHANNELS = [
  * and direct channel links (Spotify, YouTube, LinkedIn, Instagram).
  */
 export default function ShapeTomorrowAnimation() {
+  const { getPageSection } = useData();
+  const bannerSec = getPageSection('global', 'subscribe_banner');
+  if (bannerSec?.is_visible === false) return null;
+
+  const channels = bannerSec?.extra_json?.items?.length
+    ? bannerSec.extra_json.items.map((item, idx) => {
+        const matched = PODCAST_CHANNELS.find(
+          (c) => c.name.toLowerCase() === String(item.title || '').trim().toLowerCase()
+        ) || PODCAST_CHANNELS[idx % PODCAST_CHANNELS.length];
+        return {
+          name: item.title || matched.name,
+          href: item.href || matched.href,
+          icon: matched.icon
+        };
+      })
+    : PODCAST_CHANNELS;
+
   return (
     <div className="relative w-full min-h-[38vh] sm:min-h-[42vh] bg-[#0B0B0D] text-white flex items-center justify-center py-14 sm:py-16 px-6 overflow-hidden">
       {/* Top Stepped Yellow Divider: first 30% at 3px height, rest at 1px */}
@@ -91,7 +109,7 @@ export default function ShapeTomorrowAnimation() {
         }}
       >
         <img
-          src="/images/podcast-mic-bg.jpg"
+          src={bannerSec?.image_url || '/images/podcast-mic-bg.jpg'}
           alt=""
           width="720"
           height="900"
@@ -102,15 +120,15 @@ export default function ShapeTomorrowAnimation() {
 
       <div className="relative z-10 max-w-4xl mx-auto text-center">
         <h2 className="font-display text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-tight mb-4">
-          Subscribe on your favourite Platform
+          {bannerSec?.title || 'Subscribe on your favourite Platform'}
         </h2>
 
         <p className="font-body text-xs sm:text-sm md:text-base text-white/60 font-light leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
-          Tune into fortnightly executive dialogues on eudaimonic leadership, resilience, and purposeful living hosted by Manny Anchan.
+          {bannerSec?.body_text || 'Tune into fortnightly executive dialogues on eudaimonic leadership, resilience, and purposeful living hosted by Manny Anchan.'}
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-          {PODCAST_CHANNELS.map((ch) => (
+          {channels.map((ch) => (
             <a
               key={ch.name}
               href={ch.href}

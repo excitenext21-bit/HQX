@@ -40,6 +40,7 @@ import MediaLibraryPanel from '../components/admin/MediaLibraryPanel';
 import IconsManagerPanel from '../components/admin/IconsManagerPanel';
 import ContactSocialPanel from '../components/admin/ContactSocialPanel';
 import EnquiriesInboxPanel from '../components/admin/EnquiriesInboxPanel';
+import GlobalBannersPanel from '../components/admin/GlobalBannersPanel';
 import PageStudioEditor from '../components/admin/PageStudioEditor';
 import { HQX_PAGE_STUDIOS } from '../data/pageSchemas';
 
@@ -244,10 +245,7 @@ export default function AdminCMS() {
       key: 'overview',
       label: 'Overview',
       items: [
-        { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-        { id: 'page-studio', label: 'Page Studio (All 15)', icon: Layers },
-        { id: 'heroes', label: 'Hero Sections', icon: Layout },
-        { id: 'icons', label: 'Page Icons', count: pageIcons.length, icon: Sparkles }
+        { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard }
       ]
     },
     {
@@ -265,7 +263,8 @@ export default function AdminCMS() {
       label: 'Tools & Settings',
       items: [
         { id: 'inquiries', label: 'Enquiries Inbox', badge: pendingInquiries > 0 ? pendingInquiries : null, badgeRed: true, icon: Mail },
-        { id: 'settings', label: 'Contact & Socials', icon: Phone }
+        { id: 'settings', label: 'Contact & Socials', icon: Phone },
+        { id: 'global-banners', label: 'Partners & Platform Banner', icon: Sparkles }
       ]
     }
   ];
@@ -554,6 +553,7 @@ export default function AdminCMS() {
           {activeTab === 'media' && <MediaLibraryPanel />}
           {activeTab === 'icons' && <IconsManagerPanel />}
           {activeTab === 'settings' && <ContactSocialPanel />}
+          {activeTab === 'global-banners' && <GlobalBannersPanel />}
           {activeTab === 'inquiries' && <EnquiriesInboxPanel />}
 
           {/* TEAM DIRECTORY */}

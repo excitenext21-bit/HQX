@@ -6,7 +6,9 @@ import TeamHeroSlider from '../components/team/TeamHeroSlider';
 import CorporatePartnersMarquee from '../components/common/CorporatePartnersMarquee';
 
 export default function Team() {
-  const { faculty } = useData();
+  const { faculty, getPageHero, getPageSection } = useData();
+  const teamHero = getPageHero('team');
+  const facultySec = getPageSection('team', 'faculty_intro');
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedMember, setSelectedMember] = useState(null);
 
@@ -19,21 +21,24 @@ export default function Team() {
   return (
     <div className="min-h-screen bg-hq-white text-hq-black">
       {/* Interactive Multi-Column Auto-Advancing Hero Slider */}
-      <TeamHeroSlider faculty={faculty} onSelectMember={setSelectedMember} />
+      {teamHero?.media_type !== 'hidden' && (
+        <TeamHeroSlider faculty={faculty} onSelectMember={setSelectedMember} />
+      )}
 
       {/* THE EXPERTS BEHIND YOUR CARE (MATCHING USER REFERENCE DESIGN) */}
+      {facultySec?.is_visible !== false && (
       <section className="py-20 sm:py-24 bg-[#FAF8F5] border-b border-black/10">
         <div className="max-w-7xl mx-auto px-6 md:px-12">
           {/* Section Header: Dual-Tone Title & Top Narrative (Matching About Us Dedicated Chapters Style) */}
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end gap-6 mb-12 sm:mb-14 pb-8 border-b border-black/10">
             <div>
               <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.08]">
-                The Experts <br />
-                <span className="text-[#666666] dark:text-white/60 font-light">Behind Your Care</span>
+                {facultySec?.title || 'The Experts'} <br />
+                <span className="text-[#666666] dark:text-white/60 font-light">{facultySec?.subtitle || 'Behind Your Care'}</span>
               </h2>
             </div>
             <p className="font-body text-sm sm:text-base text-hq-black/65 max-w-md font-light leading-relaxed lg:pb-1">
-              Our team combines clinical expertise with genuine compassion to deliver personalized care tailored to your unique needs.
+              {facultySec?.body_text || 'Our team combines clinical expertise with genuine compassion to deliver personalized care tailored to your unique needs.'}
             </p>
           </div>
 
@@ -94,6 +99,7 @@ export default function Team() {
           </div>
         </div>
       </section>
+      )}
 
       {/* Member Bio Modal */}
       {selectedMember && (
@@ -131,11 +137,11 @@ export default function Team() {
 
                 <div className="pt-4 border-t border-black/10 flex flex-wrap gap-3">
                   <Link
-                    to="/contact"
+                    to={facultySec?.cta_link || '/contact'}
                     onClick={() => setSelectedMember(null)}
                     className="bg-[#1E1A17] hover:bg-black text-[#FAF8F5] font-body text-[11px] uppercase tracking-wider px-5 py-2.5 rounded-full transition-all font-medium flex items-center gap-2 shadow-sm"
                   >
-                    <span>Request Advisory Session</span>
+                    <span>{facultySec?.cta_label || 'Request Advisory Session'}</span>
                     <ArrowRight className="w-3 h-3" />
                   </Link>
                   <Link

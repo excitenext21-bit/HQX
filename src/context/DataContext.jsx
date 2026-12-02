@@ -2443,11 +2443,11 @@ export const INITIAL_PAGE_CONTENTS = [
     id: 14,
     page_slug: 'team',
     section_key: 'faculty_intro',
-    section_label: 'Global Faculty Directory Intro',
-    title: 'Our Team & Advisory Faculty',
-    subtitle: 'Multidisciplinary Mentors',
-    body_text: 'Executive coaches, clinical psychologists, mindfulness teachers, and financial educators united by purpose.',
-    image_url: '/images/hero_showcase/manny_cap_square.jpg',
+    section_label: 'The Experts Behind Your Care & Modal CTA',
+    title: 'The Experts',
+    subtitle: 'Behind Your Care',
+    body_text: 'Our team combines clinical expertise with genuine compassion to deliver personalized care tailored to your unique needs.',
+    image_url: '',
     cta_label: 'Request Advisory Session',
     cta_link: '/contact',
     sort_order: 1,
@@ -2564,6 +2564,65 @@ export const INITIAL_PAGE_CONTENTS = [
         { title: 'HQX Global Headquarters', desc: 'Mumbai, Maharashtra — Operating Worldwide', iconKey: 'MapPin' },
         { title: '+91 93215 99988', desc: 'Executive Concierge & Keynote Booking Desk', iconKey: 'Phone' },
         { title: 'talktous@happynessquotient.com', desc: 'Corporate Transformations & Media Inquiries', iconKey: 'Mail' }
+      ]
+    },
+    sort_order: 2,
+    is_visible: true
+  },
+  {
+    id: 1800,
+    page_slug: 'global',
+    section_key: 'partners_marquee',
+    section_label: 'Trusted By Over 40+ Industry Titans Marquee',
+    title: 'Trusted by Over 40+ Industry Titans',
+    subtitle: 'Active across 16 Indian States & 9 Global Nations',
+    body_text: '',
+    image_url: '',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'TATA Motors' },
+        { title: 'Barclays' },
+        { title: 'HDFC Life' },
+        { title: 'Cipla' },
+        { title: 'Harvard Club' },
+        { title: 'IndiGo Airlines' },
+        { title: 'HDFC ERGO' },
+        { title: 'Absa Bank' },
+        { title: 'Ageas Federal' },
+        { title: 'Burns & McDonnell' },
+        { title: 'Shardul Amarchand' },
+        { title: 'TATA Capital' },
+        { title: 'Mahindra' },
+        { title: 'Axis Bank' },
+        { title: 'SBI Life' },
+        { title: 'YES Bank' },
+        { title: 'Aditya Birla' },
+        { title: 'Reliance' }
+      ]
+    },
+    sort_order: 1,
+    is_visible: true
+  },
+  {
+    id: 1801,
+    page_slug: 'global',
+    section_key: 'subscribe_banner',
+    section_label: 'Subscribe on your favourite Platform Banner',
+    title: 'Subscribe on your favourite Platform',
+    subtitle: '',
+    body_text: 'Tune into fortnightly executive dialogues on eudaimonic leadership, resilience, and purposeful living hosted by Manny Anchan.',
+    image_url: '/images/podcast-mic-bg.jpg',
+    cta_label: '',
+    cta_link: '',
+    extra_json: {
+      items: [
+        { title: 'Spotify', href: 'https://open.spotify.com/artist/5xj8kbYV5WOiXe7lF9Dr1g' },
+        { title: 'YouTube', href: 'https://www.youtube.com/@happpinesssamurai1036' },
+        { title: 'X (Twitter)', href: 'https://x.com/MannyAnchan' },
+        { title: 'LinkedIn', href: 'https://www.linkedin.com/in/manojsanchan/' },
+        { title: 'Instagram', href: 'https://www.instagram.com/happinesssamurai/' }
       ]
     },
     sort_order: 2,

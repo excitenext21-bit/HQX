@@ -798,6 +798,15 @@ export const HQX_PAGE_STUDIOS = [
     ]
   },
   {
+    slug: 'team',
+    label: 'Our Team & Faculty',
+    route: '/team',
+    description: 'Team hero marquee slider, category filterable faculty grid, and advisory session modal.',
+    sections: [
+      { key: 'faculty_intro', label: '1. The Experts Behind Your Care & Modal CTA', hasImage: false, hasCta: true },
+    ]
+  },
+  {
     slug: 'podcast',
     label: 'HQX Podcast & Press',
     route: '/podcast',

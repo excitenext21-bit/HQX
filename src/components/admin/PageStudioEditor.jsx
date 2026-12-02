@@ -46,7 +46,11 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
     books,
     addBook,
     updateBook,
-    deleteBook
+    deleteBook,
+    faculty,
+    addFaculty,
+    updateFaculty,
+    deleteFaculty
   } = useData();
 
   const extractYouTubeId = (val) => {
@@ -224,6 +228,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
         ? 'hero'
         : target.type === 'bookCover'
         ? `book-${target.bookId}`
+        : target.type === 'facultyImage'
+        ? `faculty-${target.memberId}`
         : target.type === 'sectionItem'
         ? `${target.key}-${target.itemIdx}`
         : target.key;
@@ -235,6 +241,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
           setHeroForm((prev) => ({ ...prev, media_url: item.file_url }));
         } else if (target.type === 'bookCover') {
           updateBook(target.bookId, { cover: item.file_url });
+        } else if (target.type === 'facultyImage') {
+          updateFaculty(target.memberId, { image: item.file_url });
         } else if (target.type === 'sectionItem') {
           updateSectionItem(target.key, target.itemIdx, 'image', item.file_url);
         } else {
@@ -369,6 +377,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                           ? `${heroForm.eyebrow || 'FOUNDER'} • Editorial Quote & 4 Docked Stats`
                           : selectedSlug === 'books'
                           ? `${heroForm.eyebrow || 'PUBLISHED BOOKS'} • Interactive Book Showcase (${(books || []).length} Books)`
+                          : selectedSlug === 'team'
+                          ? `Interactive Hero Marquee Slider • ${(faculty || []).length} Faculty & Team Members`
                           : `${heroForm.title || 'Main headline'} • ${heroForm.media_type || 'image'}`}
                       </div>
                     </div>
@@ -563,6 +573,156 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                   onChange={(e) => updateBook(bk.id, { quote: e.target.value })}
                                   placeholder="Italic Quote"
                                   className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-200/85 italic outline-none focus:border-white/30"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </>
+                    ) : selectedSlug === 'team' ? (
+                      <>
+                        <div className="flex items-center justify-between gap-4 bg-[#111214] border border-white/10 rounded-lg p-3">
+                          <div>
+                            <div className="font-mono text-[10px] uppercase text-white/60">Hero Marquee Slider Visibility</div>
+                            <div className="text-[11px] text-white/45 mt-0.5">Toggle the full-screen skewed faculty slider at the top of /team</div>
+                          </div>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setHeroForm((prev) => ({
+                                ...prev,
+                                media_type: prev.media_type === 'hidden' ? 'image' : 'hidden'
+                              }))
+                            }
+                            className={`text-[10px] font-mono uppercase px-3 py-1.5 rounded-full flex items-center gap-1.5 border ${
+                              heroForm.media_type !== 'hidden'
+                                ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                                : 'bg-red-500/10 text-red-300 border-red-500/25'
+                            }`}
+                          >
+                            {heroForm.media_type !== 'hidden' ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                            <span>{heroForm.media_type !== 'hidden' ? 'Visible' : 'Hidden'}</span>
+                          </button>
+                        </div>
+
+                        <div className="pt-3 border-t border-white/[0.07] space-y-3">
+                          <div className="flex items-center justify-between">
+                            <span className="font-mono text-[10px] uppercase text-white/55">
+                              Hero Slider &amp; Faculty Directory Members ({(faculty || []).length})
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                addFaculty({
+                                  name: 'New Faculty Member',
+                                  title: 'Executive Coach & Facilitator',
+                                  category: 'Executive Leadership',
+                                  image: '/images/hero_showcase/manny_cap_square.jpg',
+                                  bio: 'Faculty biography...',
+                                  active: true
+                                })
+                              }
+                              className="px-2.5 py-1 bg-white/[0.08] hover:bg-white/[0.15] text-white rounded-lg text-[11px] font-medium flex items-center gap-1"
+                            >
+                              <Plus className="w-3 h-3" />
+                              <span>Add Member</span>
+                            </button>
+                          </div>
+
+                          <div className="space-y-3">
+                            {(faculty || []).map((member, mIdx) => (
+                              <div key={member.id || mIdx} className="bg-[#111214] border border-white/[0.08] rounded-xl p-3.5 space-y-2.5">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-mono text-[10px] text-amber-400 font-bold">
+                                    MEMBER {String(mIdx + 1).padStart(2, '0')} • {member.category || 'Uncategorized'}
+                                  </span>
+                                  <div className="flex items-center gap-2">
+                                    <button
+                                      type="button"
+                                      onClick={() => updateFaculty(member.id, { active: member.active === false })}
+                                      className={`text-[10px] font-mono uppercase px-2 py-0.5 rounded-full border ${
+                                        member.active !== false
+                                          ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/25'
+                                          : 'bg-red-500/10 text-red-300 border-red-500/25'
+                                      }`}
+                                    >
+                                      {member.active !== false ? 'Active' : 'Hidden'}
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => {
+                                        if (window.confirm(`Delete "${member.name}"?`)) deleteFaculty(member.id);
+                                      }}
+                                      className="p-1 text-red-400 hover:bg-red-500/10 rounded"
+                                      title="Delete member"
+                                    >
+                                      <Trash2 className="w-3.5 h-3.5" />
+                                    </button>
+                                  </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                  <input
+                                    type="text"
+                                    value={member.name || ''}
+                                    onChange={(e) => updateFaculty(member.id, { name: e.target.value })}
+                                    placeholder="Full Name"
+                                    className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-medium outline-none focus:border-white/30"
+                                  />
+                                  <input
+                                    type="text"
+                                    value={member.category || ''}
+                                    onChange={(e) => updateFaculty(member.id, { category: e.target.value })}
+                                    placeholder="Category / Filter Tab (e.g. Clinical, Leadership)"
+                                    className="bg-[#18191D] border border-white/10 rounded-lg p-2 text-amber-300 outline-none focus:border-white/30"
+                                  />
+                                </div>
+
+                                <input
+                                  type="text"
+                                  value={member.title || ''}
+                                  onChange={(e) => updateFaculty(member.id, { title: e.target.value })}
+                                  placeholder="Role / Credentials Title"
+                                  className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/90 outline-none focus:border-white/30"
+                                />
+
+                                <div className="flex flex-wrap items-center gap-2.5">
+                                  {member.image && (
+                                    <img src={member.image} alt={member.name || 'Member'} className="h-12 w-10 rounded object-cover object-top border border-white/15 shrink-0" />
+                                  )}
+                                  <input
+                                    type="text"
+                                    value={member.image || ''}
+                                    onChange={(e) => updateFaculty(member.id, { image: e.target.value })}
+                                    placeholder="/images/team/..."
+                                    className="flex-1 min-w-[180px] bg-[#18191D] border border-white/10 rounded-lg p-2 text-white font-mono text-[11px] outline-none"
+                                  />
+                                  <label className="cursor-pointer px-3 py-1.5 bg-white text-[#111214] rounded-lg font-semibold flex items-center gap-1.5 hover:bg-white/90">
+                                    <Upload className="w-3.5 h-3.5" />
+                                    <span>{uploadingKey === `faculty-${member.id}` ? 'Uploading...' : 'Upload'}</span>
+                                    <input
+                                      type="file"
+                                      className="hidden"
+                                      accept="image/*,.svg"
+                                      onChange={(e) => handleDirectUpload(e, { type: 'facultyImage', memberId: member.id })}
+                                    />
+                                  </label>
+                                  <button
+                                    type="button"
+                                    onClick={() => setPickerTarget({ type: 'facultyImage', memberId: member.id })}
+                                    className="px-3 py-1.5 bg-white/[0.06] border border-white/10 rounded-lg text-white flex items-center gap-1.5 hover:bg-white/[0.12]"
+                                  >
+                                    <ImageIcon className="w-3.5 h-3.5" />
+                                    <span>Library</span>
+                                  </button>
+                                </div>
+
+                                <textarea
+                                  rows={2}
+                                  value={member.bio || ''}
+                                  onChange={(e) => updateFaculty(member.id, { bio: e.target.value })}
+                                  placeholder="Full Biography (shown in popup modal)"
+                                  className="w-full bg-[#18191D] border border-white/10 rounded-lg p-2 text-white/80 outline-none focus:border-white/30"
                                 />
                               </div>
                             ))}
@@ -1732,6 +1892,8 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
             setHeroForm((prev) => ({ ...prev, media_url: url }));
           } else if (pickerTarget.type === 'bookCover') {
             updateBook(pickerTarget.bookId, { cover: url });
+          } else if (pickerTarget.type === 'facultyImage') {
+            updateFaculty(pickerTarget.memberId, { image: url });
           } else if (pickerTarget.type === 'sectionItem') {
             updateSectionItem(pickerTarget.key, pickerTarget.itemIdx, 'image', url);
           } else {

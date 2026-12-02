@@ -1,4 +1,5 @@
 import React from 'react';
+import { useData } from '../../context/DataContext';
 
 export const corporatePartners = [
   {
@@ -135,6 +136,24 @@ export default function CorporatePartnersMarquee({
   title = "Trusted by Over 40+ Industry Titans",
   reversed = true
 }) {
+  const { getPageSection } = useData();
+  const marqueeSec = getPageSection('global', 'partners_marquee');
+  if (marqueeSec?.is_visible === false) return null;
+
+  const displayTitle = marqueeSec?.title || title;
+  const displaySubtitle = marqueeSec?.subtitle || 'Active across 16 Indian States & 9 Global Nations';
+  const partnerList = marqueeSec?.extra_json?.items?.length
+    ? marqueeSec.extra_json.items.map((item) => {
+        const matched = corporatePartners.find(
+          (p) => p.name.toLowerCase() === String(item.title || '').trim().toLowerCase()
+        );
+        return {
+          name: item.title,
+          monogram: matched ? matched.monogram : corporatePartners[0].monogram
+        };
+      })
+    : corporatePartners;
+
   return (
     <div className="w-full">
       {showHeader && (
@@ -148,12 +167,12 @@ export default function CorporatePartnersMarquee({
                 }`}></span>
               <span className={`font-display font-bold text-xs sm:text-sm uppercase tracking-widest ${reversed ? 'text-[#0A0A0A]' : 'text-hq-yellow'
                 }`}>
-                {title}
+                {displayTitle}
               </span>
             </div>
             <div className={`text-[15px] font-mono tracking-wider font-semibold ${reversed ? 'text-[#0A0A0A]/80' : 'text-white/60'
               }`}>
-              Active across 16 Indian States & 9 Global Nations
+              {displaySubtitle}
             </div>
           </div>
         </div>
@@ -173,7 +192,7 @@ export default function CorporatePartnersMarquee({
           }`}></div>
 
         <div className="marquee-partners-track animate-marquee whitespace-nowrap inline-flex gap-10 md:gap-14 items-center px-4">
-          {[...corporatePartners, ...corporatePartners].map((partner, idx) => (
+          {[...partnerList, ...partnerList].map((partner, idx) => (
             <div key={idx} className="inline-flex items-center gap-2.5 h-8 flex-shrink-0 group">
               <span
                 className="flex items-center justify-center group-hover:scale-110 transition-transform duration-200"
