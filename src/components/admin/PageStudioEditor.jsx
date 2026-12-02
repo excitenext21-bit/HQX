@@ -13,11 +13,37 @@ import {
   Globe,
   Sparkles,
   Plus,
-  Trash2
+  Trash2,
+  Calendar,
+  Users,
+  MapPin,
+  Clock,
+  Compass,
+  ShieldCheck,
+  Award,
+  Heart,
+  Zap,
+  Target
 } from 'lucide-react';
 import { useData, INITIAL_PAGE_HEROES, INITIAL_PAGE_CONTENTS } from '../../context/DataContext';
 import { HQX_PAGE_STUDIOS } from '../../data/pageSchemas';
+import { BENEFIT_ICON_OPTIONS, renderBenefitIllustration } from '../../data/benefitIllustrations';
 import { MediaPickerModal } from './MediaLibraryPanel';
+
+const LUCIDE_ICON_OPTIONS = [
+  { key: 'Calendar', label: 'Calendar', Icon: Calendar },
+  { key: 'Users', label: 'Cohort / Users', Icon: Users },
+  { key: 'MapPin', label: 'Location', Icon: MapPin },
+  { key: 'Clock', label: 'Duration', Icon: Clock },
+  { key: 'Target', label: 'Target', Icon: Target },
+  { key: 'Compass', label: 'Compass', Icon: Compass },
+  { key: 'ShieldCheck', label: 'Shield', Icon: ShieldCheck },
+  { key: 'Globe', label: 'Global', Icon: Globe },
+  { key: 'Award', label: 'Award', Icon: Award },
+  { key: 'Zap', label: 'Energy', Icon: Zap },
+  { key: 'Heart', label: 'Well-Being', Icon: Heart },
+  { key: 'Sparkles', label: 'Sparkles', Icon: Sparkles }
+];
 
 /**
  * Otis-style per-page Section Studio Editor:
@@ -1174,6 +1200,65 @@ export default function PageStudioEditor({ initialSlug = 'home', onBack }) {
                                           {item.image && (
                                             <img src={item.image} alt={item.title || 'Item'} className="h-20 rounded-lg object-cover border border-white/10" />
                                           )}
+                                        </div>
+                                      )}
+                                      {secDef.hasBenefitIconPicker && (
+                                        <div className="pt-2 space-y-1.5">
+                                          <label className="block font-mono text-[9px] uppercase text-white/45">
+                                            HQX Isometric Illustration
+                                          </label>
+                                          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                                            {BENEFIT_ICON_OPTIONS.map((opt) => {
+                                              const selected = (item.iconKey || BENEFIT_ICON_OPTIONS[itemIdx % 6].key) === opt.key;
+                                              return (
+                                                <button
+                                                  key={opt.key}
+                                                  type="button"
+                                                  onClick={() => updateSectionItem(secDef.key, itemIdx, 'iconKey', opt.key)}
+                                                  title={opt.label}
+                                                  className={`p-2 rounded-lg border flex flex-col items-center gap-1 transition-all ${
+                                                    selected
+                                                      ? 'bg-white border-amber-400 ring-2 ring-amber-400/60'
+                                                      : 'bg-white/90 border-white/15 opacity-75 hover:opacity-100'
+                                                  }`}
+                                                >
+                                                  {renderBenefitIllustration(opt.key, 'w-11 h-9')}
+                                                  <span className="text-[9px] font-medium text-[#111214] truncate w-full text-center">
+                                                    {opt.label}
+                                                  </span>
+                                                </button>
+                                              );
+                                            })}
+                                          </div>
+                                        </div>
+                                      )}
+                                      {secDef.hasLucideIconPicker && (
+                                        <div className="pt-2 space-y-1.5">
+                                          <label className="block font-mono text-[9px] uppercase text-white/45">
+                                            Select Icon
+                                          </label>
+                                          <div className="flex flex-wrap gap-1.5">
+                                            {LUCIDE_ICON_OPTIONS.map((opt) => {
+                                              const OptIcon = opt.Icon;
+                                              const selected = (item.iconKey || LUCIDE_ICON_OPTIONS[itemIdx % 3].key) === opt.key;
+                                              return (
+                                                <button
+                                                  key={opt.key}
+                                                  type="button"
+                                                  onClick={() => updateSectionItem(secDef.key, itemIdx, 'iconKey', opt.key)}
+                                                  title={opt.label}
+                                                  className={`px-2.5 py-1.5 rounded-lg border flex items-center gap-1.5 text-[10px] transition-all ${
+                                                    selected
+                                                      ? 'bg-amber-400 text-[#111214] border-amber-300 font-semibold'
+                                                      : 'bg-[#18191D] text-white/75 border-white/10 hover:border-white/30'
+                                                  }`}
+                                                >
+                                                  <OptIcon className="w-3.5 h-3.5 stroke-[1.6]" />
+                                                  <span>{opt.label}</span>
+                                                </button>
+                                              );
+                                            })}
+                                          </div>
                                         </div>
                                       )}
                                       {secDef.hasRoiTelemetry && (

@@ -1862,12 +1862,12 @@ export const INITIAL_PAGE_CONTENTS = [
     cta_link: '',
     extra_json: {
       items: [
-        { title: 'Strategic Thinking', desc: 'Prioritize and strategize effectively through structured foresight and clarity.' },
-        { title: 'Resilience Development', desc: 'Develop psychological and biological resilience to bounce back swiftly from market challenges.' },
-        { title: 'Deep Focus & Concentration', desc: 'Enhance concentration, eliminate executive distraction, and command uninterrupted deep focus.' },
-        { title: 'Powering Purpose', desc: 'Align executive decisions and organizational mandates directly with enduring authentic purpose.' },
-        { title: 'Balanced Growth Mindset', desc: 'Foster a balanced growth mindset for holistic development and sustainable high performance.' },
-        { title: 'Disruptive & Hands-on', desc: 'Directly conducted by Manny Anchan with advisory faculty mentors to align personal mastery with enterprise goals.' }
+        { iconKey: 'strategic-chess', title: 'Strategic Thinking', desc: 'Prioritize and strategize effectively through structured foresight and clarity.' },
+        { iconKey: 'resilience-shield', title: 'Resilience Development', desc: 'Develop psychological and biological resilience to bounce back swiftly from market challenges.' },
+        { iconKey: 'focus-bullseye', title: 'Deep Focus & Concentration', desc: 'Enhance concentration, eliminate executive distraction, and command uninterrupted deep focus.' },
+        { iconKey: 'purpose-compass', title: 'Powering Purpose', desc: 'Align executive decisions and organizational mandates directly with enduring authentic purpose.' },
+        { iconKey: 'growth-balance', title: 'Balanced Growth Mindset', desc: 'Foster a balanced growth mindset for holistic development and sustainable high performance.' },
+        { iconKey: 'disruptive-gears', title: 'Disruptive & Hands-on', desc: 'Directly conducted by Manny Anchan with advisory faculty mentors to align personal mastery with enterprise goals.' }
       ]
     },
     sort_order: 2,
@@ -1886,9 +1886,9 @@ export const INITIAL_PAGE_CONTENTS = [
     cta_link: '',
     extra_json: {
       items: [
-        { title: 'Format & Duration', desc: '2 - 3 Full Days (Residential / Offsite)' },
-        { title: 'Target Cohort', desc: '15 to 60 Senior CXOs & Board Members' },
-        { title: 'Locations Delivered', desc: 'Domestic (Goa, Lonavala) & Global (Tanzania, Mauritius)' }
+        { iconKey: 'Calendar', title: 'Format & Duration', desc: '2 - 3 Full Days (Residential / Offsite)' },
+        { iconKey: 'Users', title: 'Target Cohort', desc: '15 to 60 Senior CXOs & Board Members' },
+        { iconKey: 'MapPin', title: 'Locations Delivered', desc: 'Domestic (Goa, Lonavala) & Global (Tanzania, Mauritius)' }
       ]
     },
     sort_order: 3,
